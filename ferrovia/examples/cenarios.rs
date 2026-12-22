@@ -4,7 +4,7 @@ use cpu_express::game::Key;
 use ferrovia::disco::png;
 use ferrovia::historias::MAQUINAS;
 use ferrovia::jogo::Jogo;
-use ferrovia::linha::N;
+const N: usize = 14;
 use ferrovia::mundo::Dia;
 use ferrovia::trem::{Carro, FICHAS};
 

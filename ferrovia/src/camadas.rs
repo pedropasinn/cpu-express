@@ -184,7 +184,7 @@ pub struct Olhar {
 impl Olhar {
     /// Tela sem tinta, só para emprestar a luz.
     pub fn molde(&self) -> Tela<'static> {
-        Tela::nova(&mut [], 0, 0, self.clima, self.tempo, self.hora)
+        Tela::nova(&mut [], 0, 0, self.clima, self.tempo, self.hora).em(self.l)
     }
 
     pub fn comeca(&self) {
@@ -244,7 +244,8 @@ impl Olhar {
                     r.de = (0..self.h).map(|y| off(y).floor() as i64).collect();
                     e.papel.clear();
                     e.papel.resize((largo * self.h) as usize, 0);
-                    f(&mut Tela::nova(&mut e.papel, largo, self.h, self.clima, self.tempo, self.hora), &r.de);
+                    let t = Tela::nova(&mut e.papel, largo, self.h, self.clima, self.tempo, self.hora);
+                    f(&mut t.em(self.l), &r.de);
                     r.esc = alvo.esc;
                     r.amplia(&e.papel);
                     (r.quando, r.hora) = (self.tempo, self.hora);

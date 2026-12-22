@@ -1,4 +1,6 @@
 //! Coisas raras que passam pela janela. Ninguém avisa: ou se vê, ou se lê depois no bilhete.
+use crate::paisagem::Lugar;
+use crate::vista::{Flora, Vista};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
@@ -47,15 +49,20 @@ impl Momento {
         }
     }
     /// Onde e quando faz sentido. O arco-íris só vem depois do temporal.
-    pub fn cabe(self, trecho: usize, noite: bool) -> bool {
+    pub fn cabe(self, l: Lugar, noite: bool) -> bool {
+        use Vista as V;
+        let v = l.vista;
+        let sul = l.flora != Flora::Temperada;
         match self {
-            Self::Cachorro => !noite && !matches!(trecho, 5 | 6 | 11),
-            Self::Temporal => true,
+            Self::Cachorro => {
+                !noite && !matches!(v, V::Cascata | V::Abismo | V::Mangue | V::Pantanal | V::Pantano | V::Amazonia)
+            }
+            Self::Temporal => !l.neve,
             Self::ArcoIris => false,
-            Self::Botos => !noite && trecho == 12,
-            Self::Guaras => !noite && trecho >= 10,
+            Self::Botos => !noite && matches!(v, V::Litoral | V::Praia | V::Amazonia | V::Mediterraneo | V::Pacifico),
+            Self::Guaras => !noite && sul && matches!(v, V::Arrozal | V::Mangue | V::Litoral),
             Self::Cadente => noite,
-            Self::Vagalumes => noite && (3..=9).contains(&trecho) && trecho != 6,
+            Self::Vagalumes => noite && !l.neve && v.mata() && v != V::Abismo,
         }
     }
 }

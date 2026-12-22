@@ -1,0 +1,283 @@
+@linha parana | Curitiba a Paranaguá | brasil
+rota Do planalto ao porto, pela Serra do Mar
+nota Aberta em 1885, desce a Serra do Mar por túneis e pontes de ferro.
+
+* Curitiba | Curitiba | 0.0 | 930 | -25.44 | -49.27 | metropole
+predio gare f0d9a4 47706c
+placa petitpave 1f5a48 f4f0e2 ffffff 123a2e
+....W....
+...WNW...
+..WNNNW..
+..WNONW..
+.WNNONNW.
+.WNNONNW.
+..WNNNW..
+...WNW...
+....W....
+morador Dirceu, jornaleiro | 5a6a4c e0ac7e 6a6a6c
+fala O relógio da torre adianta dois minutos. É de propósito: assim ninguém perde o trem.
+fala Previsão de sol. Eu trouxe casaco, capa e cachecol.
+fala Vendi mais jornal no dia em que o trem atrasou do que na semana inteira.
+lembranca Cone de pinhão | Ainda quente, num cone feito com o jornal de ontem.
+banca 2f6655 b0764c
+parede f0d9a4
+
+* Pinhais | Pinhais | 7.2 | 900 | -25.43 | -49.19 | planalto
+predio tijolo b8674c 3f5a78
+placa tijolo 27477c b8674c f7e6bc 16294a
+....G....
+...GGG...
+..GGGGG..
+...GGG...
+..GGGGG..
+.GGGGGGG.
+GGGGGGGGG
+....N....
+....N....
+morador Neusa, costureira | c4573f a86c48 2b2320
+fala Trem bom é o que passa na hora do café. O seu passou.
+fala Eu conto os vagões. Se der ímpar, chove. Funciona metade das vezes.
+fala Meu neto acha que o maquinista me conhece. Dá uma buzinada, vai.
+lembranca Retalho de cortina | Sobrou de uma cortina de vagão-dormitório. Tem estrelas miúdas.
+banca 3f5a78 e0a94c
+parede c67a5c
+
+* Piraquara | Piraquara | 22.0 | 915 | -25.44 | -49.06 | pinhais
+predio madeira e9bf62 b0553f
+placa lambrequim f0c45c 9c6a30 4a3018
+....B....
+....B....
+...BbB...
+...BbB...
+..BbbBB..
+.BbWbBBB.
+.BbWbBBB.
+.BbbBBBB.
+..BBBBB..
+morador Seu Olavo, da nascente | 4c7a94 d79c6c e8e2d2
+fala A água que Curitiba bebe passa primeiro por aqui. Eu cumprimento cada balde.
+fala Está vendo aquele morro? Não dá para ver. Mas ele está lá.
+fala De manhã a neblina senta no banco antes de mim.
+lembranca Garrafinha d'água | Água da nascente, com a data escrita a lápis no rótulo.
+banca e0a94c 86c4d8
+parede e9bf62
+
+* Roça Nova | Roça Nova | 28.8 | 960 | -25.47 | -49.0 | serra
+predio toras 9a6a48 6b6f66
+placa tora b07a4c 6a4428 3a2010 d8a874
+.......CC
+......CCC
+..N..CCC.
+...NCCC..
+....NC...
+...N.N...
+..N......
+.N.......
+N........
+morador Bastião, lenhador | 9c4a3c e0ac7e 9c4a2c
+fala Daqui para baixo é serra. Segure o chapéu.
+fala O túnel é escuro, mas é curto. A maioria das coisas é assim.
+fala Lenha empilhada direito aguenta até a próxima geada.
+lembranca Apito de madeira | Tem dois furos e uma nota só, a do trem chegando.
+banca 6b8a54 c09468
+parede 9a6a48
+
+* Banhado | Banhado | 34.9 | 840 | -25.46 | -48.97 | represa
+predio posto d3d6cc 47706c
+placa fio f6f4ea 2c6a78 1c4a58
+..CC.....
+.OCCC....
+...CC....
+...C.....
+..CCCCC..
+...CCCCC.
+....CC...
+....O.O..
+...bObOb.
+morador Ivone, telegrafista | 3f7f8c f0c49a b9b4ac
+fala O telégrafo está desligado faz anos. Eu ainda respondo.
+fala A garça chega às seis e vai embora com o trem. Nunca comprou passagem.
+fala Já mandei a mesma mensagem três vezes: tudo bem por aqui.
+lembranca Fita de telegrama | Traço, ponto, traço. Ivone garante que é um elogio.
+banca 47706c f4ecd6
+parede d3d6cc
+
+* Véu de Noiva | Véu de Noiva | 42.5 | 705 | -25.44 | -48.94 | cascata
+predio mirante 7a5644 b89a62
+placa cascata 3f7f8c c9d2cc ffffff 265560
+CC.WWW.CC
+CCCWWbCCC
+.CCWbWCC.
+.CCWWbCC.
+..CbWWC..
+..CWbWC..
+..WWWbW..
+.WbWWWbW.
+WWWbWWWWW
+morador Marlene, fotógrafa | 8a5f94 7a4c34 2b2320
+fala A cachoeira nunca saiu igual em duas fotos. Eu tenho quatrocentas.
+fala Fique do lado esquerdo. Confie em mim.
+fala Já fotografei onze pedidos de casamento. Dez disseram sim.
+lembranca Foto molhada | A lente respingou bem na hora. Ficou melhor assim.
+banca d9e4ea 5c9cc0
+parede b9bdb4
+
+* Cadeado | Cadeado | 45.4 | 630 | -25.44 | -48.93 | abismo
+predio capela c6c3b6 5f6f78
+placa rebites 3a444a 7a868a e8c878 1c2226
+...CCC...
+..C...C..
+..C...C..
+.YYYYYYY.
+.YYYKYYY.
+.YYKKKYY.
+.YYYKYYY.
+.YYYKYYY.
+.YYYYYYY.
+morador Horácio, guarda-chaves | 34444c d79c6c e8e2d2
+fala Perguntam se tem cadeado. Tem. Perdi a chave em 1974.
+fala Em dia de nuvem baixa, isto aqui é uma ilha.
+fala Quando você passa no viaduto, eu paro de varrer.
+lembranca Chave sem porta | Pesada, de ferro. Horácio diz que um dia aparece a porta.
+banca 8c4438 b9b4a4
+parede a9a596
+
+* Marumbi | Marumbi | 49.5 | 525 | -25.44 | -48.92 | pico
+predio chale efe4cc 8c4a3c
+placa montanha e07a34 5a4a44 fff6e0 9c4a1c
+....W....
+...WWC...
+...WCC...
+..CWCCC..
+.CCCCWC..
+.CCCWWCC.
+CCCCCCCCC
+CCGCCGCCC
+GGGGGGGGG
+morador Janaína, montanhista | d98a48 a86c48 2b2320
+fala Subi hoje cedo. Lá de cima o seu trem parece uma lagarta educada.
+fala Regra da montanha: o topo é metade do caminho.
+fala Se vir uma lanterna lá em cima, pisque o farol. É a minha irmã.
+lembranca Pedrinha do cume | Cinza, com um risco branco. Foi emprestada pela montanha.
+banca d98a48 8a8f8c
+parede b98a5c
+
+* Engenheiro Lange | Eng. Lange | 53.4 | 420 | -25.44 | -48.89 | rio
+predio hera d9c9a8 8a6a5c
+placa trama 2f5a9c dce8f4 f4f8ff
+....Y....
+...YYY...
+....Y....
+...W.W...
+...W.W...
+..W...W..
+..W...W..
+.W.....W.
+.W.WWW.W.
+morador Tomé, desenhista | f4efe2 e0ac7e 5a3a24
+fala Desenho esta ponte desde menino. Ela melhorou bastante.
+fala Todo trilho reto é só uma curva com paciência.
+fala O engenheiro errou uma conta em 1884. Não digo onde. A ponte está ótima.
+lembranca Lápis azul | Gasto até a metade, com uma marca de dente.
+banca 3f66a0 f4ecd6
+parede c9b48c
+
+* Porto de Cima | Porto de Cima | 58.7 | 210 | -25.42 | -48.87 | varzea
+predio caiada f6eedb b0553f
+placa barco 2f7468 c89058 f8ecc8 1c4a42
+......N..
+.....N...
+....N....
+N..N....N
+NN.N...NN
+.NNNNNNN.
+..NNNNN..
+bb.bbb.bb
+.bbb.bbb.
+morador Dona Alzira, canoeira | 3f7f78 7a4c34 d8d3c8
+fala Antes do trem, tudo subia a serra no lombo. As mulas aposentaram contentes.
+fala O rio hoje está para conversa.
+fala Se cair o chapéu na água, me avise. Eu sei onde ele vai parar.
+lembranca Remo de miniatura | Cabe na mão. Serve para mexer café.
+banca 3f7f78 b58258
+parede f0e6cc
+
+* Morretes | Morretes | 68.6 | 120 | -25.48 | -48.83 | arrozal
+predio sobrado e9b09c b0553f
+placa azulejo fcfaf0 2c5cb0 244c98 c8d4ec
+.......N.
+......N..
+.Y...YN..
+.YY..YY..
+.YYY.YYY.
+..YYYYYY.
+..YYYYY..
+...YYY...
+.........
+morador Zico, do barreado | faf4e2 d79c6c 2b2320
+fala O barreado ficou doze horas no fogo. Você ficou quarenta segundos na estação. Pense nisso.
+fala Vire o prato. Se cair, a casa paga. Nunca caiu.
+fala Bala de banana não estraga. Também não sobra.
+lembranca Bala de banana | Embrulhada em papel amarelo. Provavelmente não chega ao porto.
+banca e0bd4c f0cc44
+parede f4d8a8
+
+* Saquarema | Saquarema | 85.5 | 105 | -25.53 | -48.7 | mangue
+predio palafita 8fb8b0 b89a62
+placa tabuas b8b09c 7c7464 9c3424 dcd6c4
+RR.....RR
+R.R...R.R
+RR.....RR
+.R.K.K.R.
+..RRRRR..
+.RRRRRRR.
+R.RRRRR.R
+.R.R.R.R.
+R..R.R..R
+morador Guto, catador de caranguejo | 6b8a54 a86c48 6a4430
+fala Aqui não tem nada, dizem. Tem mangue, tem guará e tem eu.
+fala O caranguejo anda de lado porque não tem pressa de chegar.
+fala Maré cheia às cinco. O trem passa, a água nem repara.
+lembranca Pena vermelha | De guará. Caiu sozinha e chegou antes do vento.
+banca c4573f e8604c
+parede a9b89a
+
+* Alexandra | Alexandra | 93.3 | 90 | -25.56 | -48.63 | litoral
+predio tabuas 86b08a a8553f
+placa bandeira f8efd8 6a3a5c 5a2a4c 3a8a4c ffffff c83c34
+....N.G..
+....NGGG.
+..PPNGG..
+.PPpPP...
+.PpPPpP..
+..PPpPP..
+..PpPP...
+...PPP...
+....P....
+morador Nonna Giulia, das uvas | 6d4a7c f0c49a e8e2d2
+fala Minha avó veio da Itália e desceu aqui por engano. Que engano bonito.
+fala Come alguma coisa, você está magro. E o trem também.
+fala A parreira é mais velha do que a estação. Ela que manda.
+lembranca Rolha escrita | De uma garrafa aberta numa festa. Alguém anotou: "foi bom".
+banca 5a8a54 8a4a7c
+parede e8c8a0
+
+* Paranaguá | Paranaguá | 109.3 | 5 | -25.52 | -48.51 | litoral
+predio neoclassica f2cf78 47706c
+placa cordame 1c3558 e0c898 ffffff b03a30
+...YYY...
+...Y.Y...
+...YYY...
+.YYYYYYY.
+....Y....
+Y...Y...Y
+YY..Y..YY
+.YYYYYYY.
+...YYY...
+morador Jorge, estivador | 34557c 7a4c34 2b2320
+fala Tudo que chega aqui queria ir para longe. Menos eu.
+fala O mar é a última estação. Ou a primeira, depende do lado.
+fala Navio apita grosso, trem apita fino. De noite eles conversam.
+lembranca Nó de marinheiro | Um pedaço de corda com um nó que não se desfaz.
+banca 34557c d9c08a
+parede e6d8b8

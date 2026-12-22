@@ -1,6 +1,7 @@
 //! Imagens do README e da página: `cargo run --release --example vitrine -- pasta`
 //! Os quadros da animação saem em RGB cru, prontos para o ffmpeg.
 use cpu_express::canvas::Canvas;
+use cpu_express::game::Key;
 use ferrovia::cena::Vista;
 use ferrovia::comboio;
 use ferrovia::disco::png;
@@ -49,11 +50,23 @@ fn main() {
     comboio::retrato_maquina(&mut c, -66, 26, Maquina::default());
     png(&dir.join("icone.png"), &c, 4).unwrap();
 
-    // Todas as placas, em duas colunas
+    // O atlas, com o trem no Pantanal
+    let mut j = Jogo::novo(None, 3);
+    j.mundo.mudar_de_linha("noroeste");
+    j.mundo.pos = 5;
+    j.cena.assentar(&j.mundo);
+    j.abrir(true);
+    j.tecla(Key::Char('3'));
+    j.tecla(Key::Enter);
+    let mut c = Canvas::new(480, 270);
+    j.desenhar_painel(&mut c);
+    png(&dir.join("atlas.png"), &c, 2).unwrap();
+
+    // Uma placa de cada ferrovia, em duas colunas
     let mut c = Canvas::new(284, 7 * 28 + 8);
     c.rect(0, 0, 284, 7 * 28 + 8, 0x14211f);
-    for i in 0..14 {
-        placas::no_papel(&mut c, 14 + (i as i32 / 7) * 140, 12 + (i as i32 % 7) * 28, i);
+    for (i, l) in ferrovia::linha::linhas().iter().take(14).enumerate() {
+        placas::no_papel(&mut c, 14 + (i as i32 / 7) * 140, 12 + (i as i32 % 7) * 28, &l.estacoes[l.n() / 2]);
     }
     png(&dir.join("placas.png"), &c, 3).unwrap();
 

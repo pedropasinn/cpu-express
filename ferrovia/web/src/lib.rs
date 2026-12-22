@@ -5,10 +5,10 @@ use cpu_express::canvas::Canvas;
 use cpu_express::game::{Ask, Key};
 use cpu_express::rng::Rng;
 use ferrovia::ambiente::{Ambiente, Mesa};
+use ferrovia::atlas;
 use ferrovia::cena::Vista;
 use ferrovia::jogo::{Jogo, PAINEL_H, PAINEL_W};
-use ferrovia::linha::{ESTACOES, N};
-use ferrovia::paradas::PARADAS;
+use ferrovia::linha::linhas as todas;
 use ferrovia::placas;
 use std::cell::RefCell;
 
@@ -139,7 +139,7 @@ pub extern "C" fn clique(x: i32, y: i32) {
 #[unsafe(no_mangle)]
 pub extern "C" fn viajar(i: u32) {
     com(|p| {
-        let i = (i as usize).min(N - 1);
+        let i = (i as usize).min(p.j.mundo.n() - 1);
         let m = &mut p.j.mundo;
         m.desce = i > 0;
         m.pos = if i == 0 { 1 } else { i - 1 };
@@ -163,17 +163,17 @@ pub extern "C" fn viajar(i: u32) {
 pub extern "C" fn placa(i: u32) -> usize {
     const VAZIO: u32 = 0x01_0203;
     com(|p| {
-        let i = (i as usize).min(N - 1);
-        let mut c = Canvas::new(placas::largura(i) + 14, placas::ALTURA + 12);
+        let i = (i as usize).min(p.j.mundo.n() - 1);
+        let mut c = Canvas::new(placas::largura(p.j.mundo.estacao(i)) + 14, placas::ALTURA + 12);
         c.px.fill(VAZIO);
-        placas::no_papel(&mut c, 6, 7, i);
+        placas::no_papel(&mut c, 6, 7, p.j.mundo.estacao(i));
         p.pinta(c.px.into_iter().map(|c| if c == VAZIO { (0, 0) } else { (c, 255) }))
     })
 }
 
 #[unsafe(no_mangle)]
 pub extern "C" fn placa_largura(i: u32) -> i32 {
-    placas::largura((i as usize).min(N - 1)) + 14
+    com(|p| placas::largura(p.j.mundo.estacao((i as usize).min(p.j.mundo.n() - 1))) + 14)
 }
 
 /// `n` amostras de som a 44,1 kHz; os efeitos pendentes entram na mistura.
@@ -220,15 +220,55 @@ pub extern "C" fn estado() -> usize {
     })
 }
 
-/// As estações e o que há em cada uma, para a página não repetir à mão o que já está no jogo.
+/// Todas as ferrovias do jogo, na ordem de `mudar`.
+#[unsafe(no_mangle)]
+pub extern "C" fn linhas() -> usize {
+    com(|p| {
+        let v: Vec<_> = (todas().iter())
+            .map(|l| {
+                serde_json::json!({
+                    "nome": l.nome, "regiao": l.regiao as usize, "rota": l.rota, "nota": l.nota,
+                    "km": l.km(), "paradas": l.n(), "atual": l.id == p.j.mundo.linha,
+                })
+            })
+            .collect();
+        p.texto = serde_json::Value::from(v).to_string();
+        p.texto.as_ptr() as usize
+    })
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn mudar(k: u32) {
+    com(|p| {
+        if let Some(l) = todas().get(k as usize) {
+            p.j.mundo.mudar_de_linha(l.id);
+            p.j.cena.assentar(&p.j.mundo);
+        }
+    });
+}
+
+/// O mapa da região da linha `k`, com ela acesa.
+#[unsafe(no_mangle)]
+pub extern "C" fn mapa(k: u32, w: i32, h: i32) -> usize {
+    com(|p| {
+        let Some(l) = todas().get(k as usize) else { return 0 };
+        let mut c = Canvas::new(w, h);
+        let m = &p.j.mundo;
+        let trem = (l.id == m.linha).then(|| (m.aqui().lon, m.aqui().lat));
+        atlas::mapa(&mut c, w, h, l.regiao, l.id, trem, p.j.cena.tempo);
+        p.pinta(c.px.into_iter().map(|c| (c, 255)))
+    })
+}
+
+/// As estações da linha atual e o que há em cada uma, para a página não repetir à mão o que já está no jogo.
 #[unsafe(no_mangle)]
 pub extern "C" fn linha() -> usize {
     com(|p| {
-        let v: Vec<_> = (0..N)
-            .map(|i| {
-                let q = &PARADAS[i];
+        let v: Vec<_> = (p.j.mundo.l().estacoes.iter())
+            .map(|e| {
+                let q = &e.parada;
                 serde_json::json!({
-                    "nome": ESTACOES[i].nome, "km": ESTACOES[i].km, "morador": q.morador, "falas": q.falas,
+                    "nome": e.nome, "km": e.km, "morador": q.morador, "falas": q.falas,
                     "lembranca": q.lembranca, "conta": q.conta,
                 })
             })

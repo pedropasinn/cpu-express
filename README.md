@@ -10,7 +10,7 @@
 
 </div>
 
-O trem desce e sobe a ferrovia entre Curitiba e Paranaguá numa faixa de 76 pixels, enquanto você trabalha. O sol da paisagem é o da sua janela. Se quiser jogar, clique nele; se não quiser, o condutor cuida da carga e a viagem segue.
+O trem percorre ferrovias reais do Brasil numa faixa de 76 pixels, enquanto você trabalha: a descida da Serra do Mar, o Pantanal, o sertão, a Amazônia. O sol da paisagem é o da sua janela. Se quiser jogar, clique nele; se não quiser, o condutor cuida da carga e a viagem segue.
 
 Não há combate, energia para recarregar nem nada para perder.
 
@@ -35,15 +35,18 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 
 ![A plataforma de Curitiba no painel](ferrovia/assets/plataforma.png)
 
-- **Paradas.** São 14, cada uma com placa, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
+- **Ferrovias.** São 16, com 165 paradas. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado.
+- **Paradas.** Cada uma tem placa, prédio, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
 - **Trem.** A posição de cada vagão conta. O correio quer a locomotiva, o tanque quer a cauda, o dormitório quer distância do barulho.
-- **Pessoas.** Cinco personagens, com quatro viagens cada. Reserve um lugar e o condutor embarca a pessoa quando passar por ela. No fim da história, ela deixa uma locomotiva.
+- **Pessoas.** Cinco personagens, com quatro viagens cada, na linha de Curitiba a Paranaguá. Reserve um lugar e o condutor embarca a pessoa quando passar por ela. No fim da história, ela deixa uma locomotiva.
 - **Cartão-postal.** O jogo guarda sozinho a vista mais bonita de cada dia.
 - **Surpresas.** Alguns acontecimentos são raros e chegam sem aviso.
 
 ![O cartão-postal do dia](ferrovia/assets/postal.png)
 
-![As placas das 14 paradas](ferrovia/assets/placas.png)
+![O atlas das ferrovias](ferrovia/assets/atlas.png)
+
+![Placas de algumas paradas](ferrovia/assets/placas.png)
 
 | Tecla | Ação |
 | --- | --- |
@@ -97,4 +100,4 @@ cargo clippy --release --all-targets -- -D warnings
 
 ## Licença
 
-[MIT](LICENSE). Componentes de terceiros em [TERCEIROS.md](TERCEIROS.md). Quilômetros da linha: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Personagens e serviços são ficção.
+[MIT](LICENSE). Componentes de terceiros em [TERCEIROS.md](TERCEIROS.md). As fontes dos dados das ferrovias também estão lá; alguns quilômetros e altitudes são aproximados. Personagens e serviços são ficção.

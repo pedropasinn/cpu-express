@@ -1,8 +1,8 @@
-//! Catorze estações baixas, no traço da paisagem, com quem de fato espera nelas.
+//! Estações baixas, no traço da paisagem, com quem de fato espera nelas.
 use crate::gente::{self, Pose};
 use crate::historias::Quem;
+use crate::linha::Estacao;
 use crate::paisagem::Tela;
-use crate::paradas::PARADAS;
 use crate::placas;
 use crate::trem::Especie;
 use cpu_express::rng::hash;
@@ -146,8 +146,67 @@ impl Obra<'_, '_> {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Predio {
+    Gare,
+    Tijolo,
+    Madeira,
+    Toras,
+    Posto,
+    Mirante,
+    Capela,
+    Chale,
+    Hera,
+    Caiada,
+    Sobrado,
+    Palafita,
+    Tabuas,
+    Neoclassica,
+    Abobada,
+    Torre,
+    Missao,
+    Enxaimel,
+    Moderna,
+    Adobe,
+    Castelo,
+    Cupula,
+}
+
+impl Predio {
+    pub fn de_nome(s: &str) -> Option<Self> {
+        use Predio::*;
+        Some(match s {
+            "gare" => Gare,
+            "tijolo" => Tijolo,
+            "madeira" => Madeira,
+            "toras" => Toras,
+            "posto" => Posto,
+            "mirante" => Mirante,
+            "capela" => Capela,
+            "chale" => Chale,
+            "hera" => Hera,
+            "caiada" => Caiada,
+            "sobrado" => Sobrado,
+            "palafita" => Palafita,
+            "tabuas" => Tabuas,
+            "neoclassica" => Neoclassica,
+            "abobada" => Abobada,
+            "torre" => Torre,
+            "missao" => Missao,
+            "enxaimel" => Enxaimel,
+            "moderna" => Moderna,
+            "adobe" => Adobe,
+            "castelo" => Castelo,
+            "cupula" => Cupula,
+            _ => return None,
+        })
+    }
+}
+
 /// `x` é a borda esquerda da plataforma.
-pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
+pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, est: &Estacao, espera: &Espera) {
+    let (tipo, parede, telha) = est.predio;
+    let claro = mix(parede, 0xffffff, 0.35);
     let mut o = Obra { t, x, y: trilho - 3 };
     // Plataforma de pedra, com a faixa clara na beira
     o.r(-4, 0, PLATAFORMA + 8, 1, 0xe6dcc4);
@@ -155,39 +214,39 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
     for k in (0..PLATAFORMA + 8).step_by(7) {
         o.r(-4 + k, -1, 1, 2, 0x7d776c);
     }
-    match i {
-        0 => {
+    match tipo {
+        Predio::Gare => {
             // Curitiba: duas alas, torre do relógio e gare de ferro
-            o.corpo(2, 58, 14, 0xf0d9a4);
+            o.corpo(2, 58, 14, parede);
             o.telhado(2, 58, 14, 3, 2, TELHA);
             for k in [6, 14, 41, 49] {
                 o.arco(k, 5, 9);
             }
-            o.corpo(23, 14, 21, 0xf7e6bc);
-            o.telhado(23, 14, 21, 4, 2, 0x47706c);
+            o.corpo(23, 14, 21, claro);
+            o.telhado(23, 14, 21, 4, 2, telha);
             o.relogio(30, 16);
-            o.porta(28, 8, 0x47706c);
-            o.cobertura(62, 25, 11, 0x47706c);
+            o.porta(28, 8, telha);
+            o.cobertura(62, 25, 11, telha);
         }
-        1 => {
+        Predio::Tijolo => {
             // Pinhais: tijolo e platibanda
-            o.corpo(6, 40, 13, 0xb8674c);
+            o.corpo(6, 40, 13, parede);
             o.r(4, 15, 44, 2, CAL);
             o.r(20, 18, 12, 3, CAL);
             for k in [10, 17, 33, 40] {
                 o.janela(k, 9, k as u64);
             }
-            o.porta(24, 8, 0x3f5a78);
-            o.cobertura(50, 34, 11, 0x3f5a78);
+            o.porta(24, 8, telha);
+            o.cobertura(50, 34, 11, telha);
             o.banco(60);
         }
-        2 => {
+        Predio::Madeira => {
             // Piraquara: madeira amarela com lambrequim
-            o.corpo(8, 36, 11, 0xe9bf62);
+            o.corpo(8, 36, 11, parede);
             for k in (10..42).step_by(4) {
-                o.r(k, 10, 1, 8, 0xd3a650);
+                o.r(k, 10, 1, 8, mix(parede, 0x5a3820, 0.18));
             }
-            o.telhado(8, 36, 11, 7, 2, TELHA);
+            o.telhado(8, 36, 11, 7, 2, telha);
             o.lambrequim(8, 36, 11);
             o.janela(13, 8, 2);
             o.janela(34, 8, 3);
@@ -197,13 +256,13 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             o.vaso(62, 0xd98fb0);
             o.lampiao(74);
         }
-        3 => {
+        Predio::Toras => {
             // Roça Nova: abrigo de toras e lenha empilhada
-            o.corpo(10, 26, 10, 0x9a6a48);
+            o.corpo(10, 26, 10, parede);
             for k in 0..5 {
-                o.r(10, 9 - k * 2, 26, 1, 0x7d5540);
+                o.r(10, 9 - k * 2, 26, 1, mix(parede, 0x3a2418, 0.3));
             }
-            o.telhado(10, 26, 10, 7, 2, 0x6b6f66);
+            o.telhado(10, 26, 10, 7, 2, telha);
             o.janela(14, 7, 4);
             o.porta(26, 7, 0x5a4034);
             for l in 0..3 {
@@ -214,10 +273,10 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             }
             o.lampiao(74);
         }
-        4 => {
+        Predio::Posto => {
             // Banhado: posto de serviço e caixa d'água
-            o.corpo(4, 24, 10, 0xd3d6cc);
-            o.telhado(4, 24, 10, 5, 2, 0x47706c);
+            o.corpo(4, 24, 10, parede);
+            o.telhado(4, 24, 10, 5, 2, telha);
             o.janela(9, 7, 1);
             o.porta(18, 7, MADEIRA);
             for k in [42, 54] {
@@ -235,29 +294,29 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             o.r(36, 15, 4, 1, 0x40505a);
             o.banco(68);
         }
-        5 => {
+        Predio::Mirante => {
             // Véu de Noiva: mirante com telhado de sapê
-            o.r(6, 7, 48, 1, MADEIRA);
-            o.r(6, 4, 48, 1, MADEIRA);
+            o.r(6, 7, 48, 1, parede);
+            o.r(6, 4, 48, 1, parede);
             for k in (6..55).step_by(6) {
-                o.r(k, 7, 1, 7, MADEIRA);
+                o.r(k, 7, 1, 7, parede);
             }
             for k in [18, 41] {
                 o.r(k, 14, 2, 14, 0x5f4538);
             }
-            o.telhado(14, 32, 14, 8, 2, 0xb89a62);
+            o.telhado(14, 32, 14, 8, 2, telha);
             o.r(26, 7, 3, 2, 0x34444c);
             o.r(27, 5, 1, 5, 0x34444c);
             o.vaso(60, 0xf4ecf0);
             o.lampiao(74);
         }
-        6 => {
+        Predio::Capela => {
             // Cadeado: capela de pedra na beira do abismo
-            o.corpo(14, 22, 12, 0xc6c3b6);
+            o.corpo(14, 22, 12, parede);
             for k in 0..9 {
-                o.r(15 + (k * 7) % 17, 3 + k, 3, 1, 0xa9a698);
+                o.r(15 + (k * 7) % 17, 3 + k, 3, 1, mix(parede, 0x5a5a5a, 0.25));
             }
-            o.telhado(14, 22, 12, 8, 1, 0x5f6f78);
+            o.telhado(14, 22, 12, 8, 1, telha);
             o.r(24, 26, 1, 6, 0xf6eedb);
             o.r(22, 24, 5, 1, 0xf6eedb);
             o.arco(22, 6, 9);
@@ -266,13 +325,13 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             o.vaso(58, 0xe5bd4e);
             o.lampiao(74);
         }
-        7 => {
+        Predio::Chale => {
             // Marumbi: chalé de montanha
-            o.corpo(8, 32, 9, 0xefe4cc);
+            o.corpo(8, 32, 9, parede);
             for k in [8, 18, 28, 38] {
                 o.r(k, 9, 1, 9, MADEIRA);
             }
-            o.telhado(8, 32, 9, 13, 1, 0x8c4a3c);
+            o.telhado(8, 32, 9, 13, 1, telha);
             o.janela(22, 15, 1);
             o.janela(12, 7, 4);
             o.janela(32, 7, 1);
@@ -285,10 +344,10 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             }
             o.bandeira(76, 20, 0xe0a94c);
         }
-        8 => {
+        Predio::Hera => {
             // Engenheiro Lange: casa velha tomada pela hera
-            o.corpo(8, 34, 12, 0xd9c9a8);
-            o.telhado(8, 34, 12, 4, 3, 0x8a6a5c);
+            o.corpo(8, 34, 12, parede);
+            o.telhado(8, 34, 12, 4, 3, telha);
             o.janela(13, 8, 3);
             o.janela(33, 8, 4);
             o.porta(23, 8, 0x47706c);
@@ -306,11 +365,11 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             o.cobertura(46, 24, 10, 0x6b6f66);
             o.lampiao(80);
         }
-        9 => {
+        Predio::Caiada => {
             // Porto de Cima: casa caiada de azul e branco
-            o.corpo(6, 42, 11, CAL);
+            o.corpo(6, 42, 11, parede);
             o.r(6, 3, 42, 3, 0x4c7aa4);
-            o.telhado(6, 42, 11, 4, 2, TELHA);
+            o.telhado(6, 42, 11, 4, 2, telha);
             for k in [11, 19, 32, 40] {
                 o.r(k - 1, 9, 5, 6, 0x4c7aa4);
                 o.janela(k, 8, k as u64);
@@ -320,30 +379,30 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             o.banco(60);
             o.lampiao(78);
         }
-        10 => {
+        Predio::Sobrado => {
             // Morretes: sobrado colonial rosado
-            o.corpo(8, 38, 19, 0xe9b09c);
+            o.corpo(8, 38, 19, parede);
             o.r(6, 10, 42, 1, CAL);
-            o.telhado(8, 38, 19, 3, 3, TELHA);
+            o.telhado(8, 38, 19, 3, 3, telha);
             for k in [12, 20, 28, 36] {
                 o.janela(k, 16, k as u64 / 3);
                 o.arco(k - 1, 5, 7);
             }
-            o.cobertura(50, 34, 10, TELHA);
+            o.cobertura(50, 34, 10, telha);
             o.vaso(56, 0xe5bd4e);
             o.vaso(74, 0xd98fb0);
         }
-        11 => {
+        Predio::Palafita => {
             // Saquarema: palafita à beira do mangue
             for k in [10, 20, 30, 40] {
                 o.r(k, 5, 1, 5, 0x5f4538);
             }
             o.r(6, 5, 40, 1, MADEIRA);
-            o.r(9, 13, 32, 8, 0x8fb8b0);
+            o.r(9, 13, 32, 8, parede);
             for k in (11..40).step_by(4) {
-                o.r(k, 13, 1, 8, 0x7aa39c);
+                o.r(k, 13, 1, 8, mix(parede, 0x40605c, 0.25));
             }
-            o.telhado(9, 32, 13, 5, 2, 0xb89a62);
+            o.telhado(9, 32, 13, 5, 2, telha);
             o.janela(14, 11, 1);
             o.janela(32, 11, 4);
             o.r(23, 12, 5, 7, 0xc4573f);
@@ -358,13 +417,13 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
                 }
             }
         }
-        12 => {
+        Predio::Tabuas => {
             // Alexandra: madeira verde
-            o.corpo(8, 34, 11, 0x86b08a);
+            o.corpo(8, 34, 11, parede);
             for k in (10..40).step_by(3) {
-                o.r(k, 10, 1, 8, 0x739c7a);
+                o.r(k, 10, 1, 8, mix(parede, 0x3a5a40, 0.25));
             }
-            o.telhado(8, 34, 11, 6, 2, 0xa8553f);
+            o.telhado(8, 34, 11, 6, 2, telha);
             o.lambrequim(8, 34, 11);
             o.janela(13, 8, 1);
             o.janela(32, 8, 3);
@@ -373,9 +432,9 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
             o.bandeira(66, 19, 0x4c7a94);
             o.lampiao(80);
         }
-        _ => {
+        Predio::Neoclassica => {
             // Paranaguá: fachada neoclássica de frente para o porto
-            o.corpo(2, 62, 15, 0xf2cf78);
+            o.corpo(2, 62, 15, parede);
             o.r(0, 17, 66, 2, CAL);
             for k in 0..8 {
                 o.r(3 + k * 8, 14, 1, 14, CAL);
@@ -383,28 +442,163 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, i: usize, espera: &Espera) {
                     o.arco(5 + k * 8, 5, 10);
                 }
             }
-            o.corpo(24, 17, 18, 0xf7e2a4);
+            o.corpo(24, 17, 18, claro);
             for k in 0..6 {
                 o.r(22 + k * 2, 19 + k, 21 - k * 4, 1, CAL);
             }
             o.relogio(32, 15);
-            o.porta(30, 8, 0x47706c);
-            o.cobertura(67, 20, 11, 0x47706c);
+            o.porta(30, 8, telha);
+            o.cobertura(67, 20, 11, telha);
+        }
+        Predio::Abobada => {
+            // Grande nave de ferro e vidro
+            for k in 0..=62i32 {
+                let d = k - 31;
+                let h = (((961 - d * d) as f32).sqrt() * 0.62) as i32 + 5;
+                o.r(1 + k, h, 1, h, mix(0xa9cdd2, 0x4d6470, (k % 8) as f32 * 0.02));
+                o.r(1 + k, h + 1, 1, 2, telha);
+                if k % 8 == 3 {
+                    o.r(1 + k, h, 1, h, telha);
+                }
+            }
+            o.r(1, 12, 63, 1, telha);
+            o.r(1, 7, 63, 7, parede);
+            for k in 0..7 {
+                o.arco(4 + k * 9, 5, 6);
+            }
+            o.corpo(66, 10, 24, parede);
+            o.telhado(66, 10, 24, 5, 1, telha);
+            o.relogio(71, 20);
+        }
+        Predio::Torre => {
+            // Corpo comprido e torre alta de relógio
+            o.corpo(14, 58, 13, parede);
+            o.telhado(14, 58, 13, 4, 2, telha);
+            for k in 0..6 {
+                o.arco(27 + k * 7, 4, 8);
+            }
+            o.corpo(4, 14, 29, parede);
+            o.r(3, 21, 16, 1, claro);
+            o.telhado(4, 14, 29, 7, 1, telha);
+            o.r(10, 40, 1, 4, telha);
+            o.relogio(11, 25);
+            o.arco(8, 6, 9);
+        }
+        Predio::Missao => {
+            // Arcada de adobe, frontão curvo e sino
+            o.corpo(4, 62, 11, parede);
+            o.telhado(4, 62, 11, 2, 2, telha);
+            for k in 0..7 {
+                o.arco(7 + k * 8, 5, 8);
+            }
+            o.corpo(26, 18, 17, claro);
+            for (k, w) in [(0, 14), (1, 12), (2, 8), (3, 6), (4, 4)] {
+                o.r(35 - w / 2, 18 + k, w, 1, claro);
+            }
+            o.r(33, 19, 4, 4, 0x4d6470);
+            o.r(34, 18, 2, 2, 0xe0b04c);
+            o.porta(32, 9, 0x6e4c3c);
+        }
+        Predio::Enxaimel => {
+            o.corpo(8, 38, 16, parede);
+            for k in [8, 17, 27, 36, 45] {
+                o.r(k, 16, 1, 16, 0x5a3e30);
+            }
+            o.r(8, 9, 38, 1, 0x5a3e30);
+            for k in 0..6 {
+                o.r(10 + k, 3 + k, 1, 1, 0x5a3e30);
+                o.r(44 - k, 3 + k, 1, 1, 0x5a3e30);
+            }
+            o.telhado(8, 38, 16, 11, 1, telha);
+            o.janela(21, 22, 1);
+            o.janela(30, 22, 4);
+            for k in [12, 21, 31, 40] {
+                o.janela(k, 14, k as u64 / 3);
+            }
+            o.porta(20, 7, 0x47706c);
+            o.vaso(50, 0xc4573f);
+            o.banco(58);
+            o.lampiao(78);
+        }
+        Predio::Moderna => {
+            // Laje fina, vidro inteiriço e uma marquise que se solta
+            o.r(4, 13, 60, 13, 0x8fb4bc);
+            for k in 0..12 {
+                o.r(4 + k * 5, 12, 1, 12, parede);
+                o.t.janela(o.x + 5 + k * 5, o.y - 11, 4, 8, k as u64 * 3 + 1);
+            }
+            o.r(4, 3, 60, 3, parede);
+            o.r(0, 16, 84, 3, telha);
+            o.r(0, 17, 84, 1, claro);
+            for k in [70, 81] {
+                o.r(k, 13, 1, 13, 0x5a666c);
+            }
+            o.banco(71);
+        }
+        Predio::Adobe => {
+            o.corpo(6, 46, 11, parede);
+            o.corpo(16, 20, 17, claro);
+            for k in 0..9 {
+                o.r(8 + k * 5, 10, 2, 1, 0x6e4c3c);
+            }
+            for k in [19, 25, 31] {
+                o.r(k, 16, 2, 1, 0x6e4c3c);
+            }
+            o.r(5, 12, 48, 1, claro);
+            for k in [10, 40] {
+                o.janela(k, 7, k as u64 / 7);
+            }
+            o.porta(23, 8, telha);
+            o.cobertura(56, 26, 10, telha);
+            o.vaso(64, 0xe08a4c);
+        }
+        Predio::Castelo => {
+            o.corpo(12, 40, 14, parede);
+            for k in 0..10 {
+                o.r(12 + k * 4, 16, 2, 2, parede);
+            }
+            for x in [4, 48] {
+                o.corpo(x, 11, 22, parede);
+                o.telhado(x, 11, 22, 8, 1, telha);
+                o.janela(x + 4, 18, x as u64);
+            }
+            for k in [18, 38] {
+                o.janela(k, 10, k as u64);
+            }
+            o.arco(27, 8, 10);
+            o.bandeira(31, 27, telha);
+            o.lampiao(74);
+        }
+        Predio::Cupula => {
+            o.corpo(2, 66, 14, parede);
+            o.r(0, 16, 70, 2, claro);
+            for k in [6, 14, 50, 58] {
+                o.arco(k, 5, 10);
+            }
+            o.corpo(23, 24, 19, claro);
+            for k in -11i32..=11 {
+                let h = ((121 - k * k) as f32).sqrt() as i32;
+                o.r(35 + k, 19 + h, 1, h, if k < 3 { telha } else { mix(telha, 0x20303c, 0.25) });
+            }
+            o.r(34, 34, 2, 5, claro);
+            for k in [26, 33, 40] {
+                o.arco(k, 5, 12);
+            }
         }
     }
-    anexo(&mut o, i, espera);
-    plataforma(&mut o, i, espera);
+    anexo(&mut o, est, espera);
+    plataforma(&mut o, est, espera);
     if trilho >= 56 {
         // Há céu de sobra: a placa vira um pórtico sobre a estação.
-        placas::fincar(o.t, x + 44 - placas::largura(i) / 2, o.y, i, 47);
+        placas::fincar(o.t, x + 44 - placas::largura(est) / 2, o.y, est, 47);
     } else {
-        placas::fincar(o.t, x + PLATAFORMA + 8, o.y, i, 25);
+        placas::fincar(o.t, x + PLATAFORMA + 8, o.y, est, 25);
     }
 }
 
 /// O que acontece ao lado do prédio: banca, banco, bicho, semáforo e o chefe da estação.
-fn anexo(o: &mut Obra, i: usize, e: &Espera) {
-    let p = &PARADAS[i];
+fn anexo(o: &mut Obra, est: &Estacao, e: &Espera) {
+    let p = &est.parada;
     let (toldo, mercadoria) = p.banca;
     // Banca
     o.r(92, 6, 18, 6, 0xa87a56);
@@ -426,7 +620,7 @@ fn anexo(o: &mut Obra, i: usize, e: &Espera) {
     o.lampiao(116);
     o.banco(121);
     // Bicho da casa
-    let r = hash(i as i64, 431);
+    let r = hash(est.semente(), 431);
     let bx = 123 + (r >> 4) as i32 % 5;
     let rabo = i32::from((o.t.t * 2.0).sin() > 0.4);
     if r.is_multiple_of(2) {
@@ -464,7 +658,8 @@ fn anexo(o: &mut Obra, i: usize, e: &Espera) {
     o.t.brilho(o.x + 152, o.y - h, 7, 0.4);
 }
 
-fn plataforma(o: &mut Obra, i: usize, e: &Espera) {
+fn plataforma(o: &mut Obra, est: &Estacao, e: &Espera) {
+    let i = est.semente();
     // Cargas encostadas na ponta de lá
     let mut cx = LARGURA - 6;
     for especie in &e.cargas {
@@ -504,7 +699,7 @@ fn plataforma(o: &mut Obra, i: usize, e: &Espera) {
         }
     }
     for k in 0..e.gente.min(7) as i32 {
-        let h = hash(i as i64 * 40 + i64::from(k), 411);
+        let h = hash(i * 40 + i64::from(k), 411);
         let x = 5 + k * 9 + (h % 5) as i32;
         const ROUPA: [Rgb; 6] = [0xc4573f, 0x3f7f8c, 0xe0a94c, 0x6b8a54, 0x8a5f94, 0xd9c8a4];
         const PELE: [Rgb; 4] = [0xf0c49a, 0xd79c6c, 0xa86c48, 0x7a4c34];

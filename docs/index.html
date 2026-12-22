@@ -45,6 +45,15 @@ input[type=range]{width:100%;height:32px;accent-color:var(--sinal);cursor:pointe
 #painel{width:100%;aspect-ratio:16/9;border-radius:6px;cursor:pointer;background:#1a1b26;touch-action:manipulation}
 .lado{display:grid;gap:20px}
 .lado p{color:var(--leve)}
+.atlas{display:grid;grid-template-columns:minmax(0,640px) minmax(280px,1fr);gap:clamp(24px,4vw,64px);margin-top:28px;align-items:start}
+#mapa{width:100%;aspect-ratio:32/25;border-radius:6px;background:#9cc4cc}
+.regioes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.regioes[hidden]{display:none}
+.rotas{display:flex;flex-wrap:wrap;gap:8px}
+.rotas button{min-height:40px;padding:0 14px;font-size:15px;background:var(--alto)}
+.rotas button:hover{background:#2b433d}
+.regioes button[aria-pressed=true],.rotas button[aria-pressed=true]{background:var(--sinal);color:#1b0d08}
+.rota{margin-top:22px;min-height:120px}.rota p{color:var(--leve);margin-top:4px}
 .linha{display:flex;flex-wrap:wrap;gap:14px 10px;margin-top:32px}
 .linha button{background:none;padding:6px;min-height:0;border-radius:6px}
 .linha button:hover{background:var(--alto)}
@@ -64,7 +73,7 @@ footer{padding:48px 5vw;color:var(--leve);font-size:15px;display:flex;flex-wrap:
 #borda{position:fixed;left:0;right:0;bottom:0;height:76px;z-index:5;transform:translateY(100%);transition:transform .5s;background:#14211f;cursor:pointer;padding:0;border-radius:0;display:block;min-height:0;overflow:hidden}
 #borda.vem{transform:none}
 #borda canvas{height:100%}
-@media(max-width:900px){.jogo,.coisas,.tres,#cidade{grid-template-columns:minmax(0,1fr)}.hora{top:auto;bottom:16px;right:5vw;left:5vw;width:auto;color:#fff;display:flex;gap:16px;align-items:center}.hora output{font-size:24px;margin:0}.linha{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.linha button{flex:none}.comando{flex-wrap:wrap;padding:16px}.comando code{flex:1 1 100%}}
+@media(max-width:900px){.atlas,.jogo,.coisas,.tres,#cidade{grid-template-columns:minmax(0,1fr)}.hora{top:auto;bottom:16px;right:5vw;left:5vw;width:auto;color:#fff;display:flex;gap:16px;align-items:center}.hora output{font-size:24px;margin:0}.linha{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.linha button{flex:none}.comando{flex-wrap:wrap;padding:16px}.comando code{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#borda{transition:none}}
 </style>
 </head>
@@ -84,7 +93,7 @@ footer{padding:48px 5vw;color:var(--leve);font-size:15px;display:flex;flex-wrap:
   <div class="jogo">
     <canvas id="painel" width="480" height="270" tabindex="0" role="application" aria-label="Painel do CPU Express. Use as setas, Enter e os números de 1 a 6."></canvas>
     <div class="lado">
-      <p>Clique em quem está na plataforma. As pessoas têm nome, destino e um pedido; as cargas rendem mais no vagão certo, na posição certa.</p>
+      <p>Clique em quem está na plataforma. Cada carga rende mais no vagão certo, na posição certa, e na linha do Paraná cinco pessoas têm história para contar.</p>
       <p>Toque o sino para partir. Se você não fizer nada, o condutor cuida da carga e o trem segue sozinho.</p>
       <p>Aqui é uma amostra: a viagem recomeça quando a página fecha. Instalado, o jogo guarda tudo.</p>
       <div class="acoes"><button id="pausa" aria-pressed="false">Pausar</button></div>
@@ -92,7 +101,15 @@ footer{padding:48px 5vw;color:var(--leve);font-size:15px;display:flex;flex-wrap:
   </div>
 </section>
 <section class="faixa" id="viajar">
-  <h2>De Curitiba ao mar, em 14 paradas</h2>
+  <h2 id="conta">As ferrovias</h2>
+  <div class="atlas">
+    <canvas id="mapa" role="img" aria-label="Mapa com a ferrovia escolhida em destaque"></canvas>
+    <div>
+      <div class="regioes" id="regioes" role="group" aria-label="Região"></div>
+      <div class="rotas" id="rotas"></div>
+      <div class="rota" aria-live="polite"><h3 id="r-rota"></h3><p id="r-nota"></p><p id="r-km"></p></div>
+    </div>
+  </div>
   <div class="linha" id="linha"></div>
   <div id="cidade" aria-live="polite">
     <div><h3 id="c-nome">Escolha uma placa</h3><p id="c-km">O trem vai até lá.</p></div>
@@ -119,7 +136,7 @@ footer{padding:48px 5vw;color:var(--leve);font-size:15px;display:flex;flex-wrap:
   </div>
 </section>
 </main>
-<footer><span>Licença MIT. Personagens e serviços são ficção.</span><span>Quilômetros da linha: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</span><a href="https://github.com/pedropasinn/cpu-express">Código no GitHub</a></footer>
+<footer><span>Licença MIT. Personagens e serviços são ficção.</span><span>Quilômetros e coordenadas: <a href="http://www.estacoesferroviarias.com.br/">Estações Ferroviárias do Brasil</a> e © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Contornos: Natural Earth.</span><a href="https://github.com/pedropasinn/cpu-express">Código no GitHub</a></footer>
 <button id="borda" aria-label="Voltar ao painel do jogo"><canvas id="faixa"></canvas></button>
 <script type="module">
 const $=s=>document.getElementById(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -141,13 +158,38 @@ $('hora').value=agora.getHours()+agora.getMinutes()/60;porHora(+$('hora').value)
 $('hora').oninput=e=>porHora(+e.target.value);
 $('cpu').oninput=e=>x.cpu(e.target.value/100);
 
-const cidades=texto(x.linha());
+const linhas=texto(x.linhas()),nomes=['Brasil','Europa','Estados Unidos'];
+let cidades=[],atual=0;
+const soma=linhas.reduce((a,l)=>a+l.paradas,0);
+$('conta').textContent=`${linhas.length} ferrovias, ${soma} paradas`;
+const aperta=(e,k)=>[...e.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+nomes.forEach((n,r)=>{
+  const k=linhas.findIndex(l=>l.regiao===r);if(k<0)return;
+  const b=document.createElement('button');b.textContent=n;b.dataset.k=r;b.onclick=()=>escolhe(k);$('regioes').append(b);
+});
+if($('regioes').children.length<2)$('regioes').hidden=true;
+function escolhe(k){
+  const l=linhas[atual=k];
+  aperta($('regioes'),l.regiao);$('rotas').replaceChildren();
+  linhas.forEach((q,i)=>{
+    if(q.regiao!==l.regiao)return;
+    const b=document.createElement('button');b.textContent=q.nome;b.dataset.k=i;b.onclick=()=>escolhe(i);$('rotas').append(b);
+  });
+  aperta($('rotas'),k);
+  $('r-rota').textContent=l.rota;$('r-nota').textContent=l.nota;
+  $('r-km').textContent=`${Math.round(l.km).toLocaleString('pt-BR')} km, ${l.paradas} paradas.`;
+  x.mudar(k);placas();x.viajar(1);mostra(1);desenhaMapa();
+}
+const desenhaMapa=()=>pinta($('mapa'),x.mapa(atual,320,250),320,250);
+function placas(){
+cidades=texto(x.linha());$('linha').replaceChildren();
 cidades.forEach((c,i)=>{
   const b=document.createElement('button'),t=document.createElement('canvas');
   b.setAttribute('aria-label',`Viajar para ${c.nome}`);b.setAttribute('aria-pressed','false');
   const w=x.placa_largura(i);pinta(t,x.placa(i),w,27);t.style.width=w*2+'px';b.append(t);
   b.onclick=()=>{x.viajar(i);mostra(i)};$('linha').append(b);
 });
+}
 function mostra(i){
   const c=cidades[i];
   [...$('linha').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
@@ -194,7 +236,7 @@ const olheiro=new IntersectionObserver(es=>es.forEach(e=>{
   $('borda').classList.toggle('vem',!vista.topo);
   x.olhando(vista.painel?1:0);
 }),{threshold:.05});
-['topo','painel'].forEach(i=>olheiro.observe($(i)));
+['topo','painel','mapa'].forEach(i=>olheiro.observe($(i)));
 
 let antes=0,quadro=0,claro;
 function desenha(){
@@ -216,6 +258,7 @@ function desenha(){
     pinta($('faixa'),x.faixa(w,38,esc),w*esc,38);
     $('faixa').style.width=w*esc/d+'px';$('borda').style.height=38*esc/d+'px';
   }
+  if(vista.mapa&&quadro%12===0)desenhaMapa();
   if(vista.painel)pinta($('painel'),x.painel(),480,270);
 }
 function anda(t){
@@ -223,7 +266,7 @@ function anda(t){
   x.avancar(dt);toca();desenha();
   requestAnimationFrame(anda);
 }
-x.viajar(5);x.avancar(.05);
+escolhe(0);x.viajar(5);mostra(5);x.avancar(.05);
 if(calmo){x.tecla(112);estado();const p=()=>{x.avancar(.02);desenha();setTimeout(()=>requestAnimationFrame(p),100)};p()}
 else requestAnimationFrame(t=>{antes=t;anda(t)});
 </script>

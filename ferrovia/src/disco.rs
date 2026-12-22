@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use std::io;
 use std::path::{Path, PathBuf};
 
-const VERSAO: u32 = 1;
+const VERSAO: u32 = 2;
 
 fn base(var: &str, padrao: &str) -> PathBuf {
     std::env::var_os(var)

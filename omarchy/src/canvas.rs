@@ -209,6 +209,7 @@ impl Canvas {
             Mark::None => &[],
             Mark::Acute => &[(3, 0), (2, 1)],
             Mark::Grave => &[(1, 0), (2, 1)],
+            Mark::Trema => &[(1, 1), (3, 1)],
             Mark::Circ => &[(2, 0), (1, 1), (3, 1)],
             Mark::Tilde => &[(1, 0), (2, 0), (4, 0), (0, 1), (3, 1)],
             Mark::Cedilla => &[(2, 7), (1, 8)],
@@ -260,6 +261,7 @@ enum Mark {
     Acute,
     Grave,
     Circ,
+    Trema,
     Tilde,
     Cedilla,
 }
@@ -267,8 +269,9 @@ enum Mark {
 fn decompose(ch: char) -> (char, Mark) {
     let table = [
         ("áéíóúÁÉÍÓÚ", "aeiouAEIOU", Mark::Acute),
-        ("àÀ", "aA", Mark::Grave),
-        ("âêôÂÊÔ", "aeoAEO", Mark::Circ),
+        ("àèìòùÀÈÌÒÙ", "aeiouAEIOU", Mark::Grave),
+        ("âêîôûÂÊÎÔÛ", "aeiouAEIOU", Mark::Circ),
+        ("äëïöüÄËÏÖÜ", "aeiouAEIOU", Mark::Trema),
         ("ãõñÃÕÑ", "aonAON", Mark::Tilde),
         ("çÇ", "cC", Mark::Cedilla),
     ];

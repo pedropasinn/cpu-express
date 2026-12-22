@@ -1,5 +1,6 @@
 //! CPU Express, edição ferrovia: regras puras (`mundo`, `trem`) separadas de tela e Wayland.
 pub mod ambiente;
+pub mod atlas;
 pub mod camadas;
 pub mod cena;
 pub mod comboio;
@@ -14,11 +15,11 @@ pub mod linha;
 pub mod momentos;
 pub mod mundo;
 pub mod paisagem;
-pub mod paradas;
 pub mod placas;
 pub mod quadros;
 pub mod sistema;
 pub mod trem;
 pub mod ui;
+pub mod vista;
 #[cfg(target_os = "linux")]
 pub mod wayland;

@@ -65,4 +65,10 @@ Bibliotecas Rust compiladas no programa, com a licença que cada uma declara. O 
 | zlib-rs | 0.6.10 | Zlib |
 | zmij | 1.0.23 | MIT |
 
+Dados das ferrovias:
+
+- Contornos do atlas: [Natural Earth](https://www.naturalearthdata.com), domínio público.
+- Quilômetros da linha Curitiba–Paranaguá e várias coordenadas: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+- Quilômetros e altitudes das outras linhas brasileiras: consultados em [Estações Ferroviárias do Brasil](http://www.estacoesferroviarias.com.br), que se apoia sobretudo no Guia Geral das Estradas de Ferro. Alguns valores são estimados.
+
 A página usa a fonte [Figtree](https://github.com/erikdkennedy/figtree), sob a SIL Open Font License 1.1.

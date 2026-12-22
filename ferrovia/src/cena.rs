@@ -6,13 +6,13 @@ pub use crate::comboio::{MAQUINA, PASSO};
 use crate::estacoes::{self, Espera, PLATAFORMA};
 use crate::gente::{self, Pose};
 use crate::historias::Quem;
-use crate::linha::{ESTACOES, N, trecho};
 use crate::momentos::{MOMENTOS, Momento};
-use crate::mundo::{Mundo, PARADA, PX_KM};
-use crate::paisagem::{self, Lugar, Tela, dupla, onda, sol_baixo};
+use crate::mundo::{Mundo, PARADA};
+use crate::paisagem::{self, Lugar, Tela, onda, sol_baixo};
 use crate::placas::letras;
 use crate::trem::{Carro, Especie};
-use cpu_express::art::{Biome, Land, Weather};
+use crate::vista::{self, Flora};
+use cpu_express::art::Weather;
 use cpu_express::canvas::{Canvas, width};
 use cpu_express::rng::{Rng, hash};
 use cpu_express::sprites::natural;
@@ -82,8 +82,8 @@ pub struct Cena {
     pub adiante: f32,
     dist: f64,
     parado: f32,
-    agora: Land,
-    depois: Land,
+    agora: Weather,
+    depois: Weather,
     troca: f32,
     /// Lugares correspondentes a `agora` e `depois`, para o fundo.
     lugar: [Lugar; 2],
@@ -122,8 +122,6 @@ pub struct Vista {
     pub placar: Option<(bool, Option<String>)>,
 }
 
-const SECO: Land = Land { biome: Biome::GreenValley, tags: &[], weather: Weather::Clear, seed: 1 };
-
 impl Default for Cena {
     fn default() -> Self {
         Self {
@@ -134,10 +132,20 @@ impl Default for Cena {
             adiante: 0.0,
             dist: 0.0,
             parado: 9.0,
-            agora: SECO,
-            depois: SECO,
+            agora: Weather::Clear,
+            depois: Weather::Clear,
             troca: 1.0,
-            lugar: [Lugar { trecho: 0, nivel: 0, clima: Weather::Clear, var: 0, mes: 12 }; 2],
+            lugar: [Lugar {
+                vista: vista::Vista::Metropole,
+                semente: 0,
+                flora: Flora::Sul,
+                neve: false,
+                plano: false,
+                nivel: 0,
+                clima: Weather::Clear,
+                var: 0,
+                mes: 12,
+            }; 2],
             fumo: Vec::new(),
             folga: 0.0,
             selos: Vec::new(),
@@ -162,19 +170,30 @@ fn parte(m: &Mundo) -> i64 {
     (m.feito / m.trecho_km() * 3.0).clamp(0.0, 2.0) as i64
 }
 
-/// Trechos com água rasa entre a via e a janela.
-fn alagado(trecho: usize) -> bool {
-    matches!(trecho, 4 | 8 | 11 | 12)
+fn mes(m: &Mundo) -> u8 {
+    m.dia.data.get(5..7).and_then(|s| s.parse().ok()).unwrap_or(12)
 }
 
 /// O mesmo trecho muda de humor a cada dia.
 fn lugar_do_dia(m: &Mundo, trecho: usize, perto: usize) -> Lugar {
     let dia = m.dia.data.bytes().fold(3i64, |a, b| a * 31 + i64::from(b));
-    let mes = m.dia.data.get(5..7).and_then(|s| s.parse().ok()).unwrap_or(12);
+    let mes = mes(m);
     // Viagem longa, humor que muda: três partes por trecho, nunca duas iguais seguidas.
     let parte = if m.desce { parte(m) } else { 2 - parte(m) };
-    let var = ((hash(dia, 500 + trecho as i64) as i64 % 4 + parte * [1, 3][(hash(dia, 540) % 2) as usize]) % 4) as u8;
-    Lugar { trecho, nivel: m.nivel(perto), clima: Weather::Clear, var, mes }
+    let l = m.l();
+    let semente = l.semente(trecho);
+    let var = ((hash(dia, 500 + semente) as i64 % 4 + parte * [1, 3][(hash(dia, 540) % 2) as usize]) % 4) as u8;
+    Lugar {
+        vista: l.vista(trecho),
+        semente,
+        flora: l.flora(trecho),
+        neve: l.neva(trecho, mes),
+        plano: l.plano(trecho),
+        nivel: m.nivel(perto),
+        clima: Weather::Clear,
+        var,
+        mes,
+    }
 }
 
 fn espera(m: &Mundo, i: usize) -> Espera {
@@ -216,7 +235,7 @@ fn camera(w: i32, comp: i32, foco: Option<usize>) -> i32 {
 impl Cena {
     /// Quanto da água rasa está à vista, de 0 a 1. Só muda quando o trecho muda.
     pub fn cheia(&self) -> f32 {
-        let [de, para] = self.lugar.map(|l| f32::from(u8::from(alagado(l.trecho))));
+        let [de, para] = self.lugar.map(|l| f32::from(u8::from(l.vista.alagado())));
         de + (para - de) * self.troca
     }
 
@@ -225,33 +244,35 @@ impl Cena {
         let cam = camera(w, comprimento(m), None);
         (0..m.trem.len()).map(|i| (i, cam + i as i32 * PASSO, PASSO - 4)).collect()
     }
-    fn paisagem(&self, m: &Mundo) -> Land {
+    fn clima(&self, m: &Mundo) -> Weather {
         let i = m.trecho();
-        let perto = if parte(m) == 0 { m.pos } else { m.proxima() };
-        let (biome, tags) = trecho(i, m.nivel(perto));
         let dia = m.dia.data.bytes().fold(7i64, |a, b| a * 31 + i64::from(b));
         // Memória no limite vira tempestade; fora isso, o tempo muda por trecho e por dia.
-        let weather = if self.memoria > 0.90 || matches!(self.momento, Some((Momento::Temporal, t)) if t >= 0.0) {
+        if self.memoria > 0.90 || matches!(self.momento, Some((Momento::Temporal, t)) if t >= 0.0) {
             Weather::Thunderstorm
         } else {
-            match (biome, hash(dia, i as i64 * 3 + i64::from(parte(m) == 2) + 90) % 12) {
-                (Biome::Forest, 0..=3) => Weather::Fog,
-                (Biome::Forest | Biome::Coast, 4..=5) => Weather::Rain,
-                (_, 6..=7) => Weather::Cloudy,
-                _ => Weather::Clear,
-            }
-        };
-        Land { biome, tags, weather, seed: 40 + i as u64 }
+            let r = hash(dia, m.l().semente(i) * 3 + i64::from(parte(m) == 2) + 90) % 12;
+            m.vista().tempo(r, m.l().neva(i, mes(m)))
+        }
     }
 
     fn lugar(&self, m: &Mundo) -> Lugar {
         let perto = if parte(m) == 0 { m.pos } else { m.proxima() };
-        Lugar { clima: self.paisagem(m).weather, ..lugar_do_dia(m, m.trecho(), perto) }
+        Lugar { clima: self.clima(m), ..lugar_do_dia(m, m.trecho(), perto) }
+    }
+
+    pub fn aqui(&self) -> Lugar {
+        self.lugar[1]
     }
 
     /// Abre já na paisagem certa, sem travessia.
     pub fn assentar(&mut self, m: &Mundo) {
-        self.depois = self.paisagem(m);
+        self.andantes.clear();
+        (self.tunel, self.cruza, self.momento) = (None, None, None);
+        for q in &mut self.marcos {
+            q.0 = usize::MAX;
+        }
+        self.depois = self.clima(m);
         self.agora = self.depois;
         self.lugar = [self.lugar(m); 2];
         self.troca = 1.0;
@@ -261,7 +282,7 @@ impl Cena {
         self.tempo += dt;
         self.dist += f64::from(m.vel * dt);
         self.parado = if m.parado.is_some() { self.parado + dt } else { 0.0 };
-        let alvo = self.paisagem(m);
+        let alvo = self.clima(m);
         let lugar = self.lugar(m);
         if self.troca >= 1.0 && (alvo != self.depois || lugar != self.lugar[1]) {
             self.agora = self.depois;
@@ -308,7 +329,7 @@ impl Cena {
                 self.cruza = None;
                 self.proximo = self.rng.range(70.0, 160.0);
             }
-        } else if self.proximo <= 0.0 && self.tunel.is_none() && dupla(self.lugar[1].trecho) {
+        } else if self.proximo <= 0.0 && self.tunel.is_none() && self.lugar[1].vista.dupla() {
             self.cruza = Some((1500.0, self.rng.range(1.0, 60000.0) as u64));
         }
         if let Some(a) = &mut self.aviso {
@@ -361,7 +382,7 @@ impl Cena {
 
     /// Fixa as estações no chão uma vez só: somar passos miúdos as faria escorregar um pixel.
     fn marcar(&mut self, m: &Mundo) {
-        let alvo = [(m.pos, -m.feito * PX_KM), (m.proxima(), m.falta_km() * PX_KM)];
+        let alvo = [(m.pos, -m.feito * m.px_km()), (m.proxima(), m.falta_km() * m.px_km())];
         for (marco, (i, dx)) in self.marcos.iter_mut().zip(alvo) {
             let x = self.dist + f64::from(dx);
             if marco.0 != i || (marco.1 - x).abs() > 3.0 {
@@ -372,10 +393,11 @@ impl Cena {
 
     /// De tempos em tempos se decide o que o caminho vai mostrar.
     fn sortear(&mut self, m: &Mundo) {
-        let t = m.trecho();
-        let falta = m.falta_km() * PX_KM;
+        let l = self.lugar[1];
+        let falta = m.falta_km() * m.px_km();
         let longo = self.rng.range(520.0, 860.0);
-        if matches!(t, 3 | 4 | 5 | 7 | 8)
+        if l.vista.montanha()
+            && !l.plano
             && falta > 1000.0 + longo
             && self.cruza.is_none()
             && self.tunel.is_none()
@@ -384,7 +406,7 @@ impl Cena {
             self.entrar_no_tunel(longo);
         } else if self.momento.is_none() && self.rng.chance(0.015) {
             let noite = self.noite();
-            let v: Vec<Momento> = MOMENTOS.into_iter().filter(|q| q.cabe(t, noite)).collect();
+            let v: Vec<Momento> = MOMENTOS.into_iter().filter(|q| q.cabe(l, noite)).collect();
             self.momento = self.rng.pick(&v).map(|q| (q, -9.0));
         }
     }
@@ -439,21 +461,21 @@ impl Cena {
 
     /// O que se ouve daqui.
     pub fn ambiente(&self, m: &Mundo, volume: f32) -> Ambiente {
-        let t = self.lugar[1].trecho;
+        let v = self.lugar[1].vista;
         let liga = |b: bool| if b { 1.0 } else { 0.0 };
         Ambiente {
             volume,
             vel: m.vel,
             vapor: if m.maquina.a_vapor() { 1.0 } else { 0.25 },
             esforco: m.esforco(),
-            chuva: match self.depois.weather {
+            chuva: match self.depois {
                 Weather::Rain => 0.7,
                 Weather::Thunderstorm => 1.2,
                 _ => 0.0,
             },
-            agua: liga(matches!(t, 4 | 5 | 8 | 9)),
-            mar: liga(t >= 11),
-            mata: if (3..=9).contains(&t) { 1.0 } else { 0.5 },
+            agua: liga(v.agua()),
+            mar: liga(v.mar()),
+            mata: if v.mata() { 1.0 } else { 0.5 },
             noite: liga(self.noite()),
             tunel: liga(self.no_tunel()),
         }
@@ -465,11 +487,11 @@ impl Cena {
             return (0, String::new());
         }
         let onde = if m.parado.is_some() {
-            ESTACOES[m.pos].nome.to_string()
+            m.aqui().nome.to_string()
         } else {
-            format!("Entre {} e {}", ESTACOES[m.trecho()].nome, ESTACOES[m.trecho() + 1].nome)
+            format!("Entre {} e {}", m.estacao(m.trecho()).nome, m.estacao(m.trecho() + 1).nome)
         };
-        let mut nota = 1 + [1, 0, 1, 1, 2, 3, 4, 2, 2, 1, 1, 2, 3][m.trecho().min(N - 2)];
+        let mut nota = 1 + self.lugar[1].vista.beleza();
         if m.parado.is_some() && !self.andantes.is_empty() {
             nota += 1;
         }
@@ -532,7 +554,7 @@ impl Cena {
         let olhar =
             |l: Lugar, clima: Weather| Olhar { w: v.w, h: v.h, trilho: v.trilho, l, clima, tempo, hora: self.hora };
         let destino = self.lugar[usize::from(k > 0.0)];
-        let o = olhar(destino, terra.weather);
+        let o = olhar(destino, *terra);
         o.comeca();
         let mut alvo = Fino::novo(v.w, v.h, v.esc);
         paisagem::compor(&mut alvo, &olhar(destino, destino.clima), dist);
@@ -545,7 +567,7 @@ impl Cena {
         // A estação fica logo à frente da máquina parada.
         let cam = camera(v.w, comp, v.foco);
         let plataforma = cam + comp + 8;
-        if let Some((x, s)) = self.cruza.filter(|_| dupla(self.lugar[1].trecho)) {
+        if let Some((x, s)) = self.cruza.filter(|_| self.lugar[1].vista.dupla()) {
             let x = f64::from(x - (m.vel + 62.0) * self.adiante) - f64::from((1280 - v.w).max(0) / 2);
             let andou = f64::from(tempo) * -62.0;
             o.camada(&mut alvo, 20, -x, 0.05, |t, de| {
@@ -553,7 +575,9 @@ impl Cena {
                 comboio::cruzando(&mut t, -de as i32, v.trilho - 3, s, Marcha { dist: andou, vel: 62.0, cpu: 0.4 });
             });
         }
-        for (k, (i, dx)) in [(m.pos, -m.feito * PX_KM), (m.proxima(), m.falta_km() * PX_KM)].into_iter().enumerate() {
+        for (k, (i, dx)) in
+            [(m.pos, -m.feito * m.px_km()), (m.proxima(), m.falta_km() * m.px_km())].into_iter().enumerate()
+        {
             // A estação é um ponto fixo do mundo, preso ao mesmo chão que a via.
             let fixo = self.marcos.iter().find(|q| q.0 == i).map_or(self.dist + f64::from(dx), |q| q.1);
             let ponto = fixo.round() as i64 + i64::from(plataforma);
@@ -565,7 +589,9 @@ impl Cena {
             let mut e = espera(m, i);
             // Quem está a pé não está também no banco.
             e.pessoas.retain(|q| !self.andantes.iter().any(|a| a.quem == Figura::Quem(*q)));
-            o.camada(&mut alvo, id, dist, 0.1, |t, de| estacoes::desenhar(t, (ponto - de) as i32, v.trilho, i, &e));
+            o.camada(&mut alvo, id, dist, 0.1, |t, de| {
+                estacoes::desenhar(t, (ponto - de) as i32, v.trilho, m.estacao(i), &e)
+            });
         }
         self.momento_ao_fundo(&mut alvo, &o, dist);
         for a in self.andantes.iter().filter(|_| m.parado.is_none()) {
@@ -595,7 +621,7 @@ impl Cena {
                 }
             }
         }
-        let mut t2 = Tela::nova(&mut frente, v.w, v.h, terra.weather, tempo, self.hora);
+        let mut t2 = Tela::nova(&mut frente, v.w, v.h, *terra, tempo, self.hora);
         {
             let c = &mut t2;
             for s in &self.selos {
@@ -608,7 +634,7 @@ impl Cena {
                 let x = (cam - 4 - width(&texto)).max(4);
                 etiqueta(c, x, v.trilho - 34 + k as i32 * 11 - 11, &texto, t.yellow, t.ink);
             }
-            if terra.weather == Weather::Thunderstorm && hash((self.tempo * 7.0) as i64, 17).is_multiple_of(61) {
+            if *terra == Weather::Thunderstorm && hash((self.tempo * 7.0) as i64, 17).is_multiple_of(61) {
                 sombra(c, 0, 0, v.w, v.h, t.white, 0.25);
             }
             if let Some((texto, cor, resta)) = &self.aviso {
@@ -632,7 +658,7 @@ impl Cena {
     fn trem(&self, v: &Vista, m: &Mundo, o: &Olhar, dist: f64, cam: i32, comp: i32, tunel: bool) -> Vec<Rgb> {
         let marcha = Marcha { dist, vel: m.vel, cpu: self.cpu };
         let mut px = vec![0; (v.w * v.h) as usize];
-        let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).realce();
+        let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).em(o.l).realce();
         let aceso = t2.escuro();
         self.fumaca(&mut t2, cam, v.trilho);
         // Sombra do trem no lastro
@@ -668,7 +694,7 @@ impl Cena {
         if !tunel && cheia > 0.0 {
             espelho(&mut px, v, dist as i64, agua, o.tempo, cheia);
         }
-        let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).realce();
+        let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).em(o.l).realce();
         if sol > 0.05 {
             // O sol atravessa as janelas e se deita no lastro
             let lado = if o.hora < 12.0 { -1 } else { 1 };
@@ -704,6 +730,9 @@ impl Cena {
         }
         if let Some((Momento::Cachorro, t)) = self.momento {
             cachorro(&mut t2, cam + comp, v.trilho + 5, t);
+        }
+        if !tunel && o.clima == Weather::Snow {
+            paisagem::nevando(&mut t2);
         }
         if !tunel && matches!(o.clima, Weather::Rain | Weather::Thunderstorm) {
             paisagem::chuva(&mut t2, o.clima == Weather::Thunderstorm);
@@ -813,9 +842,9 @@ impl Cena {
 
     /// Cartão-postal de uma estação, para o mapa.
     pub fn postal(&self, c: &mut Canvas, w: i32, h: i32, m: &Mundo, i: usize) {
-        let trecho = if m.desce { i.min(N - 2) } else { i.saturating_sub(1) };
+        let trecho = if m.desce { i.min(m.n() - 2) } else { i.saturating_sub(1) };
         let mut l = lugar_do_dia(m, trecho, i);
-        if self.lugar[1].trecho == trecho {
+        if self.lugar[1].semente == l.semente {
             l.clima = self.lugar[1].clima;
         }
         let trilho = h - 13;
@@ -824,8 +853,8 @@ impl Cena {
         let mut f = Fino::novo(w, h, 1);
         o.comeca();
         paisagem::compor(&mut f, &o, dist);
-        let mut t = Tela::nova(&mut f.px, w, h, l.clima, self.tempo, self.hora);
-        estacoes::desenhar(&mut t, (w - PLATAFORMA) / 2, trilho, i, &espera(m, i));
+        let mut t = Tela::nova(&mut f.px, w, h, l.clima, self.tempo, self.hora).em(l);
+        estacoes::desenhar(&mut t, (w - PLATAFORMA) / 2, trilho, m.estacao(i), &espera(m, i));
         for y in 0..h {
             for x in 0..w {
                 c.set(x, y, f.px[(y * w + x) as usize] & 0xff_ffff);
@@ -897,11 +926,11 @@ impl Cena {
         let rumo = if pausado {
             "pausado".to_string()
         } else if let Some(s) = m.parado {
-            format!("{} {}s", ESTACOES[m.pos].nome, s.ceil().min(PARADA * 2.0) as i32)
+            format!("{} {}s", m.aqui().nome, s.ceil().min(PARADA * 2.0) as i32)
         } else {
             let s = m.falta_s().ceil() as i32;
             let falta = if s >= 60 { format!("{} min", (s + 30) / 60) } else { format!("{s}s") };
-            format!("→ {} {falta}", ESTACOES[m.proxima()].nome)
+            format!("→ {} {falta}", m.adiante().nome)
         };
         etiqueta(c, 5, 4, &rumo, t.white, t.ink);
         let bolso = format!("{}◆", m.moedas);

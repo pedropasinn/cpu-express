@@ -116,9 +116,13 @@ fn main() {
 
     // Os momentos raros, cada um onde ele acontece
     let mut raros = Vec::new();
+    let lugar = |t| {
+        let j = novo(t, 14.0);
+        j.cena.aqui()
+    };
     for m in MOMENTOS {
-        let noite = (0..13).all(|t| !m.cabe(t, false));
-        let Some(pos) = (0..13).find(|t| m.cabe(*t, noite)) else { continue };
+        let noite = (0..13).all(|t| !m.cabe(lugar(t), false));
+        let Some(pos) = (0..13).find(|t| m.cabe(lugar(*t), noite)) else { continue };
         let mut j = novo(pos, if noite { 22.0 } else { 14.0 });
         j.mundo.parado = None;
         j.mundo.feito = 1.0;

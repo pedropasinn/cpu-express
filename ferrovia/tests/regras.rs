@@ -4,7 +4,9 @@ use ferrovia::disco::{Config, Disco};
 use ferrovia::historias::{PESSOAS, Pedido, Quem};
 use ferrovia::ipc::Request;
 use ferrovia::jogo::Jogo;
-use ferrovia::linha::{ESTACOES, N};
+use ferrovia::linha::{self, PARANA};
+
+const N: usize = 14;
 use ferrovia::mundo::{Dia, Evento, Mundo, Projeto};
 use ferrovia::trem::{Carro, FICHAS, Tipo, nota};
 
@@ -29,7 +31,7 @@ fn fichas_na_ordem_dos_tipos_e_estacoes_em_ordem() {
     for (i, p) in PESSOAS.iter().enumerate() {
         assert_eq!(p.quem as usize, i);
     }
-    assert!(ESTACOES.windows(2).all(|w| w[0].km < w[1].km));
+    assert!(linha::achar(PARANA).unwrap().estacoes.windows(2).all(|w| w[0].km < w[1].km));
 }
 
 #[test]
@@ -356,7 +358,7 @@ fn sem_o_vagao_a_reserva_continua_de_pe() {
 fn save_de_antes_das_paradas_novas_carrega() {
     let mut v = serde_json::to_value(Mundo::novo(3)).unwrap();
     let o = v.as_object_mut().unwrap();
-    for campo in ["som_faixa", "reservas", "lembrancas", "conversas"] {
+    for campo in ["linha", "guardadas", "som_faixa", "reservas", "lembrancas", "conversas"] {
         assert!(o.remove(campo).is_some());
     }
     for campo in ["vistos", "postal", "formacao", "maquina"] {
@@ -422,4 +424,71 @@ fn a_agua_nao_pisca() {
     }
     // Do trecho 7 ao 12: enche no 8, esvazia no 9, enche no 11 e daí em diante fica
     assert!((2..=5).contains(&viradas), "{viradas}");
+}
+
+/// Todas as linhas se leem, fazem sentido e podem ser percorridas de ponta a ponta.
+#[test]
+fn todas_as_linhas_rodam() {
+    let todas = linha::linhas();
+    let mut ids: Vec<_> = todas.iter().map(|l| l.id).collect();
+    ids.sort_unstable();
+    ids.dedup();
+    assert_eq!(ids.len(), todas.len());
+    std::thread::scope(|s| {
+        for l in todas {
+            s.spawn(move || {
+                assert!((6..=14).contains(&l.n()), "{}", l.id);
+                assert!(l.estacoes.windows(2).all(|w| w[0].km < w[1].km), "{}", l.id);
+                let mut m = Mundo::novo(4);
+                m.hoje("2026-12-22");
+                assert!(m.mudar_de_linha(l.id) || l.id == PARANA);
+                let ev = rodar(&mut m, 5200.0, 0.15);
+                let n = ev.iter().filter(|e| **e == Evento::Chegou).count();
+                assert!(n >= l.n(), "{}: {n} chegadas", l.id);
+                assert!(m.valido() && m.moedas > 100, "{}: {} moedas", l.id, m.moedas);
+            });
+        }
+    });
+}
+
+#[test]
+fn trocar_de_linha_guarda_a_outra() {
+    let mut m = Mundo::novo(3);
+    m.lembrar();
+    m.vilas[0] = 9;
+    m.pos = 4;
+    m.feito = 1.0;
+    let pessoas = m.capitulos.clone();
+    let outra = linha::linhas()[1].id;
+    assert!(m.mudar_de_linha(outra) && !m.mudar_de_linha(outra) && !m.mudar_de_linha("nenhuma"));
+    assert!(m.valido() && m.pos == 0 && m.lembrancas.is_empty() && m.estante(PARANA) == 1);
+    assert_eq!(m.esperando().count(), 0, "as cinco pessoas ficam no Paraná");
+    // Passa pelo disco e volta
+    let texto = serde_json::to_string(&m).unwrap();
+    let mut m: Mundo = serde_json::from_str(&texto).unwrap();
+    assert!(m.valido() && m.linha == outra);
+    assert!(m.mudar_de_linha(PARANA));
+    assert_eq!((m.pos, m.vilas[0], m.lembrancas.len()), (4, 9, 1));
+    assert_eq!(m.capitulos, pessoas);
+    assert!(m.valido());
+}
+
+#[test]
+fn o_atlas_leva_a_outra_linha() {
+    let mut j = Jogo::novo(None, 3);
+    j.abrir(true);
+    let mut c = Canvas::new(480, 270);
+    for k in [Key::Char('3'), Key::Enter] {
+        j.tecla(k);
+        j.desenhar_painel(&mut c);
+    }
+    assert!(j.atlas.is_some());
+    j.tecla(Key::Esc);
+    assert!(j.atlas.is_none(), "Esc volta ao perfil sem fechar o painel");
+    for k in [Key::Enter, Key::Down, Key::Enter] {
+        j.tecla(k);
+        j.desenhar_painel(&mut c);
+    }
+    assert_eq!(j.mundo.linha, linha::linhas()[1].id);
+    assert!(j.mundo.valido() && j.atlas.is_none());
 }

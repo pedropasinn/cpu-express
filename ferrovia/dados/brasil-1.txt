@@ -1,0 +1,1677 @@
+# Ferrovias brasileiras, parte 1. Moradores, falas e lembranças são ficção.
+# Km, altitudes e datas: estacoesferroviarias.com.br e, na Vitória a Minas, a Declaração de Rede 2014 da ANTT.
+
+# Santos-Jundiaí (km de 1935) + Companhia Paulista (km 139 + km de 1958)
+@linha sao-paulo-railway | São Paulo Railway | brasil
+rota Do cais de Santos ao planalto de Campinas
+nota A linha de Santos a Jundiaí abriu em 1867. A Paulista levou os trilhos a Campinas em 1872.
+
+* Santos | Santos | 0 | 2 | -23.93 | -46.33 | mangue
+predio neoclassica f0d9a0 8a4a38
+placa cordame 1c3c54 e8d2a0 fff4dc
+..NNNNN..
+.NNNNNNN.
+..YYYYY..
+.YYYYYYY.
+.YYNNNYY.
+.YYNYNYY.
+.YYNNNYY.
+.YYYYYYY.
+..YYYYY..
+morador Adelaide, provadora de café | 7a4c34 e0ac7e b9b4ac
+fala Eu provo café desde os vinte. Durmo muito bem, obrigada.
+fala O bonde vira a esquina, o navio vira a barra. Aqui tudo sabe fazer curva.
+fala Saca de café tem sessenta quilos. A saudade de quem embarca eu nunca pesei.
+lembranca Colherinha de prova | De prata gasta. Já bebeu mais café do que você.
+banca 34557c 7a4c2c
+
+* Cubatão | Cubatão | 12 | 2 | -23.89 | -46.42 | serra
+predio moderna cfd6d0 4c6a5a
+placa esmalte 2c5a44 e8c8dc ffffff
+...pp.PP.
+..pppPPPP
+..ppYYPP.
+...pYYpp.
+.WWWYpppp
+.WWWWppp.
+..WW.Gpp.
+.....G...
+....GG...
+morador Rubens, da passarela | 4c7a94 a86c48 2b2320
+fala Trocaram a estação e deixaram a passarela velha. Fizeram bem: ela sabe o caminho.
+fala O manacá abre branco e vai ficando roxo. Decide a cor com calma, na encosta.
+fala Daqui a serra parece um muro. De perto é escada.
+lembranca Flor de manacá | Colhida branca. Chegou lilás no fim da viagem.
+banca 8a5f94 e8c8dc
+
+* Paranapiacaba | Paranapiac. | 30 | 797 | -23.78 | -46.30 | planalto
+predio torre a84c38 4a4440
+placa lambrequim 7c2c28 f0e6d0 fff4dc
+....K....
+...KKK...
+..KWWWK..
+..WWKWW..
+..WWKKW..
+..KWWWK..
+...NNN...
+CC.NNN.CC
+.CCNNNCC.
+morador Edgar, que dá corda | 5a4a44 f0c49a e8e2d2
+fala Dou corda no relógio toda semana. A neblina atrasa, ele não.
+fala O nome quer dizer lugar de ver o mar. Volte num dia em que dê para ver o lugar.
+fala Os trens subiam puxados por cabo. Eu subo puxado por um bolo de cambuci.
+lembranca Neblina em vidro | Pote vazio, segundo os céticos. Embaça sozinho às cinco.
+banca 7c2c28 d9e0a0
+
+* Ribeirão Pires | Rib. Pires | 46 | 751 | -23.71 | -46.41 | planalto
+predio tijolo b8674c 5a4038
+placa tijolo 3c5c50 b8674c fff4dc
+....Y....
+...YYY...
+....Y....
+...RRR...
+..RRRRR..
+..WWWWW..
+..WWNWW..
+.GWWNWWG.
+GGGGGGGGG
+morador Cidinha, do coreto | c4573f d79c6c 6a4430
+fala A igreja do Pilar fica no alto. Quem chega lá em cima já rezou bastante no caminho.
+fala Aqui o tempo muda entre a bilheteria e a plataforma. Leve o guarda-chuva dos dois lados.
+fala A estação é tombada. Continua em pé, é só jeito de falar.
+lembranca Ficha de quermesse | Vale um pastel. Não diz de que ano.
+banca e0a94c c4573f
+
+* Santo André | Santo André | 61 | 744 | -23.65 | -46.53 | metropole
+predio moderna b9bdb4 5a6268
+placa rebites f0c44c 2b2f33 1c2024
+WW.....WW
+WRW...WRW
+.WRW.WRW.
+..WRWRW..
+...WRW...
+..WRWRW..
+.WRW.WRW.
+WRW...WRW
+WW.....WW
+morador Valdemar, torneiro | 34557c d79c6c 8a8a88
+fala A cruz do santo é em xis. Pusemos uma em cada passagem de nível, por via das dúvidas.
+fala Aposentei em março. Em abril já tinha consertado o portão da rua inteira.
+fala Antigamente a estação se chamava São Bernardo. O carteiro nunca superou.
+lembranca Porca sextavada | Feita no torno, sem parafuso. Valdemar diz que é um anel.
+banca 34557c a8b0b0
+
+* Luz | Luz | 78 | 731 | -23.53 | -46.63 | metropole
+predio gare b8603c 4a5a58
+placa ferro 233038 c8a050 f8e8b8
+....C....
+...CCC...
+..CCCCC..
+..CYYYC..
+..CYWYC..
+..CYYYC..
+...CCC...
+....C....
+..CCCCC..
+morador Odete, da chapelaria | 6d4a7c a86c48 2b2320
+fala Guardo malas, chapéus e um guarda-chuva de 1962. O dono disse que já volta.
+fala A torre se vê de longe. O difícil é alguém olhar para cima em São Paulo.
+fala Você tem pressa? Não? Então deve ser de fora. Seja bem-vindo.
+lembranca Etiqueta de mala | Diz apenas: "volto já". A letra é caprichada.
+banca b8603c f0d9a4
+
+* Perus | Perus | 101 | 737 | -23.40 | -46.75 | serra
+predio tijolo a8583c 6a5a50
+placa fio dcd8cc 6a6a64 38383a
+..CC..CC.
+.CC..CC..
+.........
+.RR..RR..
+.WW..WW..
+.RR..RR..
+.RR..RR..
+KKKKKKKKK
+KYKKYKKYK
+morador Zuleica, do trenzinho | c4573f 7a4c34 2b2320
+fala Metade dos prédios da cidade saiu daqui em pó. A outra metade nem agradeceu.
+fala Bitola de sessenta centímetros. O trenzinho passa, a gente encolhe a barriga.
+fala Esta estação é de 1867. Eu também não digo a minha idade a qualquer um.
+lembranca Saquinho de cimento | Do tamanho de um chá. Não faça chá.
+banca 8a8f8c d8d4c8
+
+* Jundiaí | Jundiaí | 139 | 707 | -23.20 | -46.87 | serra
+predio neoclassica c46a48 5c4a40
+placa trama 2c5a70 e8d8b0 ffffff
+.........
+......C..
+..CCCCC.C
+.CCCCCCCC
+CCKCCCCC.
+CCCCCCCCC
+N.WWWWW.C
+N.N......
+..N......
+morador Seu Arlindo, da oficina | 5a6a4c d79c6c e8e2d2
+fala Jundiá é um bagre de bigode. A cidade puxou a ele: fala pouco, conhece o fundo.
+fala Aqui acabava uma companhia e começava outra. Eu dava bom-dia nas duas.
+fala Na festa da uva ninguém pergunta a hora. Pergunta o cacho.
+lembranca Bigode de jundiá | É um fio de arame. O pescador jura que não.
+banca 2c5a70 8a4a7c
+
+* Vinhedo | Vinhedo | 162 | 702 | -23.03 | -46.98 | planalto
+predio caiada f4e8d0 a8583c
+placa tabuas 5a2440 d8b878 fbeedd
+..WWWWW..
+..W...W..
+..RRRRR..
+..RRRRR..
+...RRR...
+....W....
+....W....
+....W....
+..WWWWW..
+morador Norberto, vinhateiro | 6d4a7c f0c49a b9b4ac
+fala O nome da cidade já entrega. Eu queria ter ao menos fingido surpresa.
+fala Vinho novo é que nem trem novo: faz barulho e acha que chegou.
+fala Pise a uva descalço. O sapato nunca mais seria o mesmo, nem a uva.
+lembranca Tesourinha de poda | Cega de um lado. Só corta o que está maduro.
+banca 5a2440 8a4a7c
+
+* Campinas | Campinas | 183 | 693 | -22.91 | -47.07 | planalto
+predio torre b85a3c 4c4844
+placa bandeira f2e4c4 3c4a6a 2a3858
+....B....
+...BRB...
+.BBBBBBB.
+BBBBBBBBB
+BB.WWW.BB
+B..WWW..B
+...BBB...
+..BB.BB..
+..B...B..
+morador Iracema, das andorinhas | 34444c e0ac7e 6a4430
+fala Era a cidade das andorinhas. Algumas ainda vêm, só que chegam sem avisar.
+fala Contei trezentas no fio. A de número duzentos e doze olhou para mim.
+fala A torre é de tijolo inglês e a pressa é daqui mesmo.
+lembranca Andorinha de papel | Dobrada num bilhete vencido. Voa melhor que o trem.
+banca b85a3c 3c4a6a
+
+# Central do Brasil, Linha do Centro até Barra do Piraí e Ramal de São Paulo (km de 1928)
+@linha central | Central do Brasil | brasil
+rota Do Rio de Janeiro a São Paulo pelo vale do Paraíba
+nota Desde 1877 os trilhos ligam o Rio a São Paulo. O fim da linha era a Estação do Norte, no Brás.
+
+* Rio de Janeiro | Rio | 0 | 5 | -22.90 | -43.19 | metropole
+predio torre e4dcc8 6a7478
+placa petitpave 24282c f4f0e2 ffffff
+.........
+.....CCC.
+....CCCCC
+....CCGCC
+.CC.CCGCC
+CCCCCCGCC
+CCGCCCGCC
+bbbbbbbbb
+BBbBBBbBB
+morador Jurema, baleira | d98a48 7a4c34 2b2320
+fala Do alto da torre se vê o mar. Da minha banca se vê a torre. Estou bem servida.
+fala Carioca marca às oito e chega às nove. O trem marcou às oito e saiu às oito. Que susto.
+fala Leva uma bala de gengibre. São Paulo é longe e tem garoa.
+lembranca Pedrinha portuguesa | Preta, de um calçadão em ondas. O mar ficou lá.
+banca e0a94c c4573f
+
+* Japeri | Japeri | 62 | 30 | -22.64 | -43.66 | serra
+predio enxaimel f0e2c4 a04c34
+placa tabuas 3c5a3c e8d8a8 fff6dc
+.CC......
+...CC....
+.K...K...
+.K..KKK..
+KKKKKRRR.
+KKKKKRYR.
+KKKKKRRR.
+KKKKKKKKK
+.WW.WW.W.
+morador Heleno, foguista | 34444c 7a4c34 b9b4ac
+fala Daqui para cima é serra. Antigamente se engatava outra máquina só para dar coragem.
+fala A estação tinha cara de casa alemã e calor de Baixada. Ninguém nunca explicou.
+fala Já se chamou Belém. Tem gente que ainda procura o presépio.
+lembranca Carvão da subida | Um pedaço só. Era para a última curva, não precisou.
+banca 3c5a3c 2b2f33
+
+* Barra do Piraí | B. do Piraí | 108 | 357 | -22.47 | -43.83 | rio
+predio neoclassica e8c890 7a4a3c
+placa esmalte f4f0e2 8c3a30 6c2420
+C.C...C.C
+C.C...C.C
+CNC...CNC
+.CNC.CNC.
+..CNCNC..
+...CNC...
+...C.C...
+...CNC...
+...C.C...
+morador Leonor, das baldeações | 3f5a78 e0ac7e 5a3a24
+fala Um lado vai a São Paulo, o outro a Minas. No meio tem café.
+fala Já vi gente trocar de trem, de destino e de noivo, tudo em nove minutos.
+fala O ano está no frontão em algarismo romano. Perguntam a hora olhando para ele.
+lembranca Bilhete em dobro | Metade para Minas, metade para São Paulo. Escolha.
+banca 8c3a30 f0d9a4
+
+* Volta Redonda | V. Redonda | 144 | 374 | -22.52 | -44.10 | varzea
+predio moderna c8ccc8 a0442c
+placa ferro 40484e d87a34 ffe0b0
+GGGGGGGGG
+GGbbbbbGG
+GbBBBBBbG
+GbBGGGBbG
+GbBGGGBbG
+GbBGGGBbG
+bbBGGGBbb
+BBBGGGBBB
+GGGGGGGGG
+morador Wilson, do alto-forno | 6a7478 a86c48 2b2320
+fala O rio dá a volta inteira antes de seguir. Já pedi que não aprendesse atalho.
+fala Os trilhos nasceram aqui perto. Quando o trem passa, é visita de família.
+fala De noite o céu fica laranja. Meu filho achava que era o sol fazendo hora extra.
+lembranca Aparas de aço | Enroladas como cabelo. Ainda brilham do forno.
+banca d87a34 a8b0b0
+
+* Resende | Resende | 191 | 395 | -22.47 | -44.45 | serra
+predio caiada f6f0e0 a8583c
+placa montanha 3a4a6c c0c8d0 ffffff
+.........
+....K....
+..K.K....
+..K.KK.K.
+.KKKKK.K.
+.KCKCKKK.
+KKCKCKCKK
+GKKKKKKKG
+GGGGGGGGG
+morador Matilde, alpinista | c4573f d79c6c 8a8a88
+fala Aquelas pontas são as Agulhas Negras. Servem para costurar nuvem.
+fala Lá em cima já nevou. Meu tio trouxe um punhado, e chegou só o bolso molhado.
+fala Os cadetes marcham em linha reta. O Paraíba, felizmente, não.
+lembranca Agulha de bússola | Aponta para a montanha, não para o norte. Gostou dela.
+banca 3a4a6c c0c8d0
+
+* Cruzeiro | Cruzeiro | 252 | 514 | -22.57 | -44.96 | varzea
+predio sobrado e0b878 6c4434
+placa tora 8a5a34 4a2c18 fff0cc
+....W....
+....W....
+.WWWWWWW.
+....W....
+....W....
+....W....
+...GGG...
+..GGGGG..
+GGGGGGGGG
+morador Otávio, dos dois lados | 5a6a4c e0ac7e b9b4ac
+fala Daqui saía a linha que furava a Mantiqueira. Do outro lado do túnel já é outro queijo.
+fala Meu avô plantou a cruz? Não, só a sombra. Ele sentava ali.
+fala Minas começa atrás daquela serra. Quando o vento vira, vem cheiro de doce.
+lembranca Prego de dormente | Traz o ano na cabeça. Segurou a serra até ontem.
+banca 6b8a54 e0bd4c
+
+* Guaratinguetá | Guará | 293 | 527 | -22.81 | -45.19 | arrozal
+predio gare ecd8a0 7c4438
+placa azulejo 2f6aa8 f4f0e2 ffffff
+K.......K
+WK.....KW
+WWW...WWW
+.WWWWWWW.
+...WWW...
+...WWW...
+....W....
+....W....
+....O....
+morador Irmã Benta, das pílulas | 5a4a44 f0c49a e8e2d2
+fala Guaratinguetá quer dizer muita garça branca. Conte você mesmo, eu espero.
+fala Enrolo papelzinho com oração desde menina. Meus dedos já sabem de cor.
+fala A estação é tão bonita que muita gente se despedia duas vezes.
+lembranca Pluma de garça | Branca, sem uma mancha. A garça era caprichosa.
+banca 2f6aa8 f4f0e2
+
+* Taubaté | Taubaté | 342 | 553 | -23.02 | -45.56 | varzea
+predio neoclassica e8d0b0 8a4c3c
+placa lisa 5a2c1c e0b080 fbe6c0
+.bGb.bGb.
+bGYGbGYGb
+.bGbGbGb.
+bYGGBGGYb
+.bGBBBGb.
+...BWB...
+...BBBO..
+....B....
+...N.N...
+morador Dita, figureira | 2f74b8 a86c48 2b2320
+fala Faço pavão de barro. O barro é do rio e o azul é meu.
+fala O primeiro saiu com cara de galinha. Vendeu antes dos outros.
+fala Aqui sempre se contou história de bicho que fala. O pavão, ao menos, só se exibe.
+lembranca Pavão de barro | Azul, com pintinhas. Faz pose dentro da mala.
+banca 2c7c8c 2f74b8
+
+* S. José dos Campos | S. José | 388 | 568 | -23.18 | -45.89 | planalto
+predio caiada f2ead8 7a4a3c
+placa neon 1c2c4c 6ab4e0 dff4ff
+....W....
+....W....
+...WWW...
+.WWWWWWW.
+WWWWWWWWW
+....W....
+....W....
+...WWW...
+....R....
+morador Clarice, projetista | f4efe2 e0ac7e 5a3a24
+fala Vinham para cá respirar melhor. Depois resolveram voar. Faz sentido.
+fala O banhado fica logo ali: a cidade para de repente e começa o céu.
+fala Testei o protótipo hoje. É de papel e passou da banca de jornal.
+lembranca Aviãozinho dobrado | Tem cálculo nas asas. Sempre pousa em pé.
+banca 6ab4e0 f4efe2
+
+* Mogi das Cruzes | Mogi | 450 | 743 | -23.52 | -46.19 | metropole
+predio moderna d4c8b4 6a4a40
+placa bandeira 2f5c3c f0c89c fff4e0
+.........
+..GG.GG..
+...GGG...
+.OOOGOOO.
+OOOOOOOOO
+OOWOOOOOO
+OOOOOOOOO
+.OOOOOOO.
+..OOOOO..
+morador Dona Haruko, dos caquis | d98a48 f0c49a b9b4ac
+fala Caqui duro é promessa. Espere três dias. Está vendo como a viagem ajuda?
+fala Meu pai plantou o primeiro pé e disse: demora. Demorou. Valeu.
+fala O trem de subúrbio leva gente. O das cinco da manhã leva alface.
+lembranca Caqui de vez | Embrulhado em jornal. Fica pronto quando você chegar.
+banca 2f5c3c e07a34
+
+* São Paulo (Brás) | Brás | 499 | 731 | -23.54 | -46.62 | metropole
+predio moderna d8c49c 5c5450
+placa lisa f0d8a8 7a3428 5a2018
+.........
+...NNN...
+...N.N...
+.NNNNNNN.
+.NYNNNYN.
+.NNNKNNN.
+.NYNNNYN.
+.NNNNNNN.
+.........
+morador Carmela, da pensão | c4573f f0c49a e8e2d2
+fala Meu avô desceu aqui com uma mala. Dentro tinha outra mala. Era otimista.
+fala No Brás se fala com a mão. Por telefone é que a gente gagueja.
+fala Quarto com vista para o trilho custa o mesmo. O despertador é de graça.
+lembranca Chave de mala antiga | A mala se perdeu em 1911. A chave ainda espera.
+banca 7a3428 f0cc44
+
+# Linha do Centro até Conselheiro Lafaiete e Linha do Paraopeba (km de 1928)
+@linha linha-do-centro | Linha do Centro | brasil
+rota Do Rio a Belo Horizonte, subindo pela Mantiqueira
+nota A Linha do Paraopeba, em 1919, acabou com a baldeação entre o Rio e Belo Horizonte.
+
+* Rio de Janeiro | Rio | 0 | 5 | -22.90 | -43.19 | metropole
+predio torre e8e0cc 5c6a70
+placa neon 1f3a5c f0c44c ffe9a8
+..YYYYY..
+.YWWKWWY.
+YWWWKWWWY
+YWWWKWWWY
+YWWWKKKWY
+YWWWWWWWY
+YWWWWWWWY
+.YWWWWWY.
+..YYYYY..
+morador Ismael, relojoeiro | 34557c 7a4c34 e8e2d2
+fala São quatro mostradores, um para cada lado. Atraso não tem para onde fugir.
+fala O ponteiro grande é maior que eu. Nós nos respeitamos.
+fala Gente do subúrbio acerta o relógio por este. Gente do Leblon acerta pelo sol.
+lembranca Ponteiro miúdo | De um relógio de pulso. Parou às seis, hora de voltar.
+banca 1f3a5c f0c44c
+
+* Nova Iguaçu | N. Iguaçu | 35 | 26 | -22.76 | -43.45 | serra
+predio moderna e0a868 6a4c40
+placa trama 2c6a44 f0b060 fff2d8
+.........
+..OOOOO..
+.OWWWWWO.
+OWOOWOOWO
+OWOOWOOWO
+OWWWWWWWO
+OWOOWOOWO
+.OWOWOWO.
+..OOOOO..
+morador Creusa, dos laranjais | d98a48 7a4c34 2b2320
+fala Isto tudo era laranjal. Na florada, o trem inteiro descia perfumado.
+fala Antes a cidade era Maxambomba. Mudaram, e eu perdi o melhor nome de time que havia.
+fala Descasco sem quebrar a casca. É o meu diploma.
+lembranca Espiral de laranja | A casca inteira, numa volta só. Perfuma o bolso.
+banca 2c6a44 e09a48
+
+* Mendes | Mendes | 92 | 417 | -22.53 | -43.73 | rio
+predio madeira c8a068 5a4030
+placa tora 5c3c24 d8a868 fff4d8
+....W....
+...WCW...
+...WCW...
+...WRW...
+...WRW...
+...WRW...
+..WRRRW..
+..WRRRW..
+...WWW...
+morador Hermínio, do termômetro | 4c7a94 f0c49a b9b4ac
+fala Dizem que temos um dos melhores climas do mundo. Eu anoto, para o mundo conferir.
+fala Hoje deu vinte e dois graus. Ontem também. É uma profissão tranquila.
+fala Quem vem do Rio chega aqui e respira duas vezes. A segunda é de propósito.
+lembranca Folha do caderninho | Um mês de temperaturas. Dia nove: "perfeito".
+banca 6b8a54 86c4d8
+
+* Três Rios | Três Rios | 198 | 271 | -22.12 | -43.21 | rio
+predio posto b4beb8 4c5a60
+placa barco 1c3c4c d8c8a0 f8f0d8
+B...b...B
+BB..b..BB
+.BB.b.BB.
+..BBbBB..
+...BbB...
+...BbB...
+...bBb...
+..bBbBb..
+.bBbBbBb.
+morador Laerte, barqueiro | 3f7f78 a86c48 6a4430
+fala Paraíba, Piabanha e Paraibuna. Na escola eu decorei; no barco eu entendi.
+fala Já foi Entre Rios. Contaram melhor e deram um número.
+fala Cada rio chega de uma cor. Meia hora depois ninguém mais sabe quem é quem.
+lembranca Três seixos | Um de cada rio. Misturei, e agora são só três pedras.
+banca 2c6a8c d9c08a
+
+* Juiz de Fora | J. de Fora | 275 | 678 | -21.76 | -43.35 | minas
+predio cupula ecd098 5a6a68
+placa esmalte 2a3140 f0c44c ffeeb0
+...YYY...
+..YYYYY..
+.YYWYYYY.
+.YWYYYYY.
+.YYYOYYY.
+..YOYOY..
+...YOY...
+...CCC...
+...CKC...
+morador Alcides, eletricista | 5a4a44 e0ac7e 6a6a6c
+fala A luz da usina chegou aqui antes de quase todo mundo. O lampião fez cara feia.
+fala Troco a lâmpada da torre de noite. Se der errado, ninguém enxerga.
+fala Carioca acha que é mineiro, mineiro acha que é carioca. Nós achamos ótimo.
+lembranca Lâmpada queimada | Balance de leve: o fio canta. Foi da plataforma dois.
+banca 2a3140 f0cc44
+
+* Santos Dumont | S. Dumont | 324 | 838 | -21.46 | -43.55 | serra
+predio caiada f4ecd8 3c6478
+placa cascata 34687c f4ecd0 ffffff
+.........
+...WWWW..
+..WWCWWW.
+..WWCWWW.
+..WWWWWW.
+..KKKKKK.
+WWWWWWWWW
+.WWWWWWWW
+.........
+morador Zulmira, chapeleira | c4a070 d79c6c 5a3a24
+fala O filho mais famoso daqui saiu do chão. A mãe devia avisar: leva o chapéu.
+fala Chapéu bom é o que volta com o vento. O resto é empréstimo.
+fala O ramal dava uma volta por cima dele mesmo. Até o trem quis fazer acrobacia.
+lembranca Fita de chapéu | Preta, com uma marca de vento do lado esquerdo.
+banca 34687c f4ecd0
+
+* Barbacena | Barbacena | 378 | 1135 | -21.22 | -43.77 | minas
+predio sobrado e4c4a8 7c4038
+placa lambrequim f8e4e0 9c3448 7c2038
+...RRR...
+..RRPRR..
+.RRPRPRR.
+.RPRRRPR.
+.RRPPPRR.
+..RRRRR..
+....G.G..
+.GG.GGG..
+..GGG....
+morador Glorinha, roseira | c4573f f0c49a b9b4ac
+fala Rosa gosta de frio e de conversa. Aqui tem as duas coisas.
+fala Mando caixas para o Rio no trem da noite. Chegam lá ainda com sono.
+fala Espinho é para quem tem pressa. Pegue por aqui, devagar.
+lembranca Botão de rosa | Fechado ainda. Abre no terceiro túnel, garante ela.
+banca 9c3448 e8c8dc
+
+* Cons. Lafaiete | Lafaiete | 463 | 931 | -20.66 | -43.79 | minas
+predio neoclassica d8c090 6c4a3c
+placa tabuas 6c3f22 e0b060 ffe8b8
+....K....
+...KNK...
+....N....
+....N....
+..OONOO..
+..OOKOO..
+...OKO...
+.OOONOOO.
+.OOOOOOO.
+morador Tonico, violeiro | 6b8a54 a86c48 2b2320
+fala A viola daqui tem mais flor desenhada que jardim. E desafina menos.
+fala A cidade se chamava Queluz. A viola não mudou de nome, é teimosa.
+fala Afino pelo apito do trem. Quando ele atrasa, a moda sai triste.
+lembranca Cravelha de viola | De jacarandá, já gasta. Gira meio tom para cima.
+banca 6c3f22 e0b060
+
+* Congonhas | Congonhas | 487 | 869 | -20.50 | -43.86 | rio
+predio capela f6f0e0 8c5a3c
+placa petitpave 4a5c58 d4d8cc ffffff
+...CCC..W
+..CCCCC.C
+...WWW..C
+...WKW.CC
+...CCCCC.
+..CCCCC..
+..CKCKC..
+..CKCKC..
+.CCCCCCC.
+morador Nivaldo, da pedra-sabão | 8a8f8c 7a4c34 b9b4ac
+fala Os profetas ficam no adro tomando chuva há dois séculos. Nenhum pediu capa.
+fala Pedra-sabão é macia. Ela escorrega para onde você quer, se você souber o que quer.
+fala São doze. De noite conto de novo, por garantia.
+lembranca Dedo de pedra-sabão | Aponta para algum lugar. Nivaldo diz que é o futuro.
+banca 4a5c58 b9bdb4
+
+* Brumadinho | Brumadinho | 580 | 736 | -20.14 | -44.20 | serra
+predio chale f0dca8 3c6a54
+placa montanha 5c4a78 dcd4e8 ffffff
+.........
+...G.....
+..GGG..G.
+.GGGGGGGG
+WWWWWW..W
+GGGGGGGGG
+.WWW.WWWW
+WWWWWWW..
+..WW.WWWW
+morador Zenaide, jardineira | 6b8a54 a86c48 6a4430
+fala O nome vem da bruma. Às sete ela ainda está na cama, junto com a serra.
+fala Rego um jardim onde a escultura não pega sol e a palmeira parece escultura.
+fala O Paraopeba vem do lado do trem desde lá de cima. Nenhum dos dois quis ir na frente.
+lembranca Semente de palmeira | Dura, redonda, paciente. Plante e avise os netos.
+banca 5c4a78 6b8a54
+
+* Belo Horizonte | B. Horizonte | 641 | 836 | -19.92 | -43.93 | metropole
+predio neoclassica f0cc78 7a4a3c
+placa azulejo f0f6fa 2f74b8 1c4c84
+.........
+..B......
+.BbB.....
+.BbB.BB..
+BBbBBbbBB
+BbbbbbbBB
+BWbWbWbWB
+BWWbWbWWB
+BWWWWWWWB
+morador Gilberto, azulejista | 2f74b8 d79c6c 2b2320
+fala A estação ficou pronta antes da cidade. Alguém precisava receber a cidade.
+fala A igrejinha da lagoa tem telhado de onda. Mineiro sente falta do mar assim, calado.
+fala É logo ali, moço. Logo ali, em Minas, dá uns quarenta minutos.
+lembranca Azulejo de canto | Azul, com metade de um peixe. A outra está na parede.
+banca f0cc78 2f74b8
+
+# Vitória a Minas: km da ANTT (2014) até Nova Era e João Monlevade
+@linha vitoria-minas | Vitória a Minas | brasil
+rota Do porto de Vitória às montanhas de Minas
+nota O trem de passageiros é diário: 664 km entre Cariacica e Belo Horizonte, boa parte junto do Rio Doce.
+
+* Cariacica | Cariacica | 0 | 3 | -20.33 | -40.36 | litoral
+predio sobrado e9b09c b0553f
+placa trama 2f5fb0 f0c44c ffffff
+.R.Y.G.R.
+.RRYYGGR.
+.OOOOOOO.
+OOOOOOOOO
+OKKOOOKKO
+OOOONOOOO
+OOONNNOOO
+.OWWWWWO.
+..OOOOO..
+morador Dona Ivete, mascareira | c4573f a86c48 2b2320
+fala No congo todo mundo sabe quem está atrás da máscara. Fingir é a parte bonita.
+fala O João Bananeira se veste de folha seca. Faz mais barulho que o trem.
+fala São mais de treze horas até o fim. Leve casaco, Minas é lá em cima.
+lembranca Mascarazinha de congo | De papel e cola. Sorri mais quando ninguém olha.
+banca 2f6655 e0a94c
+
+* Fundão | Fundão | 51 | 41 | -19.93 | -40.41 | serra
+predio caiada f4e8c8 3f6a4c
+placa cordame f4ecd4 6c4028 5a3018
+......GG.
+.GG..GGG.
+GGGGNGG..
+.GGNRR...
+..NRRRR..
+.NRRRR.GG
+.NRR.GGGG
+N..RR.GG.
+N..RR....
+morador Anselmo, colhedor | 6b8a54 d79c6c 6a4430
+fala Fundão é o nome. O mar fica logo ali, raso que só ele.
+fala Café conilon não faz cerimônia. É igual ao meu tio: forte e de chinelo.
+fala A vila nasceu porque o trem parou. Desde então ela puxa conversa com ele.
+lembranca Grão de café verde | Guardado no lenço. Falta torrar, moer e ter visita.
+banca 3f6a4c c4573f
+
+* Colatina | Colatina | 132 | 40 | -19.54 | -40.63 | rio
+predio moderna e8b070 6a4c5c
+placa barco 6c3454 f0a860 ffe8c0
+.........
+...OOO...
+..OYYYO..
+.OYYYYYO.
+OYYYYYYYO
+bbBbbbBbb
+..OYYYO..
+BbbBbbbBb
+...YYY...
+morador Lurdes, do pôr do sol | d98a48 a86c48 2b2320
+fala O sol daqui se põe dentro do rio. Toda tarde eu confiro se apagou direito.
+fala Tem gente que viaja a noite toda para ver isto. Eu trouxe uma cadeira.
+fala O trilho passava no meio da rua. O pão chegava quente e a sesta, picada.
+lembranca Cartão-postal laranja | Sem filtro nenhum. O carteiro desconfiou.
+banca d87a34 6c3454
+
+* Aimorés | Aimorés | 180 | 78 | -19.50 | -41.07 | varzea
+predio adobe e0a878 8a4c34
+placa tabuas e4ecc4 5a9c54 2c4a24
+.........
+...GG....
+..GGGG...
+..GGG.GG.
+...GGGGGG
+....GGGG.
+....G....
+..NNNNN..
+.NNNNNNN.
+morador Terezinha, do viveiro | 6b8a54 a86c48 e8e2d2
+fala Plantei uma muda, depois outra. Um dia fui contar e me perdi: era mata.
+fala A nascente voltou sem avisar. Eu fiz café para ela.
+fala Árvore é que nem trem: some na paisagem, mas chega.
+lembranca Muda de braúna | Num copinho com terra. Peça janela, ela gosta de luz.
+banca 5a3c28 5a9c54
+
+* Conselheiro Pena | Cons. Pena | 248 | 123 | -19.17 | -41.47 | abismo
+predio tijolo b87850 5c4c5c
+placa rebites 4a3458 e0b8e0 ffffff
+.........
+..ppppp..
+.pWpWpPp.
+pppppppPP
+.PpppPPP.
+..PppPP..
+...PpP...
+....P....
+.........
+morador Amâncio, garimpeiro | 8a5f94 7a4c34 b9b4ac
+fala Pedra boa não brilha na hora. Ela espera você lavar o rosto dela.
+fala Achei uma lilás do tamanho de um feijão. Dei para a minha mulher. Ela plantou.
+fala O alto-falante da estação dava choque. Todo aviso saía com muita emoção.
+lembranca Lasca de turmalina | Rosa de um lado, verde do outro. Não se decidiu.
+banca 4a3458 c8a0d0
+
+* Gov. Valadares | Valadares | 325 | 165 | -18.85 | -41.94 | rio
+predio gare e4d0a0 4c6a7c
+placa montanha 1c4c74 f4e0a0 ffffff
+..RRRRR..
+.RYYRYYR.
+RRYYRYYRR
+RR.....RR
+.W.....W.
+..W...W..
+...W.W...
+....K....
+...KKK...
+morador Joelma, do voo livre | c4573f d79c6c 6a4430
+fala Do alto do Ibituruna se vê o trem inteirinho. Eu aceno, mas ele é tímido.
+fala Todo mundo aqui tem um primo longe. O telefone toca em dois fusos.
+fala Pular é fácil. Difícil é escolher em qual quintal descer.
+lembranca Retalho de parapente | Vermelho, levíssimo. Tente deixá-lo quieto na mesa.
+banca 2c6c94 c4573f
+
+* Ipatinga | Ipatinga | 436 | 235 | -19.47 | -42.53 | serra
+predio moderna b8c4c8 3c5868
+placa ferro 5a646c e8a040 ffffff
+...YYY...
+.Y.YYY.Y.
+.YYYYYYY.
+YYYKKKYYY
+YYYK.KYYY
+YYYKKKYYY
+.YYYYYYY.
+.Y.YYY.Y.
+...YYY...
+morador Edmilson, do laminador | 34557c a86c48 2b2320
+fala Dizem que a cidade é de aço. É de aço e de bicicleta na hora da troca de turno.
+fala A chapa entra vermelha e sai prata. Eu entro acordado e saio contando chapa.
+fala Do lado de lá do rio tem mata que nunca viu relógio de ponto. Faço inveja a mim mesmo.
+lembranca Crachá sem foto | Turno da noite. Serve para qualquer pessoa com sono.
+banca 3c5868 e09a48
+
+* Nova Era | Nova Era | 507 | 509 | -19.76 | -43.04 | minas
+predio sobrado f0e8d8 2f5c84
+placa lambrequim 3a5c88 f4f0e2 ffffff
+....W....
+.WW.W.WW.
+.WWWWWWW.
+..WWYWW..
+...YYY...
+....G....
+.GG.G.G..
+..GGGGG..
+....G....
+morador Geraldina, bordadeira | 4c7a94 7a4c34 e8e2d2
+fala Isto já foi São José da Lagoa. O santo ficou, a lagoa ninguém me mostra.
+fala Trocaram o nome da estação três vezes. Eu bordo a lápis primeiro.
+fala Era nova quando? Pergunte baixo, que ela se acha jovem.
+lembranca Lenço com três nomes | Dois riscados em ponto-cruz. O terceiro tem flor.
+banca 3a5c88 f4f0e2
+
+* João Monlevade | Monlevade | 529 | 592 | -19.81 | -43.17 | abismo
+predio moderna d0b490 7c4030
+placa rebites 7c3424 e8c090 fff0dc
+.........
+.CCCCCCCC
+CCCCCCCCC
+..CCCCCC.
+....CCC..
+....CCC..
+...CCCCC.
+..CCCCCCC
+..KKKKKKK
+morador Seu Jairo, ferreiro | 5a4a44 7a4c34 b9b4ac
+fala A primeira forja daqui é mais velha que a estrada de ferro. O trilho é neto dela.
+fala Bigorna boa responde afinado. Esta dá um lá.
+fala A usina fica no fundo do vale e as casas sobem o morro. Todo mundo tem camarote.
+lembranca Ferradura pequena | De um burro que levava ferro. Dá sorte e dá peso.
+banca 7c3424 a8b0b0
+
+* Barão de Cocais | B. de Cocais | 591 | 749 | -19.95 | -43.48 | serra
+predio capela f4ecd4 4c5c7c
+placa estrela 6a2c5c f0c44c ffeab0
+.........
+Y...Y...Y
+YY..Y..YY
+Y.Y.Y.Y.Y
+YYYYYYYYY
+YRYBYBYRY
+YYYYYYYYY
+.WWWWWWW.
+.........
+morador Zizinha, da banda | 6d4a7c d79c6c 8a8a88
+fala O barão deu o nome e foi embora. A banda ficou e ensaia às quintas.
+fala Ali na serra tem desenho feito na pedra por gente muito antiga. Sem assinatura.
+fala Era Morro Grande. Virou barão, mas ainda sobe a ladeira a pé.
+lembranca Botão de farda | Dourado, da banda. Caiu num dó de peito.
+banca 6a2c5c f0cc44
+
+* Belo Horizonte | B. Horizonte | 664 | 836 | -19.92 | -43.93 | metropole
+predio cupula f0c870 6c4c40
+placa lisa 5c3420 f4dca0 fff4d8
+.........
+....YYY..
+..YYYYYYY
+YYYYYYYYY
+WWWYYYYYY
+WWWWW.YYY
+WWWWWWWWW
+.WWWWWWW.
+.........
+morador Consolação, queijeira | faf4e2 a86c48 b9b4ac
+fala Você veio do mar? Senta. O queijo já está cortado.
+fala Queijo meia-cura é o que tentou ficar para o Natal e não conseguiu.
+fala O trem chegou. Pode deixar o trem aí que a gente come um trem primeiro.
+lembranca Meio queijo | Embrulhado em pano. A outra metade ficou na conversa.
+banca 5c3420 f0dc90
+
+# Noroeste do Brasil (km de 1949 a 1960)
+@linha noroeste | Noroeste do Brasil | brasil
+rota De Bauru a Corumbá, no Trem do Pantanal
+nota Os trilhos saíram de Bauru em 1906 e só entraram em Corumbá, junto da Bolívia, em 1952.
+
+* Bauru | Bauru | 0 | 496 | -22.33 | -49.07 | cafezal
+predio moderna e4d4b0 6c5c50
+placa esmalte 8c2c24 f4d89c fff4dc
+.........
+..OOOOO..
+.OOOOOOO.
+OOOOOOOOO
+GYYYGYYYG
+RRRRRRRRR
+WWWWWWWWW
+OOOOOOOOO
+.OOOOOOO.
+morador Eunice, da chapa | faf4e2 d79c6c 6a4430
+fala Rosbife, queijo derretido, tomate e picles no pão sem miolo. O resto é boato.
+fala Três ferrovias numa estação só. Já vi passageiro embarcar por educação.
+fala Até Corumbá dá tempo de fazer amizade, brigar e fazer as pazes.
+lembranca Miolo de pão | Tirado do sanduíche. Os pombos da gare reclamam a posse.
+banca 8c2c24 e09a48
+
+* Lins | Lins | 138 | 430 | -21.68 | -49.75 | cafezal
+predio moderna c8d4d0 a85c3c
+placa azulejo 1f5c60 d8c8a0 f4fff8
+..C...C..
+...C...C.
+..C...C..
+...C...C.
+.........
+NbbbbbbbN
+NbBbbbBbN
+NbbbBbbbN
+.NNNNNNN.
+morador Seu Kenji, das termas | 3f7f8c f0c49a e8e2d2
+fala A água já sai quente do chão. O chuveiro, coitado, se sente dispensável.
+fala Meu avô ia ficar cinco anos e voltar. Faz cem. Ele era péssimo de conta.
+fala Banho antes do trem, banho depois do trem. No meio, poeira da boa.
+lembranca Toalhinha dobrada | Ainda morna. Kenji dobra em quatro, sem olhar.
+banca 2c7c80 f4f0e2
+
+* Araçatuba | Araçatuba | 280 | 386 | -21.21 | -50.43 | varzea
+predio sobrado ecc890 7a4430
+placa tora 7c4c2c 3c2414 fff0cc
+C.......C
+CC.....CC
+.CCWWWCC.
+NN.WWW.NN
+.WWWWWWW.
+..WKWKW..
+..WWWWW..
+...ppp...
+...pKp...
+morador Belmiro, leiloeiro | 5a6a4c d79c6c 5a3a24
+fala Dou-lhe uma, dou-lhe duas. Desculpe, é costume. Bom dia.
+fala O boi daqui viaja de trem, com janela. Nunca vi um reclamar do lanche.
+fala Araçá era a fruta do lugar. O boi comeu a fama dela.
+lembranca Martelo de leilão | Miniatura. Três batidas e a conversa está vendida.
+banca 7c4c2c d9c08a
+
+* Andradina | Andradina | 409 | 387 | -20.90 | -51.38 | rio
+predio caiada f0dcb8 9c4830
+placa lisa f0d8a4 8a4020 5c2810
+.........
+W.......N
+WW.....NN
+.WW....NN
+.WWN..NNN
+..NNNNNN.
+..NNNNN..
+...NNN...
+.........
+morador Lázaro, do berrante | c4573f a86c48 2b2320
+fala A cidade e a estação fazem anos no mesmo dia. Um bolo só, economia boa.
+fala Toco o berrante e o trem apita de volta. Os bois ficam sem saber a quem seguir.
+fala Aqui o rio Paraná já está perto. Dá para ouvir, se o Sérgio parar de falar.
+lembranca Bocal de berrante | De chifre polido. Sozinho, só sopra segredo.
+banca 9c4830 c09468
+
+* Três Lagoas | Três Lagoas | 456 | 314 | -20.78 | -51.70 | cerrado
+predio posto d8e0d8 3c6c7c
+placa barco 246074 d8ecd8 ffffff
+..bbb....
+.bbWbb...
+..bbb....
+.....bbb.
+....bbWbb
+.....bbb.
+.bbb.....
+bbWbb....
+.bbb.....
+morador Eva, das capivaras | 6b8a54 7a4c34 6a4430
+fala São três lagoas. A maior ficou com a fama, a pista de caminhada e as capivaras.
+fala Capivara atravessa na faixa. Quem não atravessa é o moço da moto.
+fala Você passou o rio e mudou a hora. Ganhou sessenta minutos, gaste bem.
+lembranca Hora de sobra | Um bilhete que diz "vale 60 minutos". Sem validade.
+banca 246074 b58258
+
+* Água Clara | Água Clara | 639 | 304 | -20.45 | -52.88 | cerrado
+predio madeira 9cc0b8 6a4c38
+placa fio 1f5c78 9cd4ec ffffff
+.........
+.WWWWWWW.
+.W.....W.
+.WbbbbbW.
+.WbWbbbW.
+..bWbbb..
+..WbbbW..
+..WWWWW..
+.........
+morador Nazaré, do filtro de barro | 4c7a94 a86c48 b9b4ac
+fala O nome é propaganda, mas é verdade. Beba um copo e discuta comigo depois.
+fala A outra vila fica a cem quilômetros. É vizinha, a gente se cumprimenta por carta.
+fala O filtro pinga a noite inteira. É o relógio da casa, e nunca adiantou.
+lembranca Copo de alumínio | Amassado de um lado. Deixa qualquer água mais fria.
+banca 4c90a8 c67a5c
+
+* Campo Grande | C. Grande | 871 | 527 | -20.45 | -54.61 | serra
+predio neoclassica f0d488 8c4a34
+placa bandeira 8a3420 f0c878 fff0d0
+...BBB...
+..BWBBB..
+.KWKWBB..
+.KKWWBB..
+.K.YYBB..
+...YYYBB.
+...YYYBB.
+..NNYNBBN
+......BB.
+morador Seu Higa, do sobá | faf4e2 f0c49a 2b2320
+fala A arara mora no centro e grita às seis. Não pago despertador desde 1998.
+fala Sobá veio de Okinawa de navio e de trem. Aqui ganhou tereré e ficou.
+fala A terra é vermelha. Sapato branco, só em fotografia.
+lembranca Pena azul e amarela | De arara. Caiu do poste, junto com um palavrão.
+banca 8a3420 2f74b8
+
+* Aquidauana | Aquidauana | 1023 | 143 | -20.47 | -55.79 | serra
+predio moderna dcc8a0 5c6c50
+placa ferro 34584c d8b070 fff0d0
+.........
+.........
+...CCC...
+.CCC.CCC.
+CC.C.C.CC
+C..C.C..C
+KKKKKKKKK
+.K.....K.
+bKbbbbbKb
+morador Rosalvo, da ponte | 3f7f78 a86c48 e8e2d2
+fala Do outro lado da ponte já é Anastácio. Namorei lá. Gastei muita ponte.
+fala Aqui o morro acaba e o Pantanal começa. O trem até endireita as costas.
+fala Trem cheio de pescador na ida. Na volta, cheio de história de peixe.
+lembranca Rebite da Ponte Velha | Já segurou dois lados. Agora segura papéis.
+banca 34584c d8b070
+
+* Miranda | Miranda | 1101 | 119 | -20.24 | -56.38 | pantanal
+predio caiada f4e4c4 3c6c8c
+placa trama f0d8b0 b0482c 6c2c1c
+..KKKKK..
+...WWW...
+..KKKKK..
+.NWNNNWN.
+NNNWNWNNN
+NWNNWNNWN
+NNWNNNWNN
+.NNWWWNN.
+..KKKKK..
+morador Cleonice, ceramista | c4573f a86c48 2b2320
+fala O barro é vermelho e o desenho é branco. Minha avó terena errava de propósito, num canto.
+fala Potes no trem vão no colo. Bagageiro é para quem não tem amor.
+fala Quando a água sobe, o trilho vira a rua principal dos bichos.
+lembranca Pote do tamanho certo | Cabe um segredo ou três balas. Você decide.
+banca b0482c f4e4c4
+
+* Porto Esperança | P. Esperança | 1247 | 80 | -19.60 | -57.45 | pantanal
+predio palafita b8c89c 6c5038
+placa barco 2c5c50 d8c490 fff4dc
+...C.....
+..CC.....
+.CC......
+..KK.....
+..RR.....
+..KK.WWW.
+.WWWWWWWR
+RRRRRRRRR
+bbBbbbBbb
+morador Dorival, piloto de lancha | f4efe2 7a4c34 b9b4ac
+fala Aqui acabava o trilho e começava o vapor. A esperança era de haver lugar.
+fala A ponte veio e o trem passou direto. O rio não: esse para e conversa.
+fala Jacaré no barranco é tronco. Tronco na água é jacaré. Decorou?
+lembranca Passagem de vapor | Porto Esperança a Corumbá, rio acima. Só de ida.
+banca 3c6c50 c4573f
+
+* Corumbá | Corumbá | 1330 | 146 | -19.01 | -57.65 | pantanal
+predio sobrado f0c890 5a7c8c
+placa cordame 2c5c7c e8b060 ffffff
+..KKK....
+..KKKKKKK
+..KK.....
+..RR.....
+.RRR.WWW.
+..WWWWWWW
+..WWWWWWK
+....K.K..
+....K.K..
+morador Mercedita, da fronteira | 8a5f94 a86c48 2b2320
+fala Aqui se diz bom-dia em dois idiomas e se pechincha em três.
+fala O tuiuiú anda como quem usa sapato novo. Respeite, é o dono do lugar.
+fala O casario do porto olha o rio de frente. O calor olha a gente do mesmo jeito.
+lembranca Saltenha embrulhada | Morna, com caldo. Coma inclinado, disse Mercedita.
+banca a83428 f0cc44
+
+# Porto Alegre-Uruguaiana, pelo traçado anterior a 1962, que passava em General Câmara
+# (km somados dos trechos: a fonte conta por três marcos diferentes)
+@linha fronteira-oeste | Fronteira Oeste | brasil
+rota De Porto Alegre a Uruguaiana, atravessando o pampa
+nota Os trilhos chegaram a Uruguaiana em 1907. O último trem de passageiros correu em fevereiro de 1996.
+
+* Porto Alegre | P. Alegre | 0 | 5 | -30.02 | -51.22 | varzea
+predio castelo e4d0a8 6c4c44
+placa esmalte 5c3c74 e8d8f0 ffffff
+..ppppp..
+.ppPpppp.
+pPpppPppp
+pppPppppP
+.ppppPpp.
+...pNp...
+....N....
+....N....
+.p.pNp.p.
+morador Doralice, livreira | 8a5f94 f0c49a b9b4ac
+fala Na feira do livro o jacarandá chove roxo nas páginas. Não cobro a mais.
+fala O rio aqui é lago, dizem uns. Outros brigam. O sol se põe nos dois.
+fala A estação velha parecia um castelinho. Cavalo tinha, faltou o rei.
+lembranca Livro com pétala | Página 74. O enredo melhora muito depois dela.
+banca 5c3c74 c8a0d0
+
+* General Câmara | Gen. Câmara | 82 | 25 | -29.90 | -51.76 | varzea
+predio tijolo b4684c 4c4c50
+placa rebites 4c5058 e8a850 fff0d8
+CC.....CC
+CCC...CCC
+.CC...CC.
+.CCCCCCC.
+..CCCCC..
+...CCC...
+...CCC...
+...CKC...
+...CCC...
+morador Gomercindo, mecânico | 5a6a4c e0ac7e 6a6a6c
+fala Vagão que tosse, eu escuto da cozinha. Nem levanto: é o terceiro da fila.
+fala Aqui se consertava de tudo para a estrada de ferro. Até relógio de cuco, uma vez.
+fala Fizeram um atalho e o trem parou de vir reto. Vem quem gosta. Gostei de você.
+lembranca Arruela da sorte | Não serve em nada. Por isso nunca foi embora.
+banca 4c5058 e8a850
+
+* Rio Pardo | Rio Pardo | 158 | 21 | -29.99 | -52.38 | varzea
+predio sobrado f0d8a0 7c4c3c
+placa tabuas 3c4c34 d8c490 fff4d0
+....KRR..
+....KRRR.
+....K....
+C.C.C.C.C
+CCCCCCCCC
+.CCCCCCC.
+.CCCKCCC.
+.CCKKKCC.
+CCCKKKCCC
+morador Eulália, sentinela do forte | 6b8a54 d79c6c e8e2d2
+fala O forte nunca foi tomado. Hoje a gente deixa entrar, das nove às cinco.
+fala A enchente de 49 cobriu a estação. O bilheteiro vendeu passagem de bote.
+fala Tem uma rua calçada tão antiga que o sapato fica com sotaque.
+lembranca Bala de canhão doce | De açúcar queimado. Defende bem contra a fome.
+banca 3c4c34 d8c490
+
+* Cachoeira do Sul | Cachoeira | 224 | 70 | -30.04 | -52.89 | arrozal
+predio gare e8dcc0 5c6c5c
+placa cascata 7c6420 f8ecb8 fff8dc
+.....Y...
+....YYY..
+...Y.YY..
+..YY.Y.Y.
+..Y.YYYY.
+.YYY.YY..
+..Y.YG...
+...GG....
+..GG.....
+morador Osvaldina, arrozeira | e0bd4c e0ac7e 5a3a24
+fala Arroz soltinho é questão de caráter. E de não mexer na panela.
+fala O nome é Cachoeira, mas ela foi embora debaixo da barragem. Ficou a fama e o chafariz.
+fala O sino da estação foi a leilão. Desde então o almoço sai no palpite.
+lembranca Espiga de arroz | Dourada. Conte os grãos se o trem atrasar.
+banca 7c6420 f4f0e2
+
+* Restinga Seca | Restinga | 287 | 44 | -29.81 | -53.38 | serra
+predio caiada f4ecdc a8503c
+placa lisa e4dcd0 5c4c6c 3c2c4c
+.........
+.NNNNNNN.
+..RRRRR..
+..RRRRR..
+..RpRRR..
+..RRRRR..
+..RRRRR..
+.NNNNNNN.
+.......RR
+morador Noeli, das linhas | c4573f d79c6c 6a4430
+fala Filho de ferroviário brincava com carretel. Um deles cresceu e só pintou carretel.
+fala Temos café e museu na estação. O trem é o único que passa sem tomar nada.
+fala Seca é só o nome. Quando o Vacacaí resolve, a gente usa bota.
+lembranca Carretel vazio | Vira roda, mesa ou torre. Depende da idade.
+banca 5c4c6c c4573f
+
+* Santa Maria | Santa Maria | 340 | 113 | -29.68 | -53.81 | pampa
+predio sobrado f0cc80 5c4840
+placa estrela f8ecdc a83440 7c2030
+.RR...RR.
+RRRR.RRRR
+RRWRRRRRR
+RRRRRRRRR
+KKKKKKKKK
+.RRRRRRR.
+..RRRRR..
+...RRR...
+....R....
+morador Volnei, da vila ferroviária | 34444c a86c48 b9b4ac
+fala É o coração do Rio Grande. Por isso todo trilho vinha bater aqui.
+fala Na vila, as casas são iguais. A gente acerta a porta pelo cheiro da janta.
+fala Estudante chega em março e chora. Em dezembro chora de novo, porque vai embora.
+lembranca Boné de ferroviário | Foi do pai, foi do filho. Agora faz sombra em você.
+banca a83440 f0cc80
+
+* Cacequi | Cacequi | 453 | 89 | -29.88 | -54.82 | pampa
+predio tijolo c0805c 4c5458
+placa ferro 2c3c34 e8d8a0 fff8dc
+.KRRRRRR.
+.KRWRRRR.
+.KRRRRRR.
+.K.......
+.K.CCC...
+.KCRRRC..
+.KCRRRC..
+.K.CCC...
+KKK......
+morador Setembrino, sinaleiro | 3f5a78 e0ac7e 8a8a88
+fala Um trilho vai para Uruguaiana, outro para Rio Grande. Eu fico, para ninguém se perder.
+fala Quem errava de trem aqui, almoçava aqui. Fiz grandes amigos assim.
+fala Verde é siga, vermelho é pare. O resto da vida é amarelo.
+lembranca Vidro de sinal | Vermelho, redondo. Olhe por ele e o pampa entardece.
+banca 2c3c34 e8604c
+
+* Alegrete | Alegrete | 572 | 92 | -29.79 | -55.79 | pampa
+predio moderna ecd8b0 7c4c38
+placa bandeira f0e4bc 2c6c48 24502c
+.......CC
+......C..
+.....C...
+.GGGGCG..
+GGGGGGGG.
+.NNNNNNN.
+.NNNNNNN.
+..NNNNN..
+...NNN...
+morador Adão, do mate | 6b8a54 d79c6c 2b2320
+fala Não pergunte onde fica o Alegrete. Siga o rumo do coração, ou este trilho mesmo.
+fala Roda de mate tem regra: não mexa na bomba. O resto se perdoa.
+fala Aqui o horizonte é tão reto que dá para ver o trem de amanhã.
+lembranca Cuia curada | O primeiro mate é amargo. O segundo já é visita.
+banca 2c6c48 7a4c2c
+
+* Plano Alto | Plano Alto | 651 | 120 | -29.77 | -56.52 | pampa
+predio posto c4ccb8 6c5444
+placa fio 3c5c74 d8dcd0 ffffff
+..C.C.C..
+...CCC...
+.CCCRCCCK
+...CCC...
+..C.C.C..
+...N.N...
+...N.N...
+..N.N.N..
+..N...N..
+morador Ortiz, do cata-vento | c4573f e0ac7e 6a4430
+fala O minuano passa aqui sem parar. É o único expresso que ainda está no horário.
+fala Vizinho mais perto: uma ema. Reservada, mas pontual.
+fala Alto, alto, não é. Mas em terra plana qualquer degrau tem nome.
+lembranca Pá de cata-vento | Uma das doze. Segure ao vento e ela lembra o serviço.
+banca 6c5444 9cd4ec
+
+* Uruguaiana | Uruguaiana | 714 | 70 | -29.76 | -57.09 | pampa
+predio torre f0dcb4 4c6478
+placa petitpave f0dcb4 7c3c24 5c2814
+.....N...
+....NNN..
+...KNNNN.
+..KKNKNNN
+..KNNNNNN
+.KKNNN.NN
+.KNNNN...
+KKNNNNN..
+KNNNNNNN.
+morador Ramona, da aduana | 34557c d79c6c 2b2320
+fala Do outro lado do rio é Argentina. O cachorro da estação tem dupla nacionalidade.
+fala Algo a declarar? Saudade também conta. Preencha a segunda linha.
+fala Temos carnaval fora de época. A gente espera os outros cansarem.
+lembranca Carimbo de fronteira | Diz "entrada" de um lado e "volte" do outro.
+banca 7c3c24 f0dcb4
+
+# Linha de São Francisco (km de 1935 e 1936)
+@linha sao-francisco | Linha São Francisco | brasil
+rota Do mar de São Francisco do Sul ao rio Iguaçu
+nota O trecho do porto a Joinville abriu em 1906. Em 1917, os trilhos chegavam a Porto União.
+
+* São Francisco | S. Francisco | 0 | 2 | -26.24 | -48.64 | mangue
+predio gare f0d890 a04c38
+placa cordame 8cc4d8 8a5a34 12344c
+....N....
+.WWWNRR..
+.WWWNWW..
+WWWWNWWW.
+.WWWNWWWW
+....N....
+NNNNNNNNN
+.NNNNNNN.
+bBbbBbbBb
+morador Anacleto, do museu do mar | 34557c a86c48 e8e2d2
+fala Barco aposentado mora em museu. Eu também, só que pago aluguel.
+fala A cidade é uma ilha. O trem chegou aqui de sapato seco e muito orgulho.
+fala A soja vem de longe só para ver o mar. Depois embarca, a ingrata.
+lembranca Barquinho de caixeta | Pintado de azul e vermelho. Flutua até em pia.
+banca 1f4c6c c4573f
+
+* Araquari | Araquari | 23 | 8 | -26.37 | -48.72 | mangue
+predio caiada f0ecd8 4c7c5c
+placa trama f4e8b0 3c6c3c 2c4c1c
+..p.p.p..
+.ppPPPpp.
+pPPPPPPPp
+.PPpYpPP.
+pPPYGYPPp
+.PPpYpPP.
+pPPPPPPPp
+.ppPPPpp.
+..p.p.p..
+morador Ondina, do maracujá | 8a5f94 d79c6c 6a4430
+fala Maracujá acalma. Olhe o chefe da estação: três copos por dia, e o trem nem veio.
+fala A flor é bonita demais para uma fruta tão enrugada. Vale para muita gente.
+fala Os bombeiros moraram na estação. Nunca o café saiu tão rápido.
+lembranca Suco em garrafa | De maracujá. Beba e perca a pressa em dois goles.
+banca 3c6c3c f0c44c
+
+* Joinville | Joinville | 40 | 6 | -26.31 | -48.85 | varzea
+predio enxaimel f4e4c0 8c3c2c
+placa lambrequim f8f0dc 2f5a8c 1c3c68
+.........
+......KK.
+.KK...R..
+..RRRRR..
+..R.R.R..
+.KK...KK.
+K.RK.KR.K
+K..K.K..K
+.KK...KK.
+morador Edeltraud, bailarina | c4573f f0c49a b9b4ac
+fala Fui de bicicleta ao ensaio e de sapatilha para casa. Choveu nos dois casos.
+fala Aqui chove tanto que a previsão é por canção: hoje, uma valsa.
+fala A estação de enxaimel não tem prego à vista. É a modéstia da casa.
+lembranca Campainha de bicicleta | Trim. O maquinista respondeu com o apito.
+banca 2f5a8c e8c8dc
+
+* Jaraguá do Sul | Jaraguá | 77 | 30 | -26.49 | -49.07 | arrozal
+predio moderna e0d0b0 6c4438
+placa neon 28443c 8cd8a0 e8ffe8
+.........
+.WW...WW.
+WWWWCWWWW
+WWWWWWWWW
+WW.WRW.WW
+...WWW...
+..WWWWW..
+..WWWWW..
+..WWWWW..
+morador Siegfried, da malharia | 4c7a94 f0c49a 6a6a6c
+fala A camisa que você está usando talvez já tenha passado por aqui. Diga que mandei um oi.
+fala Sou do turno das cinco. Às duas da tarde já sou outra pessoa, de pijama.
+fala Tem sociedade de tiro com cem anos. Ninguém se feriu, só o alvo e o orgulho.
+lembranca Etiqueta de camisa | Diz "lavar com carinho". Tamanho: o seu.
+banca 28443c 86c4d8
+
+* Corupá | Corupá | 96 | 62 | -26.43 | -49.24 | abismo
+predio chale e8d8a8 3c5c44
+placa cascata f0f4dc 8a4a94 24503c
+....p....
+...ppp...
+.pp.p.pp.
+pppppppp.
+.ppPPPpp.
+...PYP...
+..PPPPP..
+...PPP...
+....G....
+morador Dona Irmgard, orquidófila | 6d4a7c f0c49a e8e2d2
+fala Orquídea floresce quando ninguém está pedindo. Aprendi a disfarçar.
+fala Daqui o trem sobe mais de setecentos metros. Levou chuchu, volta com casaco.
+fala Era Hansa, virou Corupá. As bananas nem notaram, seguem crescendo para o lado errado.
+lembranca Orquídea em xaxim | Sem flor. Finja que não liga e ela abre.
+banca 2c5c50 f0cc44
+
+* São Bento do Sul | São Bento | 139 | 806 | -26.27 | -49.40 | pinhais
+predio madeira d8a860 6c3c2c
+placa estrela 6c2c30 f0d8a0 fff4d8
+...YYYYY.
+...YYYYY.
+...Y...Y.
+...Y...Y.
+...Y...Y.
+.YYY.YYY.
+YYYYYYYY.
+YYYY.YYY.
+.YY......
+morador Leopoldina, da banda | c4573f e0ac7e 5a3a24
+fala O museu da estação é de música. O trem entra em fá e sai em si bemol.
+fala Neblina na serra é a surdina da montanha. Falo como trombonista.
+fala São quatro túneis até aqui em cima. Prendi a respiração em três.
+lembranca Palheta de clarineta | Rachada na ponta. Tocou a última valsa do baile.
+banca 6c2c30 e0bd4c
+
+* Rio Negrinho | R. Negrinho | 155 | 792 | -26.25 | -49.52 | pinhais
+predio madeira b87c4c 4c5848
+placa tora c89460 5c3820 2c180c
+..N...N..
+..NNNNN..
+..N...N..
+..NNNNN..
+..N...N..
+..OOOOO..
+..NNNNN..
+..N...N..
+..N...N..
+morador Aroldo, marceneiro | 9c4a3c d79c6c 6a4430
+fala Cadeira boa é a que não reclama. Sente nesta. Ouviu? Nada.
+fala A maria-fumaça mora aqui. Domingo ela sai e deixa a roupa do varal com cheiro de infância.
+fala Meço duas vezes e corto uma. Com a língua faço ao contrário.
+lembranca Pé de cadeira | Sobrou um. A cadeira ficou com quatro, fique tranquilo.
+banca 4c5848 c09468
+
+* Mafra | Mafra | 212 | 780 | -26.12 | -49.81 | pinhais
+predio moderna ccd0c4 5c5450
+placa montanha 5c4c3c d8ccb0 fff8e4
+.........
+C........
+CC.W.W.W.
+CCW.W.WWW
+.CWWWWWKW
+CCW.W.WWW
+CC.W.W.W.
+C........
+.........
+morador Rosane, dos fósseis | 6b8a54 e0ac7e 6a4430
+fala Isto aqui já foi mar. Achei um peixe na pedra, com cara de quem perdeu o trem.
+fala Atravesse a ponte e está em Rio Negro, no Paraná. Meu café fica lá, a xícara cá.
+fala Trezentos milhões de anos. Perto disso, o seu atraso é muito educado.
+lembranca Pedra com escama | Abra os olhos e parece um risco. Feche, é um peixe.
+banca 5c4c3c d8ccb0
+
+* Três Barras | Três Barras | 315 | 765 | -26.11 | -50.32 | pinhais
+predio tabuas 9c6844 4c3c34
+placa rebites 3c4438 e0b070 fff0d0
+...C.C...
+.CCCCCCC.
+.CCCCCCCC
+CCCCCCCC.
+.CCCKCCCC
+CCCCCCCC.
+.CCCCCCCC
+.CCCCCCC.
+..C.C.C..
+morador Estanislau, da serraria | c4573f f0c49a b9b4ac
+fala Aqui funcionou uma serraria do tamanho de uma cidade. Tinha até cinema para o serrote.
+fala Os pinheiros altos se foram. Eu planto pinhão no bolso furado, de propósito.
+fala Museu de madeira sobre madeira. O prédio é a peça principal.
+lembranca Serragem num vidro | Cheira a pinheiro. Abra em dia de saudade.
+banca 9c6844 e0ac7e
+
+* Irineópolis | Irineópolis | 409 | 758 | -26.24 | -50.80 | varzea
+predio madeira c4b878 5c4c34
+placa bandeira f0ecc8 3c6c34 24501c
+.....GG..
+....GGGG.
+.GG.GWGG.
+GGGGGWGG.
+GWWGGWG..
+.GGWNW...
+...GNGGG.
+...NGWWGG
+..N..GGG.
+morador Ludovico, ervateiro | 5a9c54 e0ac7e 6a4430
+fala Erva-mate se seca com paciência e fumaça. O casaco fica defumado de brinde.
+fala A estação era Valões. O decreto mudou ela dois quilômetros. Ninguém consultou o cachorro.
+fala O Iguaçu passa ali embaixo sem fazer barulho. É rio de boa família.
+lembranca Pacotinho de erva | Verde, moída grossa. Metade já ficou pelo caminho.
+banca 3c6c34 b8c870
+
+* Porto União | Porto União | 459 | 750 | -26.23 | -51.08 | varzea
+predio abobada e8d0a4 7c4c3c
+placa petitpave 2c4470 f0d890 ffffff
+.........
+.........
+.YYY.WWW.
+Y...WY..W
+Y..W.Y..W
+Y..W.Y..W
+Y...WY..W
+.YYY.WWW.
+.........
+morador Iolanda, dos dois estados | 3f5a78 f0c49a e8e2d2
+fala Deste trilho para lá é Paraná, para cá é Santa Catarina. Eu durmo atravessada.
+fala Duas cidades e uma estação só. Dividimos o relógio, mas não a receita de cuca.
+fala Meu marido foi para outro estado comprar pão. Voltou em cinco minutos.
+lembranca Meio mapa | A outra metade se vende do outro lado da linha.
+banca 2c4470 f0d890
+
+# Estrada de Ferro Goiás, linha-tronco (km de 1960)
+@linha goias | Estrada de Ferro Goiás | brasil
+rota De Araguari a Goiânia, pelo cerrado
+nota Os trilhos saíram de Araguari em 1911 e só chegaram a Goiânia por volta de 1950.
+
+* Araguari | Araguari | 0 | 930 | -18.65 | -48.19 | abismo
+predio neoclassica f4e0b0 8c4c34
+placa esmalte 2c4c7c f0e4c0 ffffff
+....K....
+...RRR...
+..RRRRR..
+R.RWRRR.R
+RRRWRRRRR
+.RRRRRR.R
+..RRRRRR.
+..RRRRR..
+.KKKKKKK.
+morador Dalva, do café coado | c4573f a86c48 6a4430
+fala O café daqui é do cerrado. O bule é da minha avó, e quem manda é ele.
+fala Uma ferrovia acabava, outra começava. A gente vivia do cafezinho entre as duas.
+fala A estação virou prefeitura. Agora tem fila sem ter trem.
+lembranca Coador de pano | Já marrom. Tem mais histórias do que furos.
+banca 2c4c7c c4573f
+
+* Anhanguera | Anhanguera | 54 | 530 | -18.33 | -48.22 | cerrado
+predio posto c8b48c 5c4438
+placa fio 3a2c30 e88c3c ffe4b0
+....R....
+...RR....
+...ROR...
+..ROORR..
+..ROYOR..
+..ROYYR..
+NNNNNNNNN
+.NNNNNNN.
+..NNNNN..
+morador Percival, contador de causos | 5a4a44 d79c6c b9b4ac
+fala Diz a lenda que um bandeirante pôs fogo na cachaça e jurou que era água. Que desperdício.
+fala É um dos menores municípios do Brasil. Fofoca aqui dá a volta e chega cansada.
+fala A estação se foi, a placa ficou. Quase todo mundo começou assim: por uma placa.
+lembranca Fósforo da lenda | Riscado. Garantem que o rio ainda está um pouco morno.
+banca 3a2c30 e88c3c
+
+* Goiandira | Goiandira | 90 | 813 | -18.13 | -48.09 | cerrado
+predio madeira e0c48c 5c6468
+placa tijolo e8d0a8 9c4c30 6c2c18
+.......CC
+.......CC
+.....CCCC
+.....CNNN
+...CCCNNN
+...CNNNNN
+.CCCNNNNN
+.CNNNNNNN
+CCNNNNNNN
+morador Abadia, da ladeira | c4573f 7a4c34 e8e2d2
+fala Eram duas estações e uma ladeira entre elas. Conheço cada pedra pelo nome feio.
+fala Teve uma criança que nasceu no meio da subida. Já chegou descansada.
+fala Eu levo a sua mala até a metade. A outra metade é de cada um.
+lembranca Seixo da ladeira | Polido de tanta sola. Desce sozinho da mesa.
+banca 9c4c30 d9c08a
+
+* Ipameri | Ipameri | 153 | 727 | -17.72 | -48.16 | cerrado
+predio gare f0e4c8 9c4434
+placa neon 8c2c34 e8b04c fff0c8
+.CCC.CCC.
+CKCKCKCKC
+CCWCCCWCC
+CKCKCKCKC
+.CCC.CCC.
+.KKKKKK.Y
+.KKKKKKYY
+.KKKKKK.Y
+..K..K...
+morador Juvenal, projecionista | 34444c e0ac7e 8a8a88
+fala O filme vinha de trem. Quando a lata atrasava, eu contava o enredo no microfone.
+fala Meu final era melhor. Teve gente que pediu a segunda sessão sem a fita.
+fala A estação virou centro cultural. O trem sempre foi, ninguém reparava.
+lembranca Fotograma solto | Contra a luz, alguém acena de um vagão. Ou limpa o vidro.
+banca 2c2438 e8b04c
+
+* Urutaí | Urutaí | 192 | 800 | -17.46 | -48.20 | cerrado
+predio tijolo c88058 5c4438
+placa tabuas dcd4b4 5c4c34 3c3828
+...NN....
+..NYNN...
+.ONKNNN..
+...NNNN..
+...NCNN..
+...NNCN..
+...NNNN..
+NNNNNNNNN
+....NN...
+morador Firmino, vigia da noite | 6a7478 a86c48 b9b4ac
+fala Está vendo aquele toco? Pois é um urutau. Está vendo aquele urutau? É um toco.
+fala Ele canta como quem lembrou de alguém. Eu canto pior e mais cedo.
+fala Vigiei esta estação doze anos. Nunca sumiu nada, só o sono.
+lembranca Galho suspeito | Parado, cinzento. Ainda não piscou, mas convém esperar.
+banca 5c5c54 c09468
+
+* Pires do Rio | P. do Rio | 218 | 747 | -17.30 | -48.28 | cerrado
+predio caiada f4e8cc 3c6c8c
+placa azulejo f4f4ec 3c6c8c 24506c
+..C..C...
+...C..C..
+.........
+.BBBBBBB.
+.BbWbWbBB
+.BWbWbBB.
+..BBBBB..
+BBBBBBBBB
+..BBBBB..
+morador Hilda, do museu ferroviário | 3f5a78 d79c6c 6a4430
+fala A cidade tem Pires no nome e me cobram a xícara. Toda visita, a mesma graça.
+fala A ponte de ferro veio primeiro, a cidade veio atrás. Quem faz isso é gente prática.
+fala A locomotiva do museu não anda mais. Cochicho no ouvido dela que é feriado.
+lembranca Pires sem xícara | Era piada, virou peça de coleção. Tem um trenzinho pintado.
+banca 3c6c8c f4f4ec
+
+* Vianópolis | Vianópolis | 304 | 990 | -16.74 | -48.51 | cerrado
+predio madeira d8b078 7c4430
+placa rebites 6c3c2c c8d0cc fff4e4
+...CCC...
+.CCCCCCC.
+.CbbbbbC.
+.CCCCCCC.
+.CCCCCCC.
+..K.K.K..
+..K.K.K..
+..KK.KK..
+..K...K..
+morador Lindomar, das caixas-d'água | 4c7a94 a86c48 2b2320
+fala São duas caixas-d'água de ferro. Uma eu encho, a outra eu escuto.
+fala Quem ia ver Brasília nascer descia aqui e pegava ônibus. Chegavam vermelhos de poeira.
+fala Um moço esqueceu a prancheta no banco. Vai ver falta uma esquina lá na capital.
+lembranca Torneira de locomotiva | De latão. Ainda pinga, mesmo sem cano nenhum.
+banca 6c3c2c 9cd4ec
+
+* Silvânia | Silvânia | 321 | 997 | -16.66 | -48.61 | cerrado
+predio gare ecd4a8 6c5444
+placa lambrequim 2c5444 f0e0b0 fff8e0
+.........
+.WWW.WWW.
+WWWWWWWWW
+WCCWKWCCW
+WWWWKWWWW
+WCCWKWCCW
+WWWWKWWWW
+WWWWKWWWW
+RR.RRR.RR
+morador Professora Célia | 5a6a4c e0ac7e e8e2d2
+fala A estação ficou longe do centro. Um prefeito não quis o barulho. Hoje faz falta a visita.
+fala Nossa placa de inauguração é enorme. Dá para ler do trem, se ele colaborar.
+fala Já fomos Bonfim. Eu corrijo com lápis azul, porque nome não é erro.
+lembranca Caderno de caligrafia | Uma frase só, trinta vezes: "o trem chega cedo".
+banca 2c5444 3f66a0
+
+* Leopoldo Bulhões | L. Bulhões | 338 | 1021 | -16.62 | -48.74 | cerrado
+predio torre e8d8b8 8c5038
+placa cascata 34542c e8d060 fffbe0
+.........
+..GGGGG..
+.GGGGGGG.
+GGWWWWWGG
+GWYYWYYWG
+GWYYWYYWG
+GGWWWWWGG
+.GGGGGGG.
+..GGGGG..
+morador Divina, dos pequis | e0bd4c 7a4c34 6a4430
+fala Pequi não se morde, se rói. O aviso é de graça, o espinho também.
+fala Mais de mil metros de altitude. É o ponto mais alto da linha e do meu orgulho.
+fala Daqui sai um ramal para Anápolis. O cheiro do meu tacho vai nos dois trens.
+lembranca Caroço de pequi | Roído com respeito. Não encoste a língua.
+banca 34542c f0cc44
+
+* Senador Canedo | Sen. Canedo | 404 | 790 | -16.71 | -49.09 | cerrado
+predio caiada f0c8a0 5c4c70
+placa trama 8c3044 f4dcb0 fff4e0
+.........
+RR.C.C.RR
+RRC.C.CRR
+WRKC.CKRY
+KRC.C.CRY
+WRKC.CKRY
+KRC.C.CRY
+RR.C.C.RR
+.........
+morador Anésia, sanfoneira | c4573f a86c48 b9b4ac
+fala A estação virou biblioteca com salão de baile. Lê-se de dia e pisa-se no pé à noite.
+fala O fole respira igual à maria-fumaça. Aprendi a tocar ouvindo uma subir.
+fala Goiânia é ali. Você já pode ir ajeitando o cabelo.
+lembranca Botão de sanfona | Solto no último forró. Era o do lá, ninguém deu falta.
+banca 8c3044 f0d9a4
+
+* Goiânia | Goiânia | 430 | 720 | -16.67 | -49.26 | metropole
+predio torre f4e8dc b86c5c
+placa lisa 1f4c50 f0c878 fff4d8
+....Y....
+.Y..Y..Y.
+..Y.Y.Y..
+...YYY...
+YYYOOOYYY
+..OOOOO..
+.OOWWWOO.
+OOWWWWWOO
+YYYYYYYYY
+morador Belchior, pintor de letras | f4efe2 d79c6c 5a3a24
+fala Cidade desenhada em prancheta. A curva veio depois, com o pessoal.
+fala Tem mural de frade no saguão. Fique uns minutos: a parede viaja mais do que o trem.
+fala Letra art déco não tem barriga. Eu, que pinto, tenho por ela.
+lembranca Lata de tinta dourada | No fundo, um dedo. Dá para uma letra: escolha bem.
+banca 1f4c50 e8b04c

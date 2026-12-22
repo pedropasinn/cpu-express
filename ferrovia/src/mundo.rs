@@ -1,13 +1,13 @@
 //! A viagem inteira, sem tela nem relógio próprio: recebe tempo e carga da máquina.
 use crate::historias::{Maquina, PESSOAS, Pedido, Quem};
-use crate::linha::{ESTACOES, N, Zona, km_entre};
+use crate::linha::{self, Estacao, Linha, PARANA};
 use crate::momentos::Momento;
 use crate::trem::{Carro, Especie, Lote, Tipo, fator, nota};
+use crate::vista::{Vista, Zona};
 use cpu_express::rng::Rng;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
-/// Pixels do cenário por quilômetro: a 60 px/s, cerca de 17 s por km e meia hora por sentido.
-pub const PX_KM: f32 = 1000.0;
 pub const PARADA: f32 = 40.0;
 /// Quando faltam estes segundos, o condutor começa a embarcar a carga comum.
 const EMBARQUE: f32 = 22.0;
@@ -111,9 +111,22 @@ pub struct Projeto {
     pub lido: bool,
 }
 
+/// Como cada linha ficou quando o trem foi rodar em outra.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Guardada {
+    pub pos: usize,
+    pub desce: bool,
+    pub vilas: Vec<u32>,
+    pub lembrancas: Vec<u8>,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Mundo {
+    /// Linha em que o trem está.
+    pub linha: String,
+    pub guardadas: BTreeMap<String, Guardada>,
     pub pos: usize,
     pub desce: bool,
     /// Quilômetros já feitos no trecho atual.
@@ -158,6 +171,8 @@ impl Default for Mundo {
 impl Mundo {
     pub fn novo(seed: u64) -> Self {
         let mut m = Self {
+            linha: PARANA.into(),
+            guardadas: BTreeMap::new(),
             pos: 0,
             desce: true,
             feito: 0.0,
@@ -168,7 +183,7 @@ impl Mundo {
             moedas: 60,
             maquina: Maquina::Aurora,
             maquinas: vec![Maquina::Aurora],
-            vilas: vec![0; N],
+            vilas: vec![0; linha::achar(PARANA).map_or(0, Linha::n)],
             ofertas: Vec::new(),
             capitulos: vec![0; PESSOAS.len()],
             km: 0.0,
@@ -191,11 +206,12 @@ impl Mundo {
 
     /// Um save editado à mão não pode derrubar o jogo.
     pub fn valido(&self) -> bool {
-        let lote_ok = |l: &Lote| l.destino < N && l.km > 0.0 && l.base.is_finite() && l.ganho.is_finite();
-        self.pos < N
-            && (self.pos + 1 < N || !self.desce)
+        let Some(n) = linha::achar(&self.linha).map(Linha::n) else { return false };
+        let lote_ok = |l: &Lote| l.destino < n && l.km > 0.0 && l.base.is_finite() && l.ganho.is_finite();
+        self.pos < n
+            && (self.pos + 1 < n || !self.desce)
             && (self.pos > 0 || self.desce)
-            && self.vilas.len() == N
+            && self.vilas.len() == n
             && self.capitulos.len() == PESSOAS.len()
             && !self.trem.is_empty()
             && self.vagas <= VAGAS_MAX
@@ -207,6 +223,67 @@ impl Mundo {
             && self.reservas.len() <= PESSOAS.len()
     }
 
+    /// A linha em que o trem roda. Um nome desconhecido, de um save de outra versão, cai no Paraná.
+    pub fn l(&self) -> &'static Linha {
+        linha::achar(&self.linha).unwrap_or(&linha::linhas()[0])
+    }
+    pub fn n(&self) -> usize {
+        self.l().n()
+    }
+    pub fn estacao(&self, i: usize) -> &'static Estacao {
+        &self.l().estacoes[i]
+    }
+    /// Aqui e a próxima parada.
+    pub fn aqui(&self) -> &'static Estacao {
+        self.estacao(self.pos)
+    }
+    pub fn adiante(&self) -> &'static Estacao {
+        self.estacao(self.proxima())
+    }
+    pub fn vista(&self) -> Vista {
+        self.l().vista(self.trecho())
+    }
+    /// Pixels do cenário por quilômetro desta linha.
+    pub fn px_km(&self) -> f32 {
+        self.l().px_km
+    }
+
+    /// Baldeação: o trem recomeça em outra linha, na estação em que a deixou.
+    /// Quem estava a bordo desce e a carga é paga pelo caminho já feito.
+    pub fn mudar_de_linha(&mut self, id: &str) -> bool {
+        let Some(nova) = linha::achar(id).filter(|l| l.id != self.linha) else { return false };
+        for i in 0..self.trem.len() {
+            if let Some(l) = self.trem[i].lote.take() {
+                self.ganhar(l.ganho.round() as u32);
+            }
+        }
+        let velha = Guardada {
+            pos: self.pos,
+            desce: self.desce,
+            vilas: std::mem::take(&mut self.vilas),
+            lembrancas: std::mem::take(&mut self.lembrancas),
+        };
+        self.guardadas.insert(std::mem::replace(&mut self.linha, id.into()), velha);
+        let g = self.guardadas.remove(id).filter(|g| g.pos < nova.n() && g.vilas.len() == nova.n());
+        let g = g.unwrap_or_else(|| Guardada { desce: true, vilas: vec![0; nova.n()], ..Guardada::default() });
+        (self.pos, self.desce) = (g.pos, if g.pos == 0 { true } else { g.desce && g.pos + 1 < nova.n() });
+        (self.vilas, self.lembrancas) = (g.vilas, g.lembrancas);
+        (self.feito, self.vel) = (0.0, 0.0);
+        self.parado = Some(PARADA);
+        self.anunciar();
+        true
+    }
+
+    /// Lembranças já guardadas de uma linha qualquer.
+    pub fn estante(&self, id: &str) -> usize {
+        if id == self.linha { self.lembrancas.len() } else { self.guardadas.get(id).map_or(0, |g| g.lembrancas.len()) }
+    }
+
+    /// As cinco pessoas do caderno moram na linha do Paraná.
+    pub fn em_casa(&self) -> bool {
+        self.linha == PARANA
+    }
+
     pub fn proxima(&self) -> usize {
         if self.desce { self.pos + 1 } else { self.pos - 1 }
     }
@@ -214,25 +291,28 @@ impl Mundo {
         self.pos.min(self.proxima())
     }
     pub fn trecho_km(&self) -> f32 {
-        km_entre(self.pos, self.proxima())
+        self.l().km_entre(self.pos, self.proxima())
     }
     pub fn serra(&self) -> bool {
-        ESTACOES[self.proxima()].zona == Zona::Serra || ESTACOES[self.pos].zona == Zona::Serra
+        self.adiante().vista.zona() == Zona::Serra || self.aqui().vista.zona() == Zona::Serra
     }
     pub fn falta_km(&self) -> f32 {
         (self.trecho_km() - self.feito).max(0.0)
     }
     /// Segundos até a próxima parada no ritmo de repouso.
     pub fn falta_s(&self) -> f32 {
-        self.falta_km() * PX_KM / (60.0 * self.ritmo())
+        self.falta_km() * self.px_km() / (60.0 * self.ritmo())
     }
     /// O relevo dá o andamento: a subida pesa, o viaduto pede para olhar, o litoral solta.
     pub fn ritmo(&self) -> f32 {
-        ritmo(self.trecho(), self.desce)
+        self.vista().ritmo(self.sobe())
+    }
+    fn sobe(&self) -> bool {
+        self.l().sobe(self.pos, self.proxima())
     }
     /// Quanto a máquina sofre, de 0 a 1.
     pub fn esforco(&self) -> f32 {
-        if !self.desce && (3..=8).contains(&self.trecho()) && self.parado.is_none() { 1.0 } else { 0.0 }
+        if self.sobe() && self.vista().zona() == Zona::Serra && self.parado.is_none() { 1.0 } else { 0.0 }
     }
     pub fn nivel(&self, i: usize) -> u8 {
         CRESCE.iter().filter(|n| self.vilas[i] >= **n).count() as u8
@@ -263,10 +343,10 @@ impl Mundo {
             }
             return;
         }
-        let px = self.falta_km() * PX_KM;
+        let px = self.falta_km() * self.px_km();
         let alvo = self.cruzeiro(cpu).min((2.0 * FREIO * px).sqrt().max(5.0));
         self.vel += (alvo - self.vel) * (dt * if alvo < self.vel { 6.0 } else { 0.8 }).min(1.0);
-        let dkm = (self.vel * dt / PX_KM).min(self.falta_km());
+        let dkm = (self.vel * dt / self.px_km()).min(self.falta_km());
         self.feito += dkm;
         self.km += dkm;
         self.dia.km += dkm;
@@ -279,7 +359,7 @@ impl Mundo {
                 }
             }
         }
-        if self.falta_km() * PX_KM < 0.6 {
+        if self.falta_km() * self.px_km() < 0.6 {
             self.chegar();
         }
     }
@@ -288,7 +368,7 @@ impl Mundo {
         self.pos = self.proxima();
         self.feito = 0.0;
         self.vel = 0.0;
-        if self.pos == 0 || self.pos == N - 1 {
+        if self.pos == 0 || self.pos == self.n() - 1 {
             self.desce = self.pos == 0;
         }
         self.parado = Some(PARADA);
@@ -352,7 +432,7 @@ impl Mundo {
 
     /// Onde cada pessoa está esperando, com o capítulo da vez.
     pub fn esperando(&self) -> impl Iterator<Item = (Quem, usize)> + '_ {
-        PESSOAS.iter().filter_map(|p| {
+        PESSOAS.iter().filter(|_| self.em_casa()).filter_map(|p| {
             let k = usize::from(self.capitulos[p.quem as usize]);
             (k < 4 && !self.a_bordo(p.quem)).then_some((p.quem, k))
         })
@@ -374,7 +454,7 @@ impl Mundo {
                     quantos: 1,
                     destino: cap.para,
                     base: (18.0 + 8.0 * k as f32) * 1.5,
-                    km: km_entre(cap.de, cap.para),
+                    km: self.l().km_entre(cap.de, cap.para),
                     ganho: 0.0,
                     quem: Some(q),
                 })
@@ -396,12 +476,14 @@ impl Mundo {
             let nomes: Vec<&'static str> = nomes(especie).iter().copied().filter(|n| !usados.contains(n)).collect();
             let Some(nome) = self.rng.pick(&nomes) else { continue };
             usados.push(nome);
-            let adiante: Vec<usize> = (0..N).filter(|i| self.a_frente(*i)).collect();
+            let adiante: Vec<usize> = (0..self.n()).filter(|i| self.a_frente(*i)).collect();
             // Viagens curtas são mais comuns que a linha inteira.
             let mut longe = self.rng.below(adiante.len()).min(self.rng.below(adiante.len()));
             longe = (longe + 1).min(adiante.len() - 1);
             let destino = if self.desce { adiante[longe] } else { adiante[adiante.len() - 1 - longe] };
-            let km = km_entre(self.pos, destino);
+            let km = self.l().km_entre(self.pos, destino);
+            // O frete paga o tempo de viagem, não a escala do mapa.
+            let longe = km * self.px_km() / 1000.0;
             let (fixo, por_km, faixa) = match especie {
                 Especie::Gente => (4.0, 0.22, (6, 24)),
                 Especie::Turistas | Especie::Noturnos => (5.0, 0.22, (6, 16)),
@@ -416,7 +498,7 @@ impl Mundo {
                 nome: nome.into(),
                 quantos,
                 destino,
-                base: (fixo + por_km * km) * FRETE,
+                base: (fixo + por_km * longe) * FRETE,
                 km,
                 ganho: 0.0,
                 quem: None,
@@ -438,7 +520,7 @@ impl Mundo {
 
     fn especie_da_zona(&mut self) -> Especie {
         use Especie::{Caixas, Gente, Granel, Liquido, Malote, Noturnos, Turistas};
-        let v: &[Especie] = match ESTACOES[self.pos].zona {
+        let v: &[Especie] = match self.aqui().vista.zona() {
             Zona::Planalto => &[Gente, Noturnos, Malote, Granel, Turistas, Caixas],
             Zona::Serra => &[Turistas, Turistas, Granel, Gente, Caixas],
             Zona::Litoral => &[Liquido, Caixas, Gente, Turistas, Malote, Noturnos],
@@ -538,6 +620,10 @@ impl Mundo {
 
     /// Segundos até o trem passar na estação da pessoa, no sentido em que ela viaja.
     pub fn passa_em(&self, q: Quem) -> Option<f32> {
+        if !self.em_casa() {
+            return None;
+        }
+        let (l, n) = (self.l(), self.n());
         let cap = self.capitulo(q)?;
         let (mut pos, mut desce) = (self.pos, self.desce);
         let mut s = 0.0;
@@ -547,12 +633,12 @@ impl Mundo {
         if let Some(p) = self.parado {
             s += p;
         }
-        for k in 0..4 * N {
+        for k in 0..4 * n {
             let prox = if desce { pos + 1 } else { pos - 1 };
-            let km = if k == 0 { self.falta_km() } else { km_entre(pos, prox) };
-            s += km * PX_KM / (60.0 * ritmo(pos.min(prox), desce));
+            let km = if k == 0 { self.falta_km() } else { l.km_entre(pos, prox) };
+            s += km * self.px_km() / (60.0 * l.vista(pos.min(prox)).ritmo(l.sobe(pos, prox)));
             pos = prox;
-            if pos == 0 || pos == N - 1 {
+            if pos == 0 || pos == n - 1 {
                 desce = pos == 0;
             }
             if pos == cap.de && desce == (cap.para > cap.de) {
@@ -587,22 +673,26 @@ impl Mundo {
     /// Esta carga ainda estaria no caminho quando alguém com reserva fosse subir?
     fn atrapalha(&self, i: usize, l: &Lote) -> bool {
         let depois = |a: usize, b: usize| if self.desce { a > b } else { a < b };
-        self.reservas.iter().any(|q| {
-            let Some(cap) = self.capitulo(*q) else { return false };
-            if self.a_bordo(*q) || !depois(cap.de, self.pos) || !depois(cap.para, cap.de) || !depois(l.destino, cap.de)
-            {
-                return false;
-            }
-            let mut t = self.trem.clone();
-            for c in &mut t {
-                if c.lote.as_ref().is_some_and(|x| !depois(x.destino, cap.de)) {
-                    c.lote = None;
+        self.em_casa()
+            && self.reservas.iter().any(|q| {
+                let Some(cap) = self.capitulo(*q) else { return false };
+                if self.a_bordo(*q)
+                    || !depois(cap.de, self.pos)
+                    || !depois(cap.para, cap.de)
+                    || !depois(l.destino, cap.de)
+                {
+                    return false;
                 }
-            }
-            let antes = manobra(&t, &self.patio, self.vagas, cap.pedido).is_some();
-            t[i].lote = Some(l.clone());
-            antes && manobra(&t, &self.patio, self.vagas, cap.pedido).is_none()
-        })
+                let mut t = self.trem.clone();
+                for c in &mut t {
+                    if c.lote.as_ref().is_some_and(|x| !depois(x.destino, cap.de)) {
+                        c.lote = None;
+                    }
+                }
+                let antes = manobra(&t, &self.patio, self.vagas, cap.pedido).is_some();
+                t[i].lote = Some(l.clone());
+                antes && manobra(&t, &self.patio, self.vagas, cap.pedido).is_none()
+            })
     }
 
     /// Sem ninguém no painel, o condutor cuida da carga comum. Pessoas esperam por você.
@@ -728,16 +818,6 @@ impl Mundo {
         if velho.km > 0.5 {
             self.album.push(velho);
         }
-    }
-}
-
-fn ritmo(trecho: usize, desce: bool) -> f32 {
-    match (trecho, desce) {
-        (6, _) => 0.62,
-        (3..=8, false) => 0.72,
-        (3..=8, true) => 0.92,
-        (9.., _) => 1.12,
-        _ => 1.0,
     }
 }
 

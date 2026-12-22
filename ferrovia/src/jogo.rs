@@ -1,10 +1,11 @@
 //! O jogo completo sem janela: recebe tempo e teclas, devolve pixels e avisos.
 use crate::ambiente::Ambiente;
+use crate::atlas;
 use crate::camadas::Fino;
 use crate::cena::{Cena, Comando, Vista};
 use crate::disco::{self, Disco};
 use crate::historias::{PESSOAS, Quem};
-use crate::linha::{ESTACOES, N};
+use crate::linha::Regiao;
 use crate::mundo::{Dia, Evento, Mundo, Postal, Projeto};
 use crate::sistema;
 use crate::trem::{Carro, FICHAS, Tipo};
@@ -63,6 +64,8 @@ pub struct Jogo {
     historia_em: Option<usize>,
     /// O morador da parada está falando.
     pub conversa: bool,
+    /// Região aberta no atlas das linhas, dentro da aba do mapa.
+    pub atlas: Option<usize>,
     disco: Option<Disco>,
     maquina: Machine,
     acumulado: f32,
@@ -101,6 +104,7 @@ impl Jogo {
             olhada: 0.0,
             historia_em: None,
             conversa: false,
+            atlas: None,
             leitor: disco.is_some().then(leitor),
             disco,
             maquina: Machine::default(),
@@ -361,7 +365,7 @@ impl Jogo {
             }
             Evento::Cresceu { estacao, nivel } => {
                 let vira = ["parada", "vila", "cidade", "cidade grande"][usize::from(nivel.min(3))];
-                self.cena.avisar(format!("{} agora é {vira}", ESTACOES[estacao].nome), true);
+                self.cena.avisar(format!("{} agora é {vira}", self.mundo.estacao(estacao).nome), true);
                 self.sons.push(Sound::Win);
             }
             Evento::Trilho { projeto, commits } => {
@@ -428,8 +432,13 @@ impl Jogo {
         }
     }
 
+    pub fn ir_para(&mut self, a: Aba) {
+        self.ir(a);
+    }
+
     fn ir(&mut self, a: Aba) {
         self.aba = a;
+        self.atlas = None;
         self.folha = 0;
         self.cursor = match a {
             Aba::Trem => (0, self.mundo.trem.len() - 1),
@@ -458,6 +467,7 @@ impl Jogo {
             return Ask::Nothing;
         }
         match k {
+            Key::Esc if self.atlas.is_some() => self.ir(Aba::Mapa),
             Key::Esc | Key::Char('q') => return Ask::ClosePanel,
             Key::Char('p') => self.pausado = !self.pausado,
             Key::Char('m') => self.mundo.mudo = !self.mundo.mudo,
@@ -514,7 +524,22 @@ impl Jogo {
                     _ => {}
                 }
             }
-            Aba::Mapa if esq || dir => self.coluna(dir, N),
+            Aba::Mapa => match self.atlas {
+                Some(r) if cima || baixo => self.coluna(baixo, atlas::da_regiao(Regiao::TODAS[r]).len()),
+                Some(r) if esq || dir => {
+                    let mut r = r;
+                    for _ in 0..3 {
+                        r = (r + if dir { 1 } else { 2 }) % 3;
+                        if !atlas::da_regiao(Regiao::TODAS[r]).is_empty() {
+                            break;
+                        }
+                    }
+                    self.regiao(r);
+                }
+                _ if k == Key::Enter => self.confirmar(),
+                None if esq || dir => self.coluna(dir, self.mundo.n()),
+                _ => {}
+            },
             Aba::Pessoas if cima || baixo => self.coluna(baixo, 5),
             Aba::Pessoas if k == Key::Enter => self.confirmar(),
             Aba::Bilhete => {
@@ -530,6 +555,14 @@ impl Jogo {
             }
             _ => {}
         }
+    }
+
+    /// Abre o atlas numa região, já na linha em que o trem está.
+    fn regiao(&mut self, r: usize) {
+        self.atlas = Some(r);
+        let v = atlas::da_regiao(Regiao::TODAS[r]);
+        self.cursor = (0, v.iter().position(|l| l.id == self.mundo.linha).unwrap_or(0));
+        self.sons.push(Sound::Move);
     }
 
     fn coluna(&mut self, mais: bool, n: usize) {
@@ -580,6 +613,20 @@ impl Jogo {
                 let ok = self.mundo.reservar(PESSOAS[col.min(4)].quem);
                 self.som(ok, Sound::Select);
             }
+            Aba::Mapa => match self.atlas {
+                None => self.regiao(self.mundo.l().regiao as usize),
+                Some(r) => {
+                    let id = atlas::da_regiao(Regiao::TODAS[r]).get(col).map_or("", |l| l.id);
+                    let mudou = self.mundo.mudar_de_linha(id);
+                    if mudou {
+                        self.cena.assentar(&self.mundo);
+                        self.cena.avisar(self.mundo.l().nome.to_string(), true);
+                        self.pausado = false;
+                    }
+                    self.ir(if mudou { Aba::Viagem } else { Aba::Mapa });
+                    self.som(true, Sound::Whistle);
+                }
+            },
             Aba::Trem if linha == 0 => {
                 let ok = self.mundo.guardar(col.min(self.mundo.trem.len() - 1));
                 self.som(ok, Sound::Select);
@@ -603,6 +650,7 @@ impl Jogo {
         match alvo {
             Some(Alvo::Tecla(k)) => return self.tecla(k),
             Some(Alvo::Aba(a)) => self.ir(a),
+            Some(Alvo::Regiao(r)) => self.regiao(r),
             Some(Alvo::Vagao(i)) => {
                 self.ir(Aba::Trem);
                 self.cursor = (0, i.min(self.mundo.trem.len() - 1));
@@ -629,7 +677,8 @@ impl Jogo {
 
     /// No trem, o segundo clique não guarda o vagão: seria fácil demais errar.
     fn confirmar_clique(&mut self) {
-        if !(self.aba == Aba::Trem && self.cursor.0 == 0) {
+        let no_perfil = self.aba == Aba::Mapa && self.atlas.is_none();
+        if !(self.aba == Aba::Trem && self.cursor.0 == 0 || no_perfil) {
             self.confirmar();
         }
     }
@@ -714,9 +763,9 @@ impl Jogo {
                 ("󰔬", if self.pausado { "paused" } else { "moving" })
             };
         let dica = if m.parado.is_some() {
-            format!("CPU Express: em {}", ESTACOES[m.pos].nome)
+            format!("CPU Express: em {}", m.aqui().nome)
         } else {
-            format!("CPU Express: rumo a {}", ESTACOES[m.proxima()].nome)
+            format!("CPU Express: rumo a {}", m.adiante().nome)
         };
         serde_json::json!({ "text": texto, "tooltip": dica, "class": classe }).to_string()
     }

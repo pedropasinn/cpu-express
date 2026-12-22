@@ -1,12 +1,12 @@
 //! Painel de 480×270 pixels virtuais. A cena usa a arte do jogo; a moldura, o tema do Omarchy.
+use crate::atlas;
 use crate::cena::Vista;
 use crate::comboio;
 use crate::gente;
 use crate::historias::{MAQUINAS, Maquina, PESSOAS, Quem};
 use crate::jogo::{Aba, Jogo, PAINEL_H, PAINEL_W};
-use crate::linha::{ESTACOES, N};
+use crate::linha::{self, Estacao, PARANA};
 use crate::mundo::{CRESCE, Dia, Mundo, Projeto};
-use crate::paradas::PARADAS;
 use crate::placas;
 use crate::trem::{Carro, FICHAS, Tipo, fator, nota, total};
 use cpu_express::canvas::{Canvas, LINE_H, clip_text, width, wrap};
@@ -22,6 +22,8 @@ pub enum Alvo {
     Tecla(Key),
     /// Vagão clicado na própria cena.
     Vagao(usize),
+    /// Região do atlas.
+    Regiao(usize),
 }
 
 type Zona = (i32, i32, i32, i32, Alvo);
@@ -145,6 +147,10 @@ fn rodape(j: &Jogo, p: &mut Pincel) {
                 vec![("H/L", "mover", Char('L')), ("Enter", "guardar", Enter), ("t", "locomotiva", Char('t'))]
             }
             Aba::Trem => vec![("Enter", "comprar/engatar", Enter), ("t", "locomotiva", Char('t'))],
+            Aba::Mapa if j.atlas.is_some() => {
+                vec![("←→", "região", Right), ("Enter", "viajar por ela", Enter), ("Esc", "voltar", Esc)]
+            }
+            Aba::Mapa => vec![("Enter", "outras linhas", Enter)],
             Aba::Bilhete => {
                 vec![
                     ("←", "anterior", Left),
@@ -159,11 +165,15 @@ fn rodape(j: &Jogo, p: &mut Pincel) {
             let faixa = if j.mundo.som_faixa { "calar a faixa" } else { "som na faixa" };
             v.extend([("a", "apito", Char('a')), ("n", faixa, Char('n'))]);
         }
-        v.extend([
-            ("p", "pausa", Char('p')),
-            ("m", if j.mundo.mudo { "ligar som" } else { "mudo" }, Char('m')),
-            ("Esc", "fechar", Esc),
-        ]);
+        if j.aba == Aba::Mapa && j.atlas.is_some() {
+            v.truncate(3);
+        } else {
+            v.extend([
+                ("p", "pausa", Char('p')),
+                ("m", if j.mundo.mudo { "ligar som" } else { "mudo" }, Char('m')),
+                ("Esc", "fechar", Esc),
+            ]);
+        }
         v
     };
     p.c.rect(0, PE, PAINEL_W, 13, p.t.panel);
@@ -186,15 +196,15 @@ const PISO: i32 = CORPO + 72;
 /// A plataforma é um palco: tudo o que está nela se escolhe com um clique ou com as setas.
 fn plataforma(j: &Jogo, p: &mut Pincel) {
     let m = &j.mundo;
-    let par = &PARADAS[m.pos];
+    let par = &m.aqui().parada;
     let n = m.ofertas.len();
     let cur = j.cursor.1.min(n + FIXOS - 1);
-    placas::no_papel(p.c, 10, CORPO + 3, m.pos);
+    placas::no_papel(p.c, 10, CORPO + 3, m.aqui());
     let resta = match m.parado {
         Some(s) if !m.ha_embarque() => format!("sai em {}s", s.ceil() as i32),
         _ => "à sua espera".to_string(),
     };
-    p.c.text_right(PAINEL_W - 8, CORPO + 7, &format!("rumo a {}, {resta}", ESTACOES[m.proxima()].nome), p.leve);
+    p.c.text_right(PAINEL_W - 8, CORPO + 7, &format!("rumo a {}, {resta}", m.adiante().nome), p.leve);
 
     // Parede da estação, com rodapé de madeira, e o piso de pedra
     let topo = CORPO + 20;
@@ -235,7 +245,7 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
         };
         let cols = ((w - 2) / 6) as usize;
         // Três linhas para o nome e o destino, divididas como precisarem.
-        let para = wrap(&format!("→{}", PARADAS[l.destino].curto), cols);
+        let para = wrap(&format!("→{}", m.estacao(l.destino).curto), cols);
         let nome: Vec<String> = wrap(&maiuscula(&l.nome), cols).into_iter().take(3 - para.len().min(2)).collect();
         let linhas = nome.iter().map(|s| (s, cor)).chain(para.iter().take(2).map(|s| (s, p.t.accent)));
         for (i, (s, cor)) in linhas.enumerate() {
@@ -280,7 +290,7 @@ fn escolha(p: &mut Pincel, x: i32, w: i32, on: bool, k: usize) {
 /// Três linhas no pé do palco sobre o que está escolhido.
 fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
     let m = &j.mundo;
-    let par = &PARADAS[m.pos];
+    let par = &m.aqui().parada;
     let (x, y, w) = (8, PISO + 38, PAINEL_W - 16);
     let Some(l) = m.ofertas.get(cur) else {
         match cur - m.ofertas.len() {
@@ -294,7 +304,7 @@ fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
             }
             1 => {
                 let fim = p.c.text(x, y, par.lembranca, p.t.fg);
-                p.c.text(fim + 12, y, &format!("{} de {N} na estante", m.lembrancas.len()), p.leve);
+                p.c.text(fim + 12, y, &format!("{} de {} na estante", m.lembrancas.len(), m.n()), p.leve);
                 p.c.paragraph(x, y + LINE_H, w, par.conta, p.leve);
                 let ja = m.lembrancas.contains(&(m.pos as u8));
                 let (s, cor) =
@@ -302,7 +312,7 @@ fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
                 p.c.text(x, y + 2 * LINE_H, s, cor);
             }
             _ => {
-                let s = format!("Tocar o sino e partir para {}.", ESTACOES[m.proxima()].nome);
+                let s = format!("Tocar o sino e partir para {}.", m.adiante().nome);
                 p.c.text(x, y, &s, p.t.fg);
                 let km = format!("São {:.0} km, uns {:.0} minutos.", m.trecho_km(), (m.falta_s() / 60.0).max(1.0));
                 p.c.text(x, y + LINE_H, &km, p.leve);
@@ -323,7 +333,7 @@ fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
         return;
     }
     let que = format!("{} {}", l.quantos, if l.especie.gente() { "lugares" } else { "volumes" });
-    let fim = p.c.text(x, y, &format!("{} para {}", maiuscula(&l.nome), ESTACOES[l.destino].nome), p.t.fg);
+    let fim = p.c.text(x, y, &format!("{} para {}", maiuscula(&l.nome), m.estacao(l.destino).nome), p.t.fg);
     p.c.text(fim + 12, y, &que, p.leve);
     let Some((i, n)) = m.lugar(l) else {
         let ocupado = m.trem.iter().any(|c| c.tipo.aceita(l.especie));
@@ -370,7 +380,7 @@ fn tempo_de(s: f32) -> String {
 
 fn a_bordo(j: &Jogo, p: &mut Pincel) {
     let m = &j.mundo;
-    p.c.text(8, CORPO + 5, &format!("Rumo a {}", ESTACOES[m.proxima()].nome), p.t.fg);
+    p.c.text(8, CORPO + 5, &format!("Rumo a {}", m.adiante().nome), p.t.fg);
     p.c.text_right(COL - 6, CORPO + 5, &tempo_de(m.falta_s()), p.leve);
     let cur = j.cursor.1.min(m.trem.len() - 1);
     // Da locomotiva para a cauda, como se lê o trem andando.
@@ -382,7 +392,7 @@ fn a_bordo(j: &Jogo, p: &mut Pincel) {
             Some(l) => {
                 let cor = if l.quem.is_some() { p.t.orange } else { p.t.fg };
                 p.c.text(12, y + 4, &clip_text(&maiuscula(&l.nome), 22), cor);
-                p.c.text_right(COL - 42, y + 4, ESTACOES[l.destino].nome, p.leve);
+                p.c.text_right(COL - 42, y + 4, m.estacao(l.destino).nome, p.leve);
                 p.c.text_right(COL - 11, y + 4, &format!("{}◆", l.ganho.round() as i32), p.t.yellow);
             }
             None if c.tipo == Tipo::Restaurante => {
@@ -398,7 +408,7 @@ fn a_bordo(j: &Jogo, p: &mut Pincel) {
     if let Some((q, s)) = perto.filter(|_| m.trem.len() < 7)
         && let Some(cap) = m.capitulo(q)
     {
-        let s = format!("{} sobe em {}, em {}", q.pessoa().nome, PARADAS[cap.de].curto, tempo_de(s));
+        let s = format!("{} sobe em {}, em {}", q.pessoa().nome, casa(cap.de).curto, tempo_de(s));
         p.c.text(8, PE - 11, &s, p.t.orange);
     }
     let i = m.trem.len() - 1 - cur;
@@ -491,17 +501,84 @@ fn oficina(j: &Jogo, p: &mut Pincel) {
 
 // ---- mapa -----------------------------------------------------------------
 
-/// Altura aproximada da via em cada estação, só para o desenho do perfil.
-const PERFIL: [i32; N] = [62, 60, 61, 64, 56, 47, 42, 35, 28, 14, 8, 7, 6, 4];
+/// O mapa de uma região, com as linhas que existem nela.
+fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
+    const X: i32 = 300;
+    let m = &j.mundo;
+    let r = linha::Regiao::TODAS[regiao];
+    let v = atlas::da_regiao(r);
+    let cur = j.cursor.1.min(v.len().saturating_sub(1));
+    let trem = (m.l().regiao == r).then(|| {
+        let (a, b, k) = (m.aqui(), m.adiante(), m.feito / m.trecho_km());
+        (a.lon + (b.lon - a.lon) * k, a.lat + (b.lat - a.lat) * k)
+    });
+    let alto = PE - 14;
+    p.c.window(0, 14, X - 4, alto, |c| {
+        atlas::mapa(c, X - 4, alto, r, v.get(cur).map_or("", |l| l.id), trem, j.cena.tempo)
+    });
+    let mut x = X;
+    for (i, q) in linha::Regiao::TODAS.into_iter().enumerate() {
+        let nome = if q == linha::Regiao::Eua { "EUA" } else { q.nome() };
+        if atlas::da_regiao(q).is_empty() {
+            continue;
+        }
+        let fim = p.c.text(x, 19, nome, if i == regiao { p.t.accent } else { p.leve });
+        if i == regiao {
+            p.c.rect(x, 29, fim - x - 1, 1, p.t.accent);
+        }
+        p.zona(x - 3, 14, fim - x + 6, 18, Alvo::Regiao(i));
+        x = fim + 14;
+    }
+    let passo = (112 / v.len().max(1) as i32).clamp(9, 12);
+    for (i, l) in v.iter().enumerate() {
+        let y = 35 + i as i32 * passo;
+        if i == cur {
+            p.c.rect(X - 3, y - 2, PAINEL_W - X + 1, passo, p.t.lifted);
+        }
+        let aqui = l.id == m.linha;
+        let cor = if aqui {
+            p.t.green
+        } else if i == cur {
+            p.t.fg
+        } else {
+            p.leve
+        };
+        p.c.text(X, y, l.nome, cor);
+        p.zona(X - 3, y - 2, PAINEL_W - X + 1, passo, Alvo::Item(0, i));
+    }
+    let Some(l) = v.get(cur) else { return };
+    let w = PAINEL_W - X - 4;
+    let mut y = 35 + v.len() as i32 * passo + 4;
+    p.c.rect(X, y - 3, w, 1, p.t.lifted);
+    y += p.c.paragraph(X, y + 1, w, l.rota, p.t.fg) * LINE_H + 3;
+    p.c.paragraph(X, y + 1, w, l.nota, p.leve);
+    // Números no canto do mapa, onde sempre há mar ou vizinho
+    p.c.rect(4, PE - 28, 124, 24, p.t.bg);
+    p.c.text(9, PE - 24, &format!("{:.0} km, {} paradas", l.km(), l.n()), p.t.fg);
+    p.c.text(9, PE - 14, &format!("{} de {} lembranças", m.estante(l.id), l.n()), p.leve);
+}
+
+fn casa(i: usize) -> &'static Estacao {
+    &linha::achar(PARANA).unwrap_or(&linha::linhas()[0]).estacoes[i]
+}
 
 fn mapa(j: &Jogo, p: &mut Pincel) {
+    if let Some(r) = j.atlas {
+        return linhas(j, p, r);
+    }
     let m = &j.mundo;
-    let cur = j.cursor.1.min(N - 1);
+    let (l, tantas) = (m.l(), m.n());
+    let cur = j.cursor.1.min(tantas - 1);
+    // Alturas reais, espremidas na faixa; linha plana fica plana.
+    let (min, max) = l.estacoes.iter().fold((f32::MAX, f32::MIN), |(a, b), e| (a.min(e.alt), b.max(e.alt)));
+    let faixa = (max - min).max(260.0);
+    let perfil = |i: usize| (4.0 + (l.estacoes[i].alt - min) / faixa * 60.0) as i32;
     let n = natural();
-    let xs = |i: usize| 24 + i as i32 * 33;
-    let ys = |i: usize| 162 - PERFIL[i] * 3 / 7;
+    let vao = 429.0 / (tantas - 1) as f32;
+    let xs = |i: usize| 24 + (i as f32 * vao) as i32;
+    let ys = |i: usize| 162 - perfil(i) * 3 / 7;
     let altura = |x: i32| {
-        let k = ((x - 24) as f32 / 33.0).clamp(0.0, (N - 1) as f32 - 0.001);
+        let k = ((x - 24) as f32 / vao).clamp(0.0, (tantas - 1) as f32 - 0.001);
         let (i, f) = (k as usize, k.fract());
         let f = f * f * (3.0 - 2.0 * f);
         ys(i) as f32 + (ys(i + 1) - ys(i)) as f32 * f
@@ -514,12 +591,13 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
             let via = altura(x) as i32;
             c.rect(x, via + 2, 1, 60, 0xa9c08a);
             c.rect(x, via + 7, 1, 60, 0x8fae7c);
-            if x > 440 {
+            let (praia, cais) = (l.vista(0).mar(), l.vista(tantas - 1).mar());
+            if x > 440 && cais || x < 40 && praia {
                 c.rect(x, 166, 1, 8, 0x82b5bc);
             }
             c.rect(x, via, 1, 2, if x % 4 < 2 { n.ink } else { n.brown });
         }
-        for i in 0..N {
+        for i in 0..tantas {
             // Casas brotam com as entregas.
             for k in 0..i32::from(m.nivel(i)) * 2 {
                 // Metade de cada lado da estação, para o círculo respirar.
@@ -543,13 +621,19 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
         c.rect(tx as i32 - 6, ty - 10, 13, 7, n.red);
         c.text(tx as i32 - 2, ty - 10, if m.desce { "→" } else { "←" }, n.white);
     });
-    #[allow(clippy::needless_range_loop)]
-    for i in 0..N {
+    let mut fins = [-9; 3];
+    for i in 0..tantas {
         let y = 175 + (i as i32 % 3) * 11;
-        let w = width(ESTACOES[i].nome);
+        let e = m.estacao(i);
+        // Três fileiras; se o nome encostar no anterior da fileira, vai o curto.
+        let lugar = |s: &str| xs(i).clamp(6 + width(s) / 2, PAINEL_W - 6 - width(s) / 2);
+        let fim = &mut fins[i % 3];
+        let nome = if lugar(e.nome) - width(e.nome) / 2 < *fim + 6 { e.curto } else { e.nome };
+        *fim = lugar(nome) + width(nome) / 2;
+        let w = width(nome);
         let x = xs(i).clamp(6 + w / 2, PAINEL_W - 6 - w / 2);
-        p.c.text_center(x, y, ESTACOES[i].nome, if i == cur { p.t.accent } else { p.leve });
-        p.zona(xs(i) - 16, 118, 33, 54, Alvo::Item(0, i));
+        p.c.text_center(x, y, nome, if i == cur { p.t.accent } else { p.leve });
+        p.zona(xs(i) - 16, 118, vao as i32, 54, Alvo::Item(0, i));
         p.zona(x - w / 2, y - 2, w, 11, Alvo::Item(0, i));
     }
     for (q, k) in m.esperando() {
@@ -563,8 +647,9 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
     p.c.rect(8, y - 3, PAINEL_W - 16, 1, p.t.lifted);
     let nivel = m.nivel(cur);
     let titulo = ["Parada", "Vila", "Cidade", "Cidade grande"][nivel as usize];
-    let x = p.c.text(8, y + 3, ESTACOES[cur].nome, p.t.fg);
+    let x = p.c.text(8, y + 3, m.estacao(cur).nome, p.t.fg);
     p.c.text(x + 8, y + 3, titulo, p.leve);
+    p.c.text_right(PAINEL_W - 8, PE - 11, l.nome, p.leve);
     let feitas = m.vilas[cur];
     let s = match CRESCE.get(nivel as usize) {
         Some(meta) => {
@@ -576,13 +661,13 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
     };
     p.c.text(8, y + 25, &s, p.leve);
     if m.lembrancas.contains(&(cur as u8)) {
-        p.c.text(8, y + 36, &format!("Na estante: {}", PARADAS[cur].lembranca), p.t.fg);
+        p.c.text(8, y + 36, &format!("Na estante: {}", m.estacao(cur).parada.lembranca), p.t.fg);
     }
     let mut yy = y + 3;
     for (q, k) in m.esperando().filter(|x| x.0.pessoa().capitulos[x.1].de == cur) {
         p.c.text(230, yy, &format!("{} espera aqui", q.pessoa().nome), p.t.orange);
         let cap = &q.pessoa().capitulos[k];
-        p.c.text(230, yy + 11, &format!("para {}", ESTACOES[cap.para].nome), p.leve);
+        p.c.text(230, yy + 11, &format!("para {}", casa(cap.para).nome), p.leve);
         yy += 24;
     }
     for l in m.trem.iter().filter_map(|c| c.lote.as_ref()).filter(|l| l.destino == cur) {
@@ -620,7 +705,7 @@ fn pessoas(j: &Jogo, p: &mut Pincel) {
     p.c.text(x, y, &maiuscula(g.oficio), p.leve);
     y += 14;
     for cap in &g.capitulos[..k.min(4)] {
-        let s = format!("{} → {}", ESTACOES[cap.de].nome, ESTACOES[cap.para].nome);
+        let s = format!("{} → {}", casa(cap.de).nome, casa(cap.para).nome);
         p.c.text(x, y, &s, p.t.accent);
         y += 11;
         y += p.c.paragraph(x, y, w, cap.chegada, p.t.fg) * LINE_H + 6;
@@ -630,20 +715,18 @@ fn pessoas(j: &Jogo, p: &mut Pincel) {
         return;
     };
     if m.trem.iter().filter_map(|c| c.lote.as_ref()).any(|l| l.quem == Some(g.quem)) {
-        p.c.paragraph(x, y + 2, w, &format!("Está a bordo, rumo a {}.", ESTACOES[cap.para].nome), p.t.orange);
+        p.c.paragraph(x, y + 2, w, &format!("Está a bordo, rumo a {}.", casa(cap.para).nome), p.t.orange);
         return;
     }
-    let s = format!(
-        "Espera em {}, para ir a {}. Pede {}.",
-        ESTACOES[cap.de].nome,
-        ESTACOES[cap.para].nome,
-        cap.pedido.texto()
-    );
+    let s = format!("Espera em {}, para ir a {}. Pede {}.", casa(cap.de).nome, casa(cap.para).nome, cap.pedido.texto());
     y += 2 + p.c.paragraph(x, y + 2, w, &s, p.t.orange) * LINE_H;
     if let Some(s) = m.passa_em(g.quem) {
         let s =
             if s < 1.0 { "O trem está lá agora.".into() } else { format!("O trem passa lá em {}.", tempo_de(s)) };
         p.c.text(x, y + 2, &s, p.leve);
+    } else if !m.em_casa() {
+        p.c.text(x, y + 2, "Só na linha de Curitiba a Paranaguá.", p.leve);
+        return;
     }
     let b = PE - 20;
     let reservado = m.reservado(g.quem);
@@ -676,7 +759,7 @@ fn carta(j: &Jogo, q: Quem, k: usize, p: &mut Pincel) {
     let (y, h) = (y + FOTO, h - FOTO);
     rosto(p.c, x + 14, y + 16, q, 4);
     p.c.text(x + 76, y + 14, g.nome, n.ink);
-    p.c.text_right(x + w - 14, y + 14, ESTACOES[cap.para].nome, n.brown);
+    p.c.text_right(x + w - 14, y + 14, casa(cap.para).nome, n.brown);
     p.c.paragraph(x + 76, y + 30, w - 90, cap.chegada, n.ink);
     if k == 3 {
         p.c.text(x + 76, y + h - 18, &format!("Presente: {}", g.presente.nome()), n.red);
@@ -865,7 +948,7 @@ pub fn bilhete(c: &mut Canvas, x: i32, y: i32, d: &Dia, maq: Maquina, trem: &[Ca
         };
         if let Some((q, k)) = d.historias.last() {
             let cap = &q.pessoa().capitulos[usize::from(*k).min(3)];
-            s += &format!(" {} chegou a {}.", q.pessoa().nome, ESTACOES[cap.para].nome);
+            s += &format!(" {} chegou a {}.", q.pessoa().nome, casa(cap.para).nome);
         }
         for (i, l) in wrap(&s, 70).iter().take(2).enumerate() {
             c.text(14, 198 + i as i32 * 11, l, n.ink);

@@ -1,8 +1,8 @@
 //! Fundo próprio da ferrovia: camadas com profundidade, dimensionadas pela altura disponível.
 //! Tudo nasce de ruído determinístico: o mesmo lugar do mundo tem sempre a mesma cara.
 use crate::camadas::{Fino, Olhar};
-use crate::linha::{N, Zona};
 use crate::quadros::{self, Cx};
+use crate::vista::{Flora, Vista, Zona};
 use cpu_express::art::Weather;
 use cpu_express::rng::hash;
 use cpu_express::theme::{Rgb, mix};
@@ -10,7 +10,14 @@ use cpu_express::theme::{Rgb, mix};
 /// Um trecho da linha, no tempo que faz lá e no humor do dia.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct Lugar {
-    pub trecho: usize,
+    pub vista: Vista,
+    /// Duas vistas iguais em trechos diferentes têm sementes diferentes.
+    pub semente: i64,
+    pub flora: Flora,
+    /// Neve no chão e nos galhos.
+    pub neve: bool,
+    /// Terra baixa: o mesmo rio, sem montanhas em volta.
+    pub plano: bool,
     pub nivel: u8,
     pub clima: Weather,
     /// Sorteio do dia: 0 comum, 1 florada, 2 dourado, 3 verde e úmido.
@@ -31,6 +38,26 @@ pub(crate) enum Especial {
     Mangue,
     Baia,
     Porto,
+    Lavoura(Lavra),
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub(crate) enum Lavra {
+    Cana,
+    Cafe,
+    Trigo,
+    Milho,
+    Vinha,
+    Tulipa,
+}
+
+/// O feitio das montanhas ao longe.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Feitio {
+    Mata,
+    Nevado,
+    /// Chapadas de topo reto, em camadas de cor.
+    Mesa,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -60,6 +87,22 @@ pub(crate) enum Item {
     Barraca,
     Canoa,
     Outdoor,
+    Buriti,
+    Cupim,
+    Mandacaru,
+    Saguaro,
+    Castanheira,
+    Tuiuius,
+    Jacares,
+    Abetos,
+    Cipreste,
+    Oliveira,
+    Betulas,
+    Sequoia,
+    Ovelhas,
+    Bisoes,
+    MoinhoDeVento,
+    CasaVermelha,
 }
 
 /// Tudo o que faz um trecho ser aquele trecho.
@@ -71,6 +114,10 @@ pub(crate) struct Receita {
     pub campo: (Rgb, Rgb),
     esp: Especial,
     pub itens: &'static [Item],
+    feitio: Feitio,
+    /// Mata de pontas: abetos e pinheiros.
+    conifera: bool,
+    outono: bool,
 }
 
 fn receita(l: Lugar) -> Receita {
@@ -84,10 +131,13 @@ fn receita(l: Lugar) -> Receita {
         campo,
         esp,
         itens,
+        feitio: Feitio::Mata,
+        conifera: false,
+        outono: false,
     };
-    let mut q = match l.trecho {
+    let mut q = match l.vista {
         // Curitiba, Pinhais, Piraquara
-        0 => c(
+        Vista::Metropole => c(
             (0.30, 0.62),
             (0.18, 0.45),
             AZUL,
@@ -96,7 +146,7 @@ fn receita(l: Lugar) -> Receita {
             E::Predios,
             &[Araucaria, Ipe, Araucaria, Arvore, Outdoor, Moita, Arvore],
         ),
-        1 => c(
+        Vista::Planalto => c(
             (0.34, 0.60),
             (0.20, 0.40),
             AZUL,
@@ -105,7 +155,7 @@ fn receita(l: Lugar) -> Receita {
             E::Nada,
             &[Horta, Vacas, Araucaria, Galpao, Feno, CaixaDagua, Arvore, Cerca, Cavalo],
         ),
-        2 => c(
+        Vista::Pinhais => c(
             (0.46, 0.55),
             (0.28, 0.36),
             0x5c8596,
@@ -115,7 +165,7 @@ fn receita(l: Lugar) -> Receita {
             &[Pinhal, Pinhal, Araucaria, Pinhal, Moinho, Vacas, Cerca, Araucaria],
         ),
         // Serra do Mar
-        3 => c(
+        Vista::Serra => c(
             (0.90, 0.42),
             (0.62, 0.22),
             AZUL,
@@ -124,7 +174,7 @@ fn receita(l: Lugar) -> Receita {
             E::Nada,
             &[Araucaria, Arvore, Bambu, Pinhal, Quaresmeira, Pedra, Arvore],
         ),
-        4 => c(
+        Vista::Represa => c(
             (0.96, 0.40),
             (0.66, 0.24),
             AZUL,
@@ -133,7 +183,7 @@ fn receita(l: Lugar) -> Receita {
             E::Represa,
             &[Arvore, Capivaras, Moita, Bambu, Quaresmeira, Canoa, Pedra],
         ),
-        5 => c(
+        Vista::Cascata => c(
             (1.0, 0.44),
             (0.92, 0.18),
             0x567f8c,
@@ -142,8 +192,8 @@ fn receita(l: Lugar) -> Receita {
             E::VeuDeNoiva,
             &[Palmeira, Arvore, Pedra, Bambu, Quaresmeira, Moita],
         ),
-        6 => c((1.0, 0.34), (0.70, 0.16), 0x56809c, (0x3f7355, 0.0), (0x5f8c56, 0x4a774e), E::Abismo, &[]),
-        7 => c(
+        Vista::Abismo => c((1.0, 0.34), (0.70, 0.16), 0x56809c, (0x3f7355, 0.0), (0x5f8c56, 0x4a774e), E::Abismo, &[]),
+        Vista::Pico => c(
             (1.12, 0.26),
             (0.66, 0.18),
             0x7b8794,
@@ -152,7 +202,7 @@ fn receita(l: Lugar) -> Receita {
             E::Nada,
             &[Arvore, Pedra, Barraca, Palmeira, Ipe, Pedra, Moita, Bambu],
         ),
-        8 => c(
+        Vista::Rio => c(
             (0.94, 0.42),
             (0.60, 0.22),
             AZUL,
@@ -162,7 +212,7 @@ fn receita(l: Lugar) -> Receita {
             &[Pedra, Arvore, Palmeira, Quaresmeira, Bambu, Pedra, Capivaras],
         ),
         // Litoral
-        9 => c(
+        Vista::Varzea => c(
             (0.84, 0.46),
             (0.44, 0.30),
             AZUL,
@@ -171,7 +221,7 @@ fn receita(l: Lugar) -> Receita {
             E::Rio,
             &[Palmeira, Bananeira, Arvore, Canoa, Ipe, Cavalo],
         ),
-        10 => c(
+        Vista::Arrozal => c(
             (0.74, 0.52),
             (0.30, 0.40),
             AZUL,
@@ -180,7 +230,7 @@ fn receita(l: Lugar) -> Receita {
             E::Arrozal,
             &[Bananeira, Bananeira, Palmeira, Galpao, Bananeira, Vacas, Cerca],
         ),
-        11 => c(
+        Vista::Mangue => c(
             (0.60, 0.60),
             (0.18, 0.50),
             AZUL,
@@ -189,16 +239,287 @@ fn receita(l: Lugar) -> Receita {
             E::Mangue,
             &[Mangue, Mangue, Guaras, Mangue, Canoa, Mangue, Moita],
         ),
-        _ => c(
+        // Outros Brasis
+        Vista::Cerrado => c(
+            (0.30, 0.60),
+            (0.16, 0.46),
+            0x8a8a78,
+            (0x8c9a54, 0.10),
+            (0xc9b566, 0xb09a54),
+            E::Nada,
+            &[Ipe, Buriti, Cupim, Arvore, Cupim, Vacas, Ipe, Moita, Buriti],
+        ),
+        Vista::Sertao => c(
+            (0.42, 0.54),
+            (0.20, 0.40),
+            0x9a7f6c,
+            (0x9a9258, 0.05),
+            (0xd2ab70, 0xb98a58),
+            E::Nada,
+            &[Mandacaru, Pedra, Arvore, Mandacaru, Moita, Cavalo, Pedra, Cerca, Mandacaru],
+        ),
+        Vista::Pampa => c(
+            (0.12, 0.62),
+            (0.10, 0.44),
+            0x7d9a86,
+            (0x7fa062, 0.04),
+            (0xb4c46c, 0x98b05c),
+            E::Nada,
+            &[Vacas, Cavalo, Cerca, Arvore, Ovelhas, Vacas, Moinho, Feno, Cavalo],
+        ),
+        Vista::Pantanal => c(
+            (0.16, 0.64),
+            (0.08, 0.50),
+            0x6d9298,
+            (0x5f8f58, 0.12),
+            (0x9cb868, 0x7aa05c),
+            E::Mangue,
+            &[Tuiuius, Jacares, Buriti, Capivaras, Tuiuius, Moita, Arvore, Jacares, Canoa],
+        ),
+        Vista::Amazonia => c(
+            (0.14, 0.62),
+            (0.10, 0.48),
+            0x5c8a88,
+            (0x357050, 0.34),
+            (0x5f9458, 0x477c4c),
+            E::Represa,
+            &[Castanheira, Palmeira, Arvore, Canoa, Castanheira, Bananeira, Arvore],
+        ),
+        Vista::Minas => c(
+            (0.92, 0.44),
+            (0.72, 0.26),
+            0x6d8c9c,
+            (0x5f8e58, 0.12),
+            (0x9fb562, 0x7f9c54),
+            E::Nada,
+            &[Quaresmeira, Vacas, Arvore, Bananeira, Pedra, Ipe, Cavalo, Bambu],
+        ),
+        Vista::Canavial => c(
+            (0.22, 0.60),
+            (0.14, 0.42),
+            AZUL,
+            (0x6d9c5c, 0.06),
+            (0xa8bc60, 0x8ca456),
+            E::Lavoura(Lavra::Cana),
+            &[Palmeira, Galpao, Arvore, CaixaDagua, Palmeira, Moita],
+        ),
+        Vista::Cafezal => c(
+            (0.40, 0.56),
+            (0.26, 0.36),
+            0x6d8c9c,
+            (0x5c8a54, 0.10),
+            (0xb58a5c, 0x9c7048),
+            E::Lavoura(Lavra::Cafe),
+            &[Arvore, Galpao, Ipe, Cavalo, Moinho, Arvore],
+        ),
+        Vista::Praia => c(
+            (0.20, 0.64),
+            (0.10, 0.52),
+            AZUL,
+            (0x6aa060, 0.0),
+            (0xf0dca4, 0xdcc488),
+            E::Baia,
+            &[Coqueiral, Palmeira, Canoa, Coqueiral, Moita, Palmeira],
+        ),
+        // Europa
+        Vista::Cidadela => c(
+            (0.30, 0.62),
+            (0.20, 0.44),
+            AZUL,
+            (0x6c965c, 0.12),
+            (0xa2ba68, 0x86a45a),
+            E::Nada,
+            &[Arvore, Betulas, Cerca, Arvore, Moita, Horta],
+        ),
+        Vista::Alpes => c(
+            (1.10, 0.30),
+            (0.66, 0.20),
+            0x7a90a4,
+            (0x3f6e58, 0.18),
+            (0x8fbf62, 0x72a456),
+            E::Nada,
+            &[Abetos, Vacas, Pedra, Abetos, Cerca, Abetos, Feno],
+        ),
+        Vista::LagoAlpino => c(
+            (1.12, 0.32),
+            (0.70, 0.22),
+            0x7a90a4,
+            (0x3f6e58, 0.10),
+            (0x86b45e, 0x6a9a54),
+            E::Represa,
+            &[Abetos, Pedra, Canoa, Abetos, Betulas],
+        ),
+        Vista::Bocage => c(
+            (0.18, 0.62),
+            (0.14, 0.44),
+            0x7d9a96,
+            (0x5f8e54, 0.10),
+            (0xaac468, 0x8cb05a),
+            E::Nada,
+            &[Ovelhas, Arvore, Cerca, Vacas, Arvore, Feno, Ovelhas, Moita],
+        ),
+        Vista::Vinhedo => c(
+            (0.38, 0.56),
+            (0.24, 0.38),
+            0x8a90a0,
+            (0x7a9558, 0.06),
+            (0xc8b070, 0xac9458),
+            E::Lavoura(Lavra::Vinha),
+            &[Cipreste, Oliveira, Cipreste, Pedra, Oliveira, Cipreste],
+        ),
+        Vista::Planicie => c(
+            (0.06, 0.66),
+            (0.05, 0.54),
+            0x8aa4a4,
+            (0x6f9c5c, 0.05),
+            (0xa8c866, 0x8cb45a),
+            E::Lavoura(Lavra::Tulipa),
+            &[MoinhoDeVento, Vacas, Betulas, Arvore, Ovelhas, MoinhoDeVento, Betulas],
+        ),
+        Vista::Taiga => c(
+            (0.34, 0.56),
+            (0.22, 0.38),
+            0x64869c,
+            (0x3c6a54, 0.22),
+            (0x86a462, 0x6c8c54),
+            E::Nada,
+            &[Abetos, Betulas, CasaVermelha, Abetos, Pedra, Betulas, Abetos],
+        ),
+        Vista::Mediterraneo => c(
+            (0.40, 0.58),
+            (0.12, 0.52),
+            0x8a90a4,
+            (0x7a9560, 0.0),
+            (0xd4c080, 0xb8a264),
+            E::Baia,
+            &[Oliveira, Cipreste, Pedra, Palmeira, Oliveira, Canoa],
+        ),
+        Vista::Charneca => c(
+            (0.74, 0.40),
+            (0.50, 0.26),
+            0x74808c,
+            (0x7a7c54, 0.03),
+            (0xa08a64, 0x86704f),
+            E::Nada,
+            &[Ovelhas, Pedra, Moita, Ovelhas, Pedra, Betulas],
+        ),
+        Vista::Floresta => c(
+            (0.52, 0.48),
+            (0.36, 0.28),
+            0x5c8088,
+            (0x44704f, 0.26),
+            (0x7fa45c, 0x64884f),
+            E::Nada,
+            &[Abetos, Arvore, Betulas, Abetos, Pedra, Arvore],
+        ),
+        // Estados Unidos
+        Vista::Deserto => c(
+            (0.72, 0.42),
+            (0.42, 0.22),
+            0xc07850,
+            (0xa89a60, 0.02),
+            (0xe0b078, 0xcc9058),
+            E::Nada,
+            &[Saguaro, Pedra, Moita, Saguaro, Pedra, Saguaro],
+        ),
+        Vista::Rochosas => c(
+            (1.12, 0.28),
+            (0.70, 0.18),
+            0x8088a0,
+            (0x3c6650, 0.20),
+            (0xa4aa60, 0x868e50),
+            E::Nada,
+            &[Abetos, Pedra, Abetos, Bisoes, Abetos, Pedra],
+        ),
+        Vista::Pradaria => c(
+            (0.08, 0.64),
+            (0.06, 0.52),
+            0x9aa07c,
+            (0xa09c58, 0.03),
+            (0xd6bc68, 0xbca052),
+            E::Lavoura(Lavra::Trigo),
+            &[Moinho, Bisoes, Galpao, Cerca, Moinho, Cavalo, Feno],
+        ),
+        Vista::Milharal => c(
+            (0.08, 0.64),
+            (0.06, 0.52),
+            0x8a9c84,
+            (0x6f9a54, 0.05),
+            (0xa8b45c, 0x8c9c50),
+            E::Lavoura(Lavra::Milho),
+            &[Galpao, Moinho, Arvore, CaixaDagua, Vacas, Galpao],
+        ),
+        Vista::Outono => c(
+            (0.44, 0.50),
+            (0.32, 0.32),
+            0x7c8494,
+            (0xb87840, 0.24),
+            (0xb0a85c, 0x948c4c),
+            E::Nada,
+            &[Arvore, Betulas, Cerca, Arvore, Pedra, Arvore, Abetos],
+        ),
+        Vista::Pantano => c(
+            (0.06, 0.62),
+            (0.06, 0.50),
+            0x7a9484,
+            (0x587c50, 0.26),
+            (0x86985a, 0x6a7e4c),
+            E::Mangue,
+            &[Mangue, Tuiuius, Jacares, Mangue, Moita, Canoa, Mangue],
+        ),
+        Vista::Sequoias => c(
+            (0.56, 0.44),
+            (0.40, 0.26),
+            0x5c7c80,
+            (0x3a6248, 0.34),
+            (0x74904f, 0x587444),
+            E::Nada,
+            &[Sequoia, Abetos, Sequoia, Moita, Sequoia],
+        ),
+        Vista::Pacifico => c(
+            (0.34, 0.58),
+            (0.10, 0.52),
+            0x8a94a0,
+            (0x7c9058, 0.0),
+            (0xccb870, 0xb09c5c),
+            E::Baia,
+            &[Cipreste, Pedra, Moita, Cipreste, Palmeira, Pedra],
+        ),
+        Vista::Litoral => c(
             (0.56, 0.60),
             (0.16, 0.52),
             AZUL,
             (0x5c9266, 0.0),
             (0xa6bc78, 0x86a868),
-            if l.trecho + 2 == N { E::Porto } else { E::Baia },
+            E::Porto,
             &[Palmeira, Coqueiral, Galpao, Moita, Palmeira, Canoa],
         ),
     };
+    q.feitio = match l.vista {
+        Vista::Alpes | Vista::LagoAlpino | Vista::Rochosas => Feitio::Nevado,
+        Vista::Abismo if l.flora == Flora::Temperada => Feitio::Nevado,
+        Vista::Deserto => Feitio::Mesa,
+        _ if l.neve => Feitio::Nevado,
+        _ => Feitio::Mata,
+    };
+    q.conifera = l.flora == Flora::Temperada
+        && matches!(
+            l.vista,
+            Vista::Alpes
+                | Vista::LagoAlpino
+                | Vista::Rochosas
+                | Vista::Taiga
+                | Vista::Floresta
+                | Vista::Sequoias
+                | Vista::Rio
+                | Vista::Pacifico
+        );
+    q.outono = outonal(l) && !q.conifera;
+    if l.plano {
+        for s in &mut q.serras {
+            s.0 *= 0.32;
+        }
+    }
     if l.nivel >= 3 && q.esp == E::Nada {
         q.esp = E::Predios;
     }
@@ -208,11 +529,21 @@ fn receita(l: Lugar) -> Receita {
         q.campo = (mix(q.campo.0, c, k), mix(q.campo.1, c, k));
     };
     match l.mes {
+        _ if l.neve => {
+            tom(&mut q, 0xe6eef2, 0.55);
+            q.campo = (mix(q.campo.0, 0xf2f6f9, 0.80), mix(q.campo.1, 0xd4e0e8, 0.80));
+        }
+        _ if l.flora == Flora::Temperada => match l.mes {
+            12 | 1 | 2 if !q.conifera => tom(&mut q, 0xa89c7c, 0.26),
+            3..=5 => tom(&mut q, 0x9ccc5c, 0.18),
+            _ => {}
+        },
         6..=8 => tom(&mut q, 0xb8a878, 0.22),
         3..=5 if l.zona() == Zona::Planalto => tom(&mut q, 0xc88a4c, 0.20),
         _ => {}
     }
     match l.var {
+        _ if l.neve => {}
         2 => tom(&mut q, 0xe0bc5c, 0.34),
         3 => tom(&mut q, 0x3c8a5c, 0.28),
         _ => {}
@@ -220,14 +551,15 @@ fn receita(l: Lugar) -> Receita {
     q
 }
 
+/// Folhas vermelhas e amarelas: sempre na Nova Inglaterra, em outubro e novembro no resto do norte.
+fn outonal(l: Lugar) -> bool {
+    let mes = matches!(l.mes, 10 | 11) && !l.vista.seco() && l.vista.zona() != Zona::Litoral;
+    !l.neve && (l.vista == Vista::Outono || l.flora == Flora::Temperada && mes)
+}
+
 impl Lugar {
-    /// A serra vai de Roça Nova a Porto de Cima; antes é planalto, depois litoral.
     fn zona(self) -> Zona {
-        match self.trecho {
-            0..=2 => Zona::Planalto,
-            3..=8 => Zona::Serra,
-            _ => Zona::Litoral,
-        }
+        self.vista.zona()
     }
 }
 
@@ -264,6 +596,7 @@ fn luz(hora: f32, clima: Weather) -> Luz {
     let (cinza, forca) = match clima {
         Weather::Cloudy => (0xb9c4c6, 0.35),
         Weather::Fog => (0xd2dad6, 0.50),
+        Weather::Snow => (0xc4ced6, 0.55),
         Weather::Rain => (0x8499a4, 0.62),
         Weather::Thunderstorm => (0x4a5868, 0.80),
         _ => (0, 0.0),
@@ -303,6 +636,12 @@ pub struct Tela<'a> {
     ar: Rgb,
     longe: f32,
     pub t: f32,
+    flora: Flora,
+    neve: bool,
+    /// Lugar quente o bastante para palmeiras.
+    palma: bool,
+    outono: bool,
+    vista: Vista,
 }
 
 impl<'a> Tela<'a> {
@@ -310,11 +649,35 @@ impl<'a> Tela<'a> {
     pub fn nova(px: &'a mut [Rgb], w: i32, h: i32, clima: Weather, tempo: f32, hora: f32) -> Self {
         let luz = luz(hora, clima);
         let ar = luz.ceu[2];
-        Self { px, w, h, luz, ar, longe: 0.0, t: tempo }
+        Self {
+            px,
+            w,
+            h,
+            luz,
+            ar,
+            longe: 0.0,
+            t: tempo,
+            flora: Flora::Sul,
+            neve: false,
+            palma: true,
+            outono: false,
+            vista: Vista::Planalto,
+        }
+    }
+    /// Com as plantas e a neve daquele lugar.
+    pub fn em(mut self, l: Lugar) -> Self {
+        self.flora = l.flora;
+        self.vista = l.vista;
+        self.outono = outonal(l);
+        self.neve = l.neve;
+        self.palma = l.flora != Flora::Temperada
+            || matches!(l.vista, Vista::Mediterraneo | Vista::Pacifico | Vista::Pantano | Vista::Deserto);
+        self
     }
     /// A mesma luz, em outro quadro.
     pub fn igual<'c>(&self, px: &'c mut [Rgb], w: i32, h: i32) -> Tela<'c> {
-        Tela { px, w, h, luz: self.luz, ar: self.ar, longe: 0.0, t: self.t }
+        let (flora, neve, palma, outono, vista) = (self.flora, self.neve, self.palma, self.outono, self.vista);
+        Tela { px, w, h, luz: self.luz, ar: self.ar, longe: 0.0, t: self.t, flora, neve, palma, outono, vista }
     }
     /// O trem é o assunto: escurece menos que a paisagem.
     pub fn realce(mut self) -> Self {
@@ -324,7 +687,11 @@ impl<'a> Tela<'a> {
     /// Outra mão sobre a mesma tinta, com a luz do trem.
     pub fn realcada(&mut self) -> Tela<'_> {
         let (w, h, luz, ar, t) = (self.w, self.h, self.luz, self.ar, self.t);
-        Tela { px: &mut *self.px, w, h, luz, ar, longe: 0.0, t }.realce()
+        let (flora, neve, palma, outono, vista) = (self.flora, self.neve, self.palma, self.outono, self.vista);
+        Tela { px: &mut *self.px, w, h, luz, ar, longe: 0.0, t, flora, neve, palma, outono, vista }.realce()
+    }
+    pub fn neva(&self) -> bool {
+        self.neve
     }
     pub fn escuro(&self) -> bool {
         self.luz.noite > 0.3
@@ -387,7 +754,7 @@ impl<'a> Tela<'a> {
     }
     /// Copa: luz no alto à esquerda, sombra embaixo.
     pub fn copa(&mut self, cx: i32, cy: i32, r: i32, c: Rgb) {
-        let (claro, escuro) = (mix(c, 0xf6e7a0, 0.26), mix(c, 0x14303a, 0.34));
+        let (claro, escuro) = (if self.neve { 0xf4f8fa } else { mix(c, 0xf6e7a0, 0.26) }, mix(c, 0x14303a, 0.34));
         for y in -r..=r {
             for x in -r..=r {
                 if x * x + y * y > r * r + r / 2 {
@@ -425,6 +792,20 @@ impl<'a> Tela<'a> {
 
     /// Araucária: tronco reto e a taça de galhos curvados para cima.
     pub fn araucaria(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        match self.flora {
+            // No pampa e à beira-mar não há araucária.
+            Flora::Sul if self.vista == Vista::Pampa || self.vista.zona() == Zona::Litoral => {
+                return self.arvore(x, base, h, [0x5a9450, 0x7a9c4c, 0x47805a][(k >> 1) as usize % 3], k);
+            }
+            Flora::Sul => {}
+            Flora::Tropical if k & 1 == 0 => return self.palmeira(x, base, h, k),
+            Flora::Tropical => {
+                return self.arvore(x, base, h, [0x5a9450, 0x7a9c4c, 0x47805a][(k >> 1) as usize % 3], k);
+            }
+            Flora::Temperada if self.vista == Vista::Sequoias && k & 1 == 0 => return self.sequoia(x, base, h, k),
+            Flora::Temperada if self.vista == Vista::Deserto => return self.cacto(x, base, h.min(20), k, 2),
+            Flora::Temperada => return self.abeto(x, base, h, k),
+        }
         let topo = base - h;
         let andares = if h > 22 { 3 } else { 2 };
         self.r(x, topo + 1, if h > 16 { 2 } else { 1 }, h - 1, 0x5f493d);
@@ -449,6 +830,10 @@ impl<'a> Tela<'a> {
     }
 
     pub fn arvore(&mut self, x: i32, base: i32, h: i32, c: Rgb, k: u64) {
+        if self.vista == Vista::Deserto {
+            return self.cacto(x, base, (h * 2 / 3).min(20), k, 2);
+        }
+        let c = if self.outono { [0xd06a30, 0xe4a83c, 0xb04a30, 0xc88c3c][(x as u64 ^ k) as usize % 4] } else { c };
         let r = (h / 3).max(2);
         self.r(x, base - h / 2, if h > 14 { 2 } else { 1 }, h / 2, 0x5d4a3c);
         self.copa(x + r / 2 + 1, base - h + r + 1 + (k & 1) as i32, (r * 4 / 5).max(1), c);
@@ -456,6 +841,9 @@ impl<'a> Tela<'a> {
     }
 
     pub fn palmeira(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        if !self.palma {
+            return self.betula(x, base, h, k);
+        }
         let lado = if k & 1 == 0 { 1 } else { -1 };
         for i in 0..h {
             self.p(x + lado * i * i / (h * 5).max(1), base - i, if i % 3 == 0 { 0x6e5a48 } else { 0x92785c });
@@ -473,6 +861,9 @@ impl<'a> Tela<'a> {
     }
 
     pub fn bananeira(&mut self, x: i32, base: i32, h: i32) {
+        if self.flora == Flora::Temperada {
+            return self.copa(x, base - 2, 2, 0x6a9450);
+        }
         self.r(x, base - h + 3, 1, h - 3, 0x8a9a58);
         for (dx, dy) in [(-3, 2), (-2, 0), (-1, -1), (0, -2), (1, -1), (2, 0), (3, 1), (4, 3)] {
             let c = if dx < 1 { 0x9cc85c } else { 0x5f9a50 };
@@ -482,6 +873,9 @@ impl<'a> Tela<'a> {
     }
 
     pub fn bambu(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        if self.flora == Flora::Temperada {
+            return self.abeto(x, base, h, k);
+        }
         for i in 0..7i32 {
             let alto = h - (k >> i & 3) as i32 - (i - 3).abs();
             for j in 0..alto {
@@ -495,13 +889,142 @@ impl<'a> Tela<'a> {
         }
     }
 
+    /// Abeto: saias de galhos, mais largas embaixo; no inverno, neve na ponta de cada uma.
+    pub fn abeto(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        let c = [0x3f6e54, 0x4a7a56, 0x386050][k as usize % 3];
+        self.r(x, base - 2, 1, 2, 0x5d4a3c);
+        let saia = (h / 4).max(3);
+        for i in 0..h - 2 {
+            let y = base - h + i;
+            let meia = (i * h / 3 / h.max(1) + i % saia).min(h / 3 + 1) * 2 / 3;
+            self.r(x - meia, y, meia * 2 + 1, 1, c);
+            self.p(x - meia, y, mix(c, 0xf6e7a0, 0.22));
+            self.r(x + meia / 2, y, meia - meia / 2 + 1, 1, mix(c, 0x14303a, 0.30));
+            if self.neve && (i % saia == saia - 1 || i < 2) {
+                self.r(x - meia, y, meia * 3 / 2 + 1, 1, 0xf4f8fa);
+            }
+        }
+    }
+
+    /// Bétula: tronco branco riscado, copa leve.
+    pub fn betula(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        for i in 0..h * 2 / 3 {
+            self.p(x, base - i, if (i + k as i32 % 3) % 4 == 0 { 0x4c4c4c } else { 0xf0ece0 });
+        }
+        let r = (h / 5).max(2);
+        self.copa(x + 1, base - h + r + r, r, 0x8fb45c);
+        self.copa(x, base - h + r, (r - 1).max(1), 0xa4c268);
+    }
+
+    /// Cipreste: uma chama escura e estreita.
+    pub fn cipreste(&mut self, x: i32, base: i32, h: i32) {
+        for i in 0..h {
+            let k = i as f32 / h as f32;
+            let meia = ((k * std::f32::consts::PI * 0.86).sin() * (h as f32 / 9.0 + 1.0)) as i32;
+            self.r(x - meia, base - h + i, meia * 2 + 1, 1, 0x3f6248);
+            self.p(x - meia, base - h + i, 0x64865a);
+        }
+        self.r(x, base - 1, 1, 1, 0x5d4a3c);
+    }
+
+    pub fn oliveira(&mut self, x: i32, base: i32, h: i32) {
+        let r = (h / 4).max(2);
+        self.r(x, base - r, 2, r, 0x7a6858);
+        self.p(x - 1, base - r - 1, 0x7a6858);
+        self.copa(x - r + 1, base - r * 2, r, 0x8a9c74);
+        self.copa(x + r, base - r * 2 - 1, (r - 1).max(1), 0x9aac80);
+    }
+
+    /// Buriti: haste reta e uma cabeça de leques.
+    pub fn buriti(&mut self, x: i32, base: i32, h: i32) {
+        self.r(x, base - h, 1, h, 0x8a7460);
+        let g = (h / 4).clamp(3, 6);
+        for n in 0..9 {
+            let a = n as f32 / 8.0 * std::f32::consts::PI * 1.24 - 0.38;
+            for q in 1..=g {
+                let (px, py) = ((a.cos() * q as f32).round() as i32, (a.sin() * q as f32).round() as i32);
+                self.p(x + px, base - h - py, if q == g { 0xa8bc60 } else { 0x5a8c50 });
+            }
+        }
+        self.r(x - 1, base - h + 1, 3, 2, 0x9c5a34);
+    }
+
+    /// Castanheira: tronco sem galhos até bem acima da mata.
+    pub fn castanheira(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        let h = h * 5 / 4;
+        self.r(x, base - h + 3, 2, h - 3, 0x8a7a68);
+        let r = (h / 7).max(2);
+        for (dx, dy) in [(-r - 1, 1), (r + 1, 0), (0, -r / 2)] {
+            self.copa(x + dx, base - h + r + dy, r, if k & 1 == 0 { 0x3f8054 } else { 0x4f8c50 });
+        }
+    }
+
+    /// Cacto de braços: mandacaru na caatinga, saguaro no deserto.
+    pub fn cacto(&mut self, x: i32, base: i32, h: i32, k: u64, bracos: i32) {
+        let (c, l) = (0x5a8a5c, 0x86ae70);
+        let largo = if h > 12 { 2 } else { 1 };
+        self.r(x, base - h, largo, h, c);
+        self.r(x, base - h, 1, h, l);
+        for n in 0..bracos {
+            let lado = if (n + k as i32) % 2 == 0 { 1 } else { -1 };
+            let (y, longe) = (base - h / 3 - n * h / (bracos * 2).max(1), 2 + n % 2);
+            let ini = if lado > 0 { x + largo } else { x - longe };
+            self.r(ini, y, longe, 1, c);
+            let bx = if lado > 0 { x + largo + longe - 1 } else { x - longe };
+            self.r(bx, y - h / 4, 1, h / 4, l);
+        }
+        if k.is_multiple_of(3) {
+            self.p(x, base - h - 1, 0xe0607c);
+        }
+    }
+
+    pub fn sequoia(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        let h = h * 3 / 2;
+        let w = (h / 9).max(2);
+        self.r(x, base - h * 2 / 3, w, h * 2 / 3, 0x9a5a40);
+        self.r(x + w - 1, base - h * 2 / 3, 1, h * 2 / 3, 0x6e4034);
+        self.r(x - 1, base - 2, w + 2, 2, 0x8a5040);
+        let r = (h / 8).max(2);
+        for i in 0..4 {
+            let lado = if (i + k as i32) % 2 == 0 { -1 } else { 1 };
+            self.copa(x + w / 2 + lado * r * i / 4, base - h + r + i * r, r * (3 + i) / 5 + 1, 0x4a7650);
+        }
+    }
+
+    /// Moinho de quatro pás, com varanda.
+    pub fn moinho_de_vento(&mut self, x: i32, base: i32, h: i32, k: u64) {
+        let h = h.max(12);
+        for i in 0..h * 2 / 3 {
+            let meia = 2 + (h * 2 / 3 - i) / 5;
+            self.r(x - meia, base - i, meia * 2 + 1, 1, if i < h / 4 { 0xa8604c } else { 0x6a5a4c });
+            self.r(x + meia - 1, base - i, 2, 1, 0x4c4038);
+        }
+        self.r(x - 5, base - h / 4, 11, 1, 0xf0ece0);
+        let (cx, cy) = (x, base - h * 2 / 3);
+        self.r(cx - 2, cy - 2, 5, 3, 0x8a7a4c);
+        for n in 0..4 {
+            let a = self.t * 0.7 + (k % 7) as f32 + n as f32 * std::f32::consts::FRAC_PI_2;
+            for q in 1..h / 2 {
+                let (px, py) = ((a.cos() * q as f32).round() as i32, (a.sin() * q as f32).round() as i32);
+                self.p(cx + px, cy + py, 0xf4ecd6);
+                if q > 2 {
+                    self.p(
+                        cx + px - (a.sin() * 1.3).round() as i32,
+                        cy + py + (a.cos() * 1.3).round() as i32,
+                        0xc9b48a,
+                    );
+                }
+            }
+        }
+    }
+
     pub fn mangue(&mut self, x: i32, base: i32, h: i32, k: u64) {
         // Raízes em arco, firmes na água
         for i in -4i32..=4 {
             let y = base - 5 + i * i / 3;
             self.r(x + i, y, 1, if i % 2 == 0 { base - y } else { 1 }, 0x6a5044);
         }
-        self.r(x, base - h / 2 - 2, 1, h / 2, 0x6a5044);
+        self.r(x, base - h + 3, 1, h - 6, 0x6a5044);
         self.copa(x - 4, base - h + 3, 3, 0x4c8a5c);
         self.copa(x + 4, base - h + 4 - (k & 1) as i32, 3, 0x3f7a56);
         self.copa(x, base - h + 2, 3, 0x5c9a60);
@@ -553,6 +1076,7 @@ impl<'a> Tela<'a> {
         let h = if colonial { 9 } else { 7 };
         let parede = if colonial { COLONIAL[(k >> 9) as usize % 5] } else { MADEIRA[(k >> 9) as usize % 4] };
         let telha = [0xb0553f, 0x9c4a3c, 0xc06a48][(k >> 13) as usize % 3];
+        let telha = if self.neve { 0xeef4f8 } else { telha };
         self.r(x, base - h, w, h, parede);
         self.r(x + w - 3, base - h, 3, h, mix(parede, 0x54606c, 0.28));
         self.r(x, base - 1, w, 1, mix(parede, 0x40504c, 0.5));
@@ -586,6 +1110,16 @@ impl<'a> Tela<'a> {
         self.r(x + 4, base - 11, 16, 2, 0xb0553f);
         self.r(x, base - h, 7, h, 0xfaf4e2);
         self.r(x + 5, base - h, 2, h, 0xc9c6bc);
+        if self.flora == Flora::Temperada {
+            // Flecha de ardósia
+            for i in 0..h / 2 {
+                let meia = 3 - i * 7 / h.max(1);
+                self.r(x + 3 - meia, base - h - 1 - i, meia * 2 + 1, 1, if self.neve { 0xe6eef2 } else { 0x4c6070 });
+            }
+            self.janela(x + 2, base - h + 3, 3, 4, 1);
+            self.r(x + 2, base - 4, 3, 4, 0x6e4c3c);
+            return;
+        }
         for i in 0..4 {
             self.r(x + i, base - h - 1 - i, 7 - i * 2, 1, 0x47706c);
         }
@@ -637,7 +1171,7 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     let (l, trilho, hora) = (o.l, o.trilho, o.hora);
     let q = &receita(l);
     let zona = l.zona();
-    let serrana = zona == Zona::Serra;
+    let serrana = (l.vista.montanha() || l.vista == Vista::Abismo) && !l.plano;
     // Linha onde o campo encontra as camadas de trás.
     let chao = trilho - (2 + trilho / 9);
     let alto = chao as f32;
@@ -651,12 +1185,22 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     o.camada(alvo, 1, dist * 0.015 + tempo * 0.8, 1.0, |t, d| nuvens(t, chao, l, d));
 
     // Cada trecho tem as suas montanhas; de perto do mar a serra continua lá, azul.
-    let sem = 11 + l.trecho as i64 * 40;
+    let sem = 11 + l.semente * 40;
     // Numa faixa baixa, montanhas mais estreitas continuam parecendo montanhas.
     let larg = |p: f32| (p * (alto / 80.0).clamp(0.42, 1.0)) as i64;
     let [(a1, l1), (a2, l2)] = q.serras;
     o.camada(alvo, 2, dist * 0.03, 5.0, |t, d| {
-        serra(t, chao, alto * a1, d, larg(if l.trecho == 7 { 120.0 } else { 90.0 }), sem, q.rocha, l1);
+        serra(
+            t,
+            chao,
+            alto * a1,
+            d,
+            larg(if l.vista == Vista::Pico { 120.0 } else { 90.0 }),
+            sem,
+            q.rocha,
+            l1,
+            q.feitio,
+        );
     });
     if serrana {
         o.camada(alvo, 3, dist * 0.05, 0.3, |t, d| {
@@ -665,8 +1209,9 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     }
     let caem = serrana && q.esp != Especial::Abismo;
     o.camada(alvo, 4, dist * 0.08, if caem { 0.1 } else { 5.0 }, |t, d| {
-        let verde = mix(0x4b7c74, q.mata.0, 0.25);
-        serra(t, chao, alto * a2, d, larg(64.0), sem + 12, verde, l2);
+        let verde = if l.vista.seco() { mix(q.rocha, q.campo.1, 0.35) } else { mix(0x4b7c74, q.mata.0, 0.25) };
+        let feitio = if q.feitio == Feitio::Nevado && !l.neve { Feitio::Mata } else { q.feitio };
+        serra(t, chao, alto * a2, d, larg(64.0), sem + 12, verde, l2, feitio);
         if caem {
             cachoeiras(t, chao, alto * a2, d, larg(64.0), sem + 12, q.esp == Especial::VeuDeNoiva);
         }
@@ -722,25 +1267,27 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     // O chão se abre em perspectiva: junto da via, corre com o trem.
     let abre = |y: i32| f64::from((y - chao).clamp(0, trilho - chao)) / f64::from((trilho - chao).max(1));
     o.por_linha(alvo, 10, |y| dist * (0.62 + 0.38 * abre(y)), 5.0, |t, de| campo(t, chao, trilho, de, q, l, hora));
-    let rua = matches!(l.trecho, 0 | 1 | 2 | 10 | 12);
+    let rua = l.vista.estrada();
     o.camada(alvo, 11, perto, 0.1, |t, d| {
         match q.esp {
             Especial::Rio => rio(t, chao, trilho, d),
             Especial::Arrozal => arrozal(t, chao, trilho, d),
             Especial::Mangue => lago(t, chao, trilho - 1, d),
+            Especial::Lavoura(o) => lavoura(t, chao, trilho, d, o, l),
             _ => {}
         }
         // Árvores crescem com a janela, mas nunca passam muito do teto do trem na faixa.
         t.longe = 0.06;
         let arv = (chao * 5 / 9).clamp(14, 36);
-        let cx = Cx { trecho: l.trecho, dia: i64::from(l.var), nivel: l.nivel, colonial: zona == Zona::Litoral, q };
+        let colonial = matches!(l.vista, Vista::Minas | Vista::Praia | Vista::Mediterraneo) || zona == Zona::Litoral;
+        let cx = Cx { l, dia: i64::from(l.var), colonial: colonial && l.vista != Vista::Pantano, q };
         quadros::pintar(t, chao + 1, d, arv, &cx);
         if rua {
-            quadros::leito(t, chao + 2, l.trecho);
+            quadros::leito(t, chao + 2, l);
         }
     });
     if rua {
-        quadros::estrada(alvo, &molde, chao + 2, perto, o.w, l.trecho);
+        quadros::estrada(alvo, &molde, chao + 2, perto, o.w, l);
     }
     if l.clima == Weather::Fog {
         o.camada(alvo, 13, dist * 0.2, 0.2, |t, d| {
@@ -749,8 +1296,8 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     }
     o.camada(alvo, 12, dist, 0.1, |t, d| {
         via(t, trilho, d, q, l);
-        quadros::beira(t, trilho, d, l.trecho, rua);
-        if dupla(l.trecho) {
+        quadros::beira(t, trilho, d, l.semente, rua);
+        if l.vista.dupla() {
             t.longe = 0.0;
             t.r(0, trilho - 3, t.w, 1, 0xb9b4a4);
             t.r(0, trilho - 2, t.w, 1, 0x7a6e60);
@@ -767,17 +1314,12 @@ pub fn sol_baixo(hora: f32, clima: Weather) -> f32 {
     (perto(7.0, 1.3).max(perto(17.9, 1.7)) * 1.6).min(1.0)
 }
 
-/// Trechos em via dupla, onde os trens se cruzam.
-pub fn dupla(trecho: usize) -> bool {
-    !matches!(trecho, 5 | 6 | 8 | 9 | 11)
-}
-
 /// De vez em quando passa alguém no céu: uma janela de dois minutos por visita.
 fn visitas(alvo: &mut Fino, t: &Tela, chao: i32, zona: Zona, hora: f32, clima: Weather) {
     let vez = (t.t / 60.0) as i64;
     let r = hash(vez, 201);
     let k = (t.t / 60.0).fract();
-    if matches!(clima, Weather::Rain | Weather::Thunderstorm) || t.escuro() || r % 5 == 4 {
+    if matches!(clima, Weather::Rain | Weather::Thunderstorm | Weather::Snow) || t.escuro() || r % 5 == 4 {
         return;
     }
     let tela = f64::from(alvo.w + 80 * alvo.esc);
@@ -869,6 +1411,70 @@ fn rio(t: &mut Tela, chao: i32, trilho: i32, d: i64) {
             t.p(x, y0 + 1 + resto(hash(wx, 304), esp), 0xaab0a4);
         }
         t.p(x, y0 - 1, 0xd8cc98);
+    }
+}
+
+/// Lavouras em talhões, com carreadores entre eles; cada cultura tem o seu porte.
+fn lavoura(t: &mut Tela, chao: i32, trilho: i32, d: i64, qual: Lavra, l: Lugar) {
+    t.longe = 0.0;
+    const TALHAO: i64 = 170;
+    let fileiras = ((trilho - chao) / 3).max(1);
+    for f in 0..fileiras {
+        let y = chao + 2 + f * 3;
+        for x in 0..t.w {
+            let wx = d + i64::from(x);
+            let (talhao, dentro) = (wx.div_euclid(TALHAO), wx.rem_euclid(TALHAO));
+            if dentro < 9 || hash(talhao, 821 + l.semente).is_multiple_of(4) {
+                continue;
+            }
+            let r = hash(wx, 822 + i64::from(f));
+            let vento = i32::from((t.t * 1.4 + wx as f32 * 0.07).sin() > 0.5);
+            match qual {
+                Lavra::Cana => {
+                    let h = 5 + resto(r, 4);
+                    t.r(x, y - h, 1, h, if r >> 8 & 1 == 0 { 0x8cb84c } else { 0x6a9c48 });
+                    if r >> 9 & 15 == 0 {
+                        t.r(x + vento, y - h - 2, 1, 2, 0xe6dcc4);
+                    }
+                }
+                Lavra::Trigo => {
+                    let h = 3 + resto(r, 2);
+                    t.r(x, y - h, 1, h, if r >> 8 & 1 == 0 { 0xd8b04c } else { 0xc4983c });
+                    t.p(x + vento, y - h, 0xf0d47c);
+                }
+                Lavra::Milho if wx % 2 == 0 => {
+                    let h = 6 + resto(r, 3);
+                    t.r(x, y - h, 1, h, if r >> 8 & 1 == 0 { 0x6c9c48 } else { 0x588844 });
+                    if r >> 9 & 7 == 0 {
+                        t.r(x + 1, y - h / 2, 1, 2, 0xf0cc4c);
+                    }
+                    t.p(x, y - h - 1, 0xd8bc6c);
+                }
+                Lavra::Vinha if dentro % 3 != 2 => {
+                    t.p(x, y - 1, 0x6e5644);
+                    t.r(x, y - 4 + resto(r, 2), 1, 2, if r >> 8 & 1 == 0 { 0x7a9c4c } else { 0x5c8448 });
+                    if r >> 9 & 7 == 0 {
+                        t.p(x, y - 2, 0x6a3a68);
+                    }
+                }
+                Lavra::Cafe if dentro % 7 < 5 => {
+                    let h = [2, 4, 4, 3, 2][(dentro % 7) as usize];
+                    t.r(x, y - h, 1, h, if dentro % 7 < 2 { 0x5c8c50 } else { 0x3f6c44 });
+                    if r >> 9 & 7 == 0 {
+                        t.p(x, y - h + 1, 0xc8402c);
+                    }
+                }
+                Lavra::Tulipa if !l.neve => {
+                    let cor = [0xd84c54, 0xf0c44c, 0xe88ab0, 0xf4f0ea, 0x9a5cac]
+                        [(talhao + i64::from(f)).rem_euclid(5) as usize];
+                    t.p(x, y, 0x6a9c4c);
+                    if wx % 2 == 0 {
+                        t.p(x, y - 1, cor);
+                    }
+                }
+                _ => {}
+            }
+        }
     }
 }
 
@@ -982,7 +1588,7 @@ fn ceu(t: &mut Tela, chao: i32, l: Lugar, hora: f32, vista: i32) {
             }
         }
     }
-    let fechado = matches!(l.clima, Weather::Rain | Weather::Thunderstorm);
+    let fechado = matches!(l.clima, Weather::Rain | Weather::Thunderstorm | Weather::Snow);
     if t.luz.noite > 0.4 && !fechado {
         for k in 0..i64::from(t.w * chao) / 170 {
             let r = hash(k, 77);
@@ -1056,12 +1662,18 @@ fn crista(x: i64, alto: f32, periodo: i64, semente: i64) -> i32 {
 
 /// Uma cadeia de montanhas com encostas de luz e de sombra.
 #[allow(clippy::too_many_arguments)]
-fn serra(t: &mut Tela, chao: i32, alto: f32, d: i64, periodo: i64, semente: i64, cor: Rgb, longe: f32) {
+fn serra(t: &mut Tela, chao: i32, alto: f32, d: i64, periodo: i64, semente: i64, cor: Rgb, longe: f32, feitio: Feitio) {
     t.longe = longe;
     let (claro, escuro) = (t.cor(mix(cor, 0xf2e2a8, 0.24)), t.cor(mix(cor, 0x18303c, 0.26)));
     let base = t.cor(cor);
     let ar = t.ar;
-    let topos: Vec<i32> = (-3..t.w + 3).map(|x| crista(d + i64::from(x), alto, periodo, semente)).collect();
+    let relevo = |x: i64| match feitio {
+        Feitio::Mesa => chapada(x, alto, periodo, semente),
+        _ => crista(x, alto, periodo, semente),
+    };
+    let camadas = [cor, mix(cor, 0xf0c890, 0.30), mix(cor, 0x7a3a34, 0.30)].map(|c| t.cor(c));
+    let (neve, neve_sombra) = (t.cor(0xf6f9fb), t.cor(0xb8cad8));
+    let topos: Vec<i32> = (-3..t.w + 3).map(|x| relevo(d + i64::from(x))).collect();
     for x in 0..t.w {
         let wx = d + i64::from(x);
         let i = x as usize;
@@ -1077,11 +1689,34 @@ fn serra(t: &mut Tela, chao: i32, alto: f32, d: i64, periodo: i64, semente: i64,
             } else {
                 base
             };
+            let altura = topo - y;
+            let c = match feitio {
+                Feitio::Mesa => mix(camadas[(altura / 3 + (altura / 7) * 2) as usize % 3], c, 0.35),
+                // A neve desce mais nas dobras e se rasga na borda.
+                Feitio::Nevado
+                    if altura as f32 > alto * (0.40 + 0.22 * onda(wx, 9, semente + 7)) + (wx & 1) as f32 * 2.0 =>
+                {
+                    if -k > limiar { neve_sombra } else { neve }
+                }
+                _ => c,
+            };
             // Quanto mais baixo, mais ar no caminho.
             let ar_k = (y as f32 / topo.max(1) as f32).powi(2) * 0.45;
             t.cru(x, chao - topo + y, mix(c, ar, ar_k));
         }
     }
+}
+
+/// Chapadas: topo reto, paredão e um pé de entulho.
+fn chapada(x: i64, alto: f32, periodo: i64, semente: i64) -> i32 {
+    let v = onda(x, periodo, semente);
+    let porte = 0.55 + 0.45 * onda(x.div_euclid(periodo * 2) * 97, 5, semente + 3);
+    let degrau = |de: f32, k: f32| ((v - de) / k).clamp(0.0, 1.0);
+    let h = 0.10
+        + 0.08 * onda(x, periodo / 4 + 1, semente + 1)
+        + 0.16 * degrau(0.40, 0.18)
+        + 0.62 * porte * degrau(0.56, 0.05);
+    (alto * h) as i32
 }
 
 fn nevoa(t: &mut Tela, y: i32, esp: i32, d: i64, forca: f32) {
@@ -1137,7 +1772,7 @@ fn predios(t: &mut Tela, chao: i32, alto: f32, camada: i64, d: i64, l: Lugar) {
         let passo = 17 + camada * 6;
         let d = d + camada * 40;
         for c in d.div_euclid(passo) - 1..(d + i64::from(t.w)).div_euclid(passo) + 2 {
-            let r = hash(c, 51 + camada + l.trecho as i64 * 10);
+            let r = hash(c, 51 + camada + l.semente * 10);
             // O centro se adensa e rareia em ondas.
             let centro = onda(c * passo, 260, 57);
             if r % 100 > 40 + (centro * 60.0) as u64 {
@@ -1188,15 +1823,24 @@ fn mata(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita, zona
             let gigante = if r >> 20 & 31 == 0 { alto * 0.10 } else { 0.0 };
             let h = (alto * tam * (0.22 + 1.15 * morro) + gigante) as i32 - fila as i32 * 2;
             let raio = 2 + (r >> 6 & 3).min(2) as i32 + i32::from(gigante > 0.0);
-            let tom = mix(c0, if r >> 9 & 1 == 0 { 0x8fae62 } else { 0x2f5c50 }, 0.22);
+            let tom = if q.outono {
+                [0xc8642c, 0xe0a23c, 0xa8442c, 0xb88a3c, 0x8a8c48][(r >> 9) as usize % 5]
+            } else {
+                mix(c0, if r >> 9 & 1 == 0 { 0x8fae62 } else { 0x2f5c50 }, 0.22)
+            };
             t.r(x - raio - 1, chao - h, raio * 2 + 5, h.max(0), mix(c0, 0x24443f, 0.35));
-            t.copa(x, chao - h, raio, tom);
+            if q.conifera && r >> 16 & 3 != 0 {
+                t.abeto(x, chao - h + 4, (alto * 0.10) as i32 + 6 + (r >> 18 & 3) as i32, r >> 12);
+            } else {
+                t.copa(x, chao - h, raio, tom);
+            }
             let flor = if l.var == 1 { 9 } else { 23 };
             // Araucárias furam a mata do planalto; ipês e quaresmeiras pontuam a serra.
-            if fila == 0 && zona == Zona::Planalto && r.is_multiple_of(11) {
+            if fila == 0 && zona == Zona::Planalto && l.flora == Flora::Sul && r.is_multiple_of(11) {
                 t.araucaria(x, chao - h + 2, (alto * 0.26) as i32 + 5, r >> 12);
             }
-            if fila == 1 && zona != Zona::Planalto && r.is_multiple_of(flor) {
+            let florida = zona != Zona::Planalto || matches!(l.vista, Vista::Cerrado | Vista::Minas);
+            if fila == 1 && florida && l.flora != Flora::Temperada && r.is_multiple_of(flor) {
                 t.copa(x, chao - h, raio, if r >> 14 & 1 == 0 { 0xe5bd4e } else { 0xa877b4 });
             }
         }
@@ -1258,7 +1902,7 @@ fn mar(t: &mut Tela, chao: i32, alto: f32, d: i64, porto: bool) {
 fn campo(t: &mut Tela, chao: i32, trilho: i32, de: &[i64], q: &Receita, l: Lugar, hora: f32) {
     t.longe = 0.0;
     let (mut a, mut b) = q.campo;
-    if matches!(l.mes, 6..=8) && l.zona() == Zona::Planalto && (5.0..9.0).contains(&hora) {
+    if matches!(l.mes, 6..=8) && l.zona() == Zona::Planalto && l.flora == Flora::Sul && (5.0..9.0).contains(&hora) {
         // Manhã de geada
         (a, b) = (mix(a, 0xf2f6f6, 0.62), mix(b, 0xe2ecee, 0.5));
     }
@@ -1280,7 +1924,7 @@ fn campo(t: &mut Tela, chao: i32, trilho: i32, de: &[i64], q: &Receita, l: Lugar
                 a
             };
             t.cru(x, y, c);
-            if l.var == 1 {
+            if l.var == 1 && !l.neve {
                 let q = hash(wx, i64::from(y) + 340);
                 if q.is_multiple_of(19) {
                     t.p(x, y, [0xf2d05c, 0xf4ecf0, 0xd98fb0, 0xc070b0][(q >> 8) as usize % 4]);
@@ -1295,7 +1939,7 @@ fn longinquo(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita,
     let longe = [0.50f32, 0.36][fila as usize];
     {
         t.longe = longe;
-        let sem = 351 + l.trecho as i64 * 3 + fila;
+        let sem = 351 + l.semente * 3 + fila;
         let topo = |x: i64| (alto * (0.14 + 0.05 * (1 - fila) as f32) + alto * 0.24 * onda(x, 190, sem) + 1.0) as i32;
         for x in 0..t.w {
             let wx = d + i64::from(x);
@@ -1304,6 +1948,9 @@ fn longinquo(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita,
             let talhao = wx + (onda(wx, 70, sem + 9) * 60.0) as i64;
             let r = hash(talhao.div_euclid(47), sem + 20);
             let c = mix([0xa9bc62, 0x7fa45c, 0xd0b868, 0x628f58, 0xb98a5c, 0x8fae62][(r % 6) as usize], q.mata.0, 0.4);
+            let c =
+                if l.vista.seco() { mix(c, q.campo.0, if l.vista == Vista::Deserto { 0.92 } else { 0.6 }) } else { c };
+            let c = if t.neve { mix(c, 0xeef4f8, 0.75) } else { c };
             let c = if talhao.rem_euclid(47) < 2 { mix(q.mata.0, 0x24443f, 0.3) } else { c };
             t.r(x, chao - h, 1, h, c);
             t.p(x, chao - h, mix(c, 0xf6e7a0, 0.35));
@@ -1333,12 +1980,12 @@ fn longinquo(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita,
                         t.copa(x + i * 4, y - 1, 2, q.mata.0);
                     }
                 }
-                4 if l.trecho < 3 => {
+                4 if l.zona() == Zona::Planalto => {
                     for i in 0..4 {
                         t.araucaria(x + i * 12, y, 8 + g / 2 + i % 2 * 3, r >> i);
                     }
                 }
-                5 => t.arvore(x, y, 7 + g, q.mata.0, r),
+                5 if !l.vista.seco() => t.arvore(x, y, 7 + g, q.mata.0, r),
                 _ => {}
             }
         }
@@ -1469,6 +2116,103 @@ pub(crate) fn item(t: &mut Tela, item: Item, x: i32, base: i32, h: i32, k: u64, 
                 t.p(x - 1, base - 1, 0x9c5a3c);
                 t.p(x + 14, base - 1, 0x9c5a3c);
             }
+            Buriti => {
+                t.buriti(x, base, h);
+                t.buriti(x + 9, base + 1, h * 3 / 4);
+                t.buriti(x + 15, base, h * 7 / 8);
+            }
+            Cupim => {
+                for (dx, a) in [(0, 6), (11, 4), (19, 5)] {
+                    for i in 0..a {
+                        t.r(x + dx - i / 2, base - a + i, 2 + i / 2, 1, if i < 2 { 0xc88a5c } else { 0xa86c48 });
+                    }
+                }
+            }
+            Mandacaru => t.cacto(x, base, h * 2 / 3, k, 4),
+            Saguaro => t.cacto(x, base, h * 3 / 4, k, 2),
+            Castanheira => t.castanheira(x, base, h, k),
+            Tuiuius => {
+                for i in 0..2i32 {
+                    let (gx, y) = (x + i * 13, base + i);
+                    let pesca = (t.t * 0.6 + i as f32 * 2.4).sin() > 0.4;
+                    t.r(gx, y - 7, 5, 3, 0xf6f4ec);
+                    t.r(gx + 1, y - 4, 1, 4, 0x2c2c30);
+                    t.r(gx + 3, y - 4, 1, 4, 0x2c2c30);
+                    if pesca {
+                        t.r(gx + 5, y - 6, 1, 3, 0xc8402c);
+                        t.r(gx + 6, y - 4, 1, 3, 0x2c2c30);
+                    } else {
+                        t.r(gx + 5, y - 10, 1, 3, 0xc8402c);
+                        t.r(gx + 5, y - 12, 2, 2, 0x2c2c30);
+                        t.r(gx + 7, y - 11, 2, 1, 0x2c2c30);
+                    }
+                }
+            }
+            Jacares => {
+                for i in 0..2 {
+                    let y = base + 1 + i;
+                    t.r(x + i * 17, y - 1, 9, 1, 0x5a6a44);
+                    t.r(x + i * 17 + 9, y, 4, 1, 0x4a5a3c);
+                    t.p(x + i * 17 + 1, y - 2, 0x7a8a54);
+                    for z in 0..4 {
+                        t.p(x + i * 17 + 3 + z * 2, y - 2, 0x3f4e34);
+                    }
+                }
+            }
+            Abetos => {
+                t.abeto(x + 20, base - 1, h * 3 / 5, k >> 5);
+                t.abeto(x, base, h, k);
+                t.abeto(x + 11, base + 1, h * 3 / 4, k >> 2);
+            }
+            Cipreste => {
+                t.cipreste(x, base, h);
+                t.cipreste(x + 9, base + 1, h * 4 / 5);
+                t.cipreste(x + 17, base, h * 2 / 3);
+            }
+            Oliveira => {
+                t.oliveira(x, base, h * 2 / 3);
+                t.oliveira(x + 17, base + 1, h * 3 / 5);
+            }
+            Betulas => {
+                for i in 0..4 {
+                    t.betula(x + i * 6, base + (i & 1), h * (4 - i % 2) / 5, k >> i);
+                }
+            }
+            Sequoia => t.sequoia(x, base, h, k),
+            Ovelhas => {
+                for i in 0..4 {
+                    let (gx, y) = (x + i * 9 + (k >> i & 3) as i32, base + 1 + (i & 1));
+                    t.r(gx, y - 4, 5, 3, 0xf2ede0);
+                    t.r(gx + 1, y - 5, 3, 1, 0xfaf6ec);
+                    t.r(gx + 5, y - 4, 1, 2, 0x3c3438);
+                    t.p(gx + 1, y - 1, 0x3c3438);
+                    t.p(gx + 4, y - 1, 0x3c3438);
+                }
+            }
+            Bisoes => {
+                for i in 0..2 {
+                    let (gx, y) = (x + i * 15, base + 1 + i);
+                    t.r(gx, y - 5, 8, 4, 0x6e4c38);
+                    t.r(gx + 4, y - 7, 4, 3, 0x583a2c);
+                    t.r(gx + 8, y - 5, 2, 3, 0x40291f);
+                    t.p(gx + 9, y - 6, 0xe6dcc4);
+                    t.p(gx + 1, y - 1, 0x40291f);
+                    t.p(gx + 6, y - 1, 0x40291f);
+                }
+            }
+            MoinhoDeVento => t.moinho_de_vento(x + 8, base, h.min(24), k),
+            CasaVermelha => {
+                t.r(x, base - 8, 18, 8, 0xb0463a);
+                t.r(x + 14, base - 8, 4, 8, 0x8a3830);
+                for i in 0..5 {
+                    t.r(x - 1 + i * 2, base - 9 - i, 20 - i * 4, 1, if t.neve { 0xf4f8fa } else { 0x4c5a64 });
+                }
+                for i in [2, 11] {
+                    t.r(x + i - 1, base - 7, 5, 5, 0xf6f2e6);
+                    t.janela(x + i, base - 6, 3, 3, k + i as u64);
+                }
+                t.r(x + 7, base - 5, 3, 5, 0xf6f2e6);
+            }
             Outdoor => {
                 t.r(x + 3, base - 6, 1, 6, 0x6a5446);
                 t.r(x + 15, base - 6, 1, 6, 0x6a5446);
@@ -1498,7 +2242,8 @@ fn via(t: &mut Tela, trilho: i32, d: i64, q: &Receita, l: Lugar) {
             t.mistura(x + i, trilho - alto + 1 + cai, fio, 0.45);
         }
     }
-    let mato = mix(q.campo.1, 0x3a6a48, 0.4);
+    let seco = l.vista.seco() || l.neve;
+    let mato = mix(q.campo.1, 0x3a6a48, if seco { 0.08 } else { 0.4 });
     t.r(0, trilho - 1, t.w, 1, 0x8c8270);
     t.r(0, trilho, t.w, 1, 0xc9c4b4);
     t.r(0, trilho + 1, t.w, 1, 0x4c4a48);
@@ -1515,12 +2260,18 @@ fn via(t: &mut Tela, trilho: i32, d: i64, q: &Receita, l: Lugar) {
         let folha = resto(q >> 12, 3);
         let c = if q & 1 == 0 { mato } else { mix(mato, 0xe8d98c, 0.25) };
         t.r(x, trilho + 5 - folha.min(1), 1, t.h, c);
-        if l.var == 1 && q.is_multiple_of(23) {
+        if l.var == 1 && !l.neve && q.is_multiple_of(23) {
             t.p(x, trilho + 5, [0xf2d05c, 0xf4ecf0, 0xd98fb0][(q >> 16) as usize % 3]);
         }
         if t.h - trilho > 10 {
             // No painel sobra chão na frente: o mato escurece rumo à câmera.
-            t.r(x, trilho + 9 - folha, 1, t.h, mix(mato, 0x24443f, 0.4));
+            t.r(
+                x,
+                trilho + 9 - folha,
+                1,
+                t.h,
+                mix(mato, if seco { 0x6e5a4c } else { 0x24443f }, if l.neve { 0.12 } else { 0.4 }),
+            );
         }
     }
 }
@@ -1540,5 +2291,18 @@ pub fn chuva(t: &mut Tela, forte: bool) {
         for k in 0..4 {
             t.mistura(x - k / 2, y + k, 0xe0eef0, 0.38);
         }
+    }
+}
+
+/// Flocos lentos, de três tamanhos de pressa.
+pub fn nevando(t: &mut Tela) {
+    t.longe = 0.0;
+    for i in 0..t.w * t.h / 150 {
+        let r = hash(i64::from(i), 783);
+        let v = 7.0 + (r >> 40 & 7) as f32;
+        let y = (resto(r, t.h) + (t.t * v) as i32).rem_euclid(t.h);
+        let balanca = ((t.t * 0.9 + (r >> 30 & 7) as f32).sin() * 3.0) as i32;
+        let x = (resto(r >> 20, t.w) - (t.t * v * 0.5) as i32 + balanca).rem_euclid(t.w);
+        t.mistura(x, y, 0xffffff, if r >> 44 & 1 == 0 { 0.9 } else { 0.55 });
     }
 }
