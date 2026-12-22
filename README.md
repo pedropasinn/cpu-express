@@ -1,44 +1,100 @@
+<div align="center">
+
 # CPU Express
 
-Jogo ferroviário de desktop para Windows, com faixa na barra de tarefas, janela flutuante e menus independentes.
+**Um trem que viaja na borda da sua tela e acompanha o seu dia no computador.**
 
-**Usa Omarchy?** Há uma versão própria, com outro jogo por cima da mesma arte: [CPU Express para Omarchy](omarchy/README.md).
+![A faixa do amanhecer à noite](ferrovia/assets/faixa.gif)
 
-## Jogar a expansão em pixel art
+[**Jogar no navegador**](https://pedropasinn.github.io/cpu-express/) · [Baixar](https://github.com/pedropasinn/cpu-express/releases/latest) · [Instalar](#instalar)
 
-A versão principal inclui o Circuito Aurora, a linha Curitiba–Paranaguá com 14 paradas, a economia em réis e a coleção de locomotivas, vagões e pinturas. Abra **Viagem → Linhas** para escolher a ferrovia.
+</div>
 
-Para abrir a versão desta branch no Windows com a toolchain Rust do projeto, execute na raiz do repositório
+O trem desce e sobe a ferrovia entre Curitiba e Paranaguá numa faixa de 76 pixels, enquanto você trabalha. O sol da paisagem é o da sua janela. Se quiser jogar, clique nele; se não quiser, o condutor cuida da carga e a viagem segue.
 
-```powershell
-cargo run --locked
+Não há combate, energia para recarregar nem nada para perder.
+
+## Instalar
+
+```bash
+curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash
 ```
 
-As preferências e a viagem ficam em `%LOCALAPPDATA%\CPU Express`. A expansão usa checkpoint v6 e preserva uma cópia do save anterior ao migrar das versões v1 a v5. [Guia da linha Curitiba–Paranaguá](docs/expansao/LINHAS_E3.md).
+Instala só para o seu usuário, sem senha, depois de conferir a soma SHA-256 do pacote. Abra pelo menu, em **CPU Express**, ou com `ferrovia`.
 
-## Distribuição portátil 0.4.0-rc.3 (histórica)
+Para abrir junto com a sessão do Hyprland, ou para remover:
 
-Abra `cpu-express.exe` na distribuição portátil rc.3. Clique no trem para abrir a central; botão direito pausa/retoma. Não há botão do jogo na barra de tarefas; use a faixa e o ícone da bandeja.
-
-- [Guia atual](docs/GUIA_04.md): passageiros, despacho automático/manual, devoluções, vagões, locomotivas, excursões, clima e saves.
-- [Validação rc.3 e limites](docs/VALIDACAO_RC3.md): verificações desta distribuição. A validação rc.2 fica como histórico.
-- [Plano de execução](docs/PLANO_EXECUCAO.md): entregas e pendências.
-- [Prioridades](docs/ROADMAP.md).
-- [Primeira abertura e SmartScreen](docs/windows_primeira_abertura.md): acolhida e comportamento desta rc.3.
-
-## Desenvolver
-
-Esta é a única base atual de código. `src/` contém domínio, renderer, UI e integração Windows; `tests/` e `examples/` fornecem verificações e exportadores. `scripts/dev.ps1` encontra a toolchain local sem alterar o PATH permanentemente. Cargo.lock fixa as dependências.
-
-```powershell
-.\scripts\build-rc3.ps1
-.\scripts\dev.ps1 run --locked
+```bash
+curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --iniciar
+curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --remover
 ```
 
-Os caches de compilação são recriados quando necessários; a primeira compilação após a limpeza leva mais tempo. `target/rc3/release/cpu-express.exe` mantém uma cópia do binário validado para empacotamento. `evidence/rc3/` contém as evidências desta versão; `evidence/current/` conserva registros históricos da rc.2.
+**Precisa de** Linux x86-64, Wayland com `wlr-layer-shell`, `libxkbcommon` e glibc 2.39 ou mais nova. Foi feito e testado no Omarchy (Hyprland). Outros compositores com `wlr-layer-shell` devem funcionar, mas não foram testados. O GNOME não oferece esse recurso.
 
-O pacote portátil, o código-fonte e as evidências são distribuídos em ZIPs separados. Nesta rodada, `scripts/package-rc3.ps1` e `scripts/validate-portable.ps1` adaptam o fluxo de package-current.py/validate-portable.py para PowerShell, pois o Python local não pôde ser executado. Exigem hashes das fontes e do binário e usam perfil isolado. Licenças em LICENSE, THIRD_PARTY_NOTICES.md, licenses/ e data/sources/curitiba-paranagua/README.md. Para o teste com amigos, veja [ROTEIRO_BETA.md](docs/ROTEIRO_BETA.md).
+## Jogar
 
-## Estado e dados do portátil rc.3
+![A plataforma de Curitiba no painel](ferrovia/assets/plataforma.png)
 
-O progresso normal fica em `%LOCALAPPDATA%\CPU Express`, separado deste projeto. O formato v4 registra linha e versão do catálogo e migra v1/v2/v3 com backup exato (inclusive `.v3.backup.json`); não substitua saves por arquivos antigos. A CPU afeta a velocidade visual, não a progressão lógica. Pausa e fechamento não acumulam progresso offline.
+- **Paradas.** São 14, cada uma com placa, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
+- **Trem.** A posição de cada vagão conta. O correio quer a locomotiva, o tanque quer a cauda, o dormitório quer distância do barulho.
+- **Pessoas.** Cinco personagens, com quatro viagens cada. Reserve um lugar e o condutor embarca a pessoa quando passar por ela. No fim da história, ela deixa uma locomotiva.
+- **Cartão-postal.** O jogo guarda sozinho a vista mais bonita de cada dia.
+- **Surpresas.** Alguns acontecimentos são raros e chegam sem aviso.
+
+![O cartão-postal do dia](ferrovia/assets/postal.png)
+
+![As placas das 14 paradas](ferrovia/assets/placas.png)
+
+| Tecla | Ação |
+| --- | --- |
+| Setas e `Enter` | escolher |
+| `1` a `6` | trocar de tela |
+| `Espaço` | partir |
+| `a` | apitar |
+| `H` e `L` | mover o vagão escolhido |
+| `p` | pausar |
+| `m`, `n` | calar tudo; ligar o som também com o painel fechado |
+| `Esc` | fechar o painel |
+
+## O computador dentro do jogo
+
+```bash
+ferrovia carga cargo build   # engata o comando na cauda até ele terminar
+ferrovia projeto .           # transforma um repositório git em ramal
+ferrovia strip               # esconde ou mostra a faixa
+ferrovia --help              # os outros comandos
+```
+
+Um pico de CPU apressa o trem, e memória quase cheia vira tempestade. Cada commit de um ramal assenta um quilômetro de trilho.
+
+**Privacidade.** O jogo não usa a rede. Dos seus projetos, lê só as datas dos commits e a quantidade de versões. O progresso fica em `~/.local/state/cpu-express-ferrovia`, e as preferências (monitor, altura, posição, som) em `~/.config/cpu-express-ferrovia/config.toml`.
+
+## Compilar
+
+Com [Rust](https://rustup.rs) 1.90 ou mais novo e os arquivos de desenvolvimento do `libxkbcommon`:
+
+```bash
+git clone https://github.com/pedropasinn/cpu-express
+cd cpu-express
+./ferrovia/install.sh --compilar
+```
+
+| Pasta | O que tem |
+| --- | --- |
+| [`ferrovia/`](ferrovia) | o jogo |
+| [`ferrovia/web/`](ferrovia/web) | o mesmo jogo em WebAssembly, para a página |
+| [`omarchy/`](omarchy) | a edição anterior, um roguelite de combate; também é a base de arte, fonte e som |
+| [`windows/`](windows) | a primeira edição, para a barra de tarefas do Windows |
+| [`docs/`](docs) | a página |
+
+```bash
+cd ferrovia
+cargo test --release
+cargo clippy --release --all-targets -- -D warnings
+./empacotar.sh        # pacote de instalação em dist/
+./web/publicar.sh     # recompila o jogo da página
+```
+
+## Licença
+
+[MIT](LICENSE). Componentes de terceiros em [TERCEIROS.md](TERCEIROS.md). Quilômetros da linha: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Personagens e serviços são ficção.

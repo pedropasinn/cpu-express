@@ -157,13 +157,22 @@ impl Default for Cena {
     }
 }
 
+/// Terço do trecho em que o trem está. Tudo o que muda na paisagem muda junto, nessas divisas.
+fn parte(m: &Mundo) -> i64 {
+    (m.feito / m.trecho_km() * 3.0).clamp(0.0, 2.0) as i64
+}
+
+/// Trechos com água rasa entre a via e a janela.
+fn alagado(trecho: usize) -> bool {
+    matches!(trecho, 4 | 8 | 11 | 12)
+}
+
 /// O mesmo trecho muda de humor a cada dia.
 fn lugar_do_dia(m: &Mundo, trecho: usize, perto: usize) -> Lugar {
     let dia = m.dia.data.bytes().fold(3i64, |a, b| a * 31 + i64::from(b));
     let mes = m.dia.data.get(5..7).and_then(|s| s.parse().ok()).unwrap_or(12);
     // Viagem longa, humor que muda: três partes por trecho, nunca duas iguais seguidas.
-    let parte = (m.feito / m.trecho_km() * 3.0).clamp(0.0, 2.0) as i64;
-    let parte = if m.desce { parte } else { 2 - parte };
+    let parte = if m.desce { parte(m) } else { 2 - parte(m) };
     let var = ((hash(dia, 500 + trecho as i64) as i64 % 4 + parte * [1, 3][(hash(dia, 540) % 2) as usize]) % 4) as u8;
     Lugar { trecho, nivel: m.nivel(perto), clima: Weather::Clear, var, mes }
 }
@@ -205,6 +214,12 @@ fn camera(w: i32, comp: i32, foco: Option<usize>) -> i32 {
 }
 
 impl Cena {
+    /// Quanto da água rasa está à vista, de 0 a 1. Só muda quando o trecho muda.
+    pub fn cheia(&self) -> f32 {
+        let [de, para] = self.lugar.map(|l| f32::from(u8::from(alagado(l.trecho))));
+        de + (para - de) * self.troca
+    }
+
     /// Vagões visíveis no painel: índice, posição e largura.
     pub fn vagoes(&self, w: i32, m: &Mundo) -> Vec<(usize, i32, i32)> {
         let cam = camera(w, comprimento(m), None);
@@ -212,14 +227,14 @@ impl Cena {
     }
     fn paisagem(&self, m: &Mundo) -> Land {
         let i = m.trecho();
-        let perto = if m.feito < m.trecho_km() / 2.0 { m.pos } else { m.proxima() };
+        let perto = if parte(m) == 0 { m.pos } else { m.proxima() };
         let (biome, tags) = trecho(i, m.nivel(perto));
         let dia = m.dia.data.bytes().fold(7i64, |a, b| a * 31 + i64::from(b));
         // Memória no limite vira tempestade; fora isso, o tempo muda por trecho e por dia.
         let weather = if self.memoria > 0.90 || matches!(self.momento, Some((Momento::Temporal, t)) if t >= 0.0) {
             Weather::Thunderstorm
         } else {
-            match (biome, hash(dia, i as i64 * 3 + i64::from(m.feito > m.trecho_km() * 0.55) + 90) % 12) {
+            match (biome, hash(dia, i as i64 * 3 + i64::from(parte(m) == 2) + 90) % 12) {
                 (Biome::Forest, 0..=3) => Weather::Fog,
                 (Biome::Forest | Biome::Coast, 4..=5) => Weather::Rain,
                 (_, 6..=7) => Weather::Cloudy,
@@ -230,7 +245,7 @@ impl Cena {
     }
 
     fn lugar(&self, m: &Mundo) -> Lugar {
-        let perto = if m.feito < m.trecho_km() / 2.0 { m.pos } else { m.proxima() };
+        let perto = if parte(m) == 0 { m.pos } else { m.proxima() };
         Lugar { clima: self.paisagem(m).weather, ..lugar_do_dia(m, m.trecho(), perto) }
     }
 
@@ -649,8 +664,9 @@ impl Cena {
         if sol > 0.05 {
             contraluz(&mut px, v, cam, comp, sol);
         }
-        if !tunel && matches!(self.lugar[1].trecho, 4 | 8 | 11 | 12) && self.troca >= 1.0 {
-            espelho(&mut px, v, dist as i64, agua, o.tempo);
+        let cheia = self.cheia();
+        if !tunel && cheia > 0.0 {
+            espelho(&mut px, v, dist as i64, agua, o.tempo, cheia);
         }
         let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).realce();
         if sol > 0.05 {
@@ -935,21 +951,24 @@ fn contraluz(px: &mut [Rgb], v: &Vista, cam: i32, comp: i32, sol: f32) {
 }
 
 /// Água rasa entre a via e a janela: o trem passa também de cabeça para baixo.
-fn espelho(px: &mut [Rgb], v: &Vista, dist: i64, agua: Rgb, tempo: f32) {
+fn espelho(px: &mut [Rgb], v: &Vista, dist: i64, agua: Rgb, tempo: f32, cheia: f32) {
     let de = v.trilho + 4;
+    // A margem recua até a água sumir; nunca aparece ou some de uma vez.
+    let raso = 0.46 + (1.0 - cheia) * 0.56;
     // Numa faixa baixa sobram poucas linhas: cada uma resume mais trem.
     let salto = (24 / (v.h - de).max(1)).max(2);
     for x in 0..v.w {
         let k = onda(dist + i64::from(x), 260, 777);
-        if k < 0.46 {
+        if k < raso {
             continue;
         }
-        let margem = ((k - 0.46) * 60.0) as i32;
+        let margem = ((k - raso) * 60.0) as i32;
         for y in de..v.h.min(de + 1 + margem) {
             let treme = ((y as f32 * 1.9 + tempo * 2.2).sin() * 1.6) as i32;
             let origem = v.trilho - 1 - (y - de) * salto;
             let visto = if origem >= 0 { px[(origem * v.w + (x + treme).clamp(0, v.w - 1)) as usize] } else { 0 };
-            let onda = hash((dist + i64::from(x)).div_euclid(6), i64::from(y) + (tempo * 1.5) as i64 * 40) % 17 == 0;
+            let onda =
+                hash((dist + i64::from(x)).div_euclid(6), i64::from(y) + (tempo * 1.5) as i64 * 40).is_multiple_of(17);
             let mut c = if visto >> 24 == 255 { mix(agua, visto, 0.62) } else { agua };
             if onda {
                 c = mix(c, 0xffffff, 0.35);
@@ -975,7 +994,7 @@ fn tunel(t: &mut Tela, trilho: i32, de: i64, a: i64, b: i64) {
                 let fundo = y - (trilho - alto);
                 let c = if fundo < 2 {
                     0x7fae62
-                } else if hash(wx / 2, i64::from(y / 2) + 760) % 5 == 0 {
+                } else if hash(wx / 2, i64::from(y / 2) + 760).is_multiple_of(5) {
                     0x3c6a4c
                 } else {
                     0x4c8056

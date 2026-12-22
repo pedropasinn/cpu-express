@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU Express</title>
+<meta name="description" content="Um trem em pixel art que viaja na borda da sua tela e acompanha o seu dia no computador. Grátis, para Linux com Wayland.">
+<meta property="og:title" content="CPU Express">
+<meta property="og:description" content="Um trem que viaja na borda da sua tela. Jogue no navegador ou instale no Linux.">
+<meta property="og:image" content="https://pedropasinn.github.io/cpu-express/capa.png">
+<meta property="og:url" content="https://pedropasinn.github.io/cpu-express/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.png">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--chao:#14211f;--alto:#1d2e2a;--tinta:#f3f5ee;--leve:#b9c7bd;--sinal:#e2694c;--elo:#8fc3f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--chao);color:var(--tinta);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+canvas{display:block;image-rendering:pixelated}
+a{color:var(--elo);text-decoration:none}a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--elo);outline-offset:3px}
+h1,h2{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(44px,7vw,92px)}h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-size:17px;margin:0;font-weight:700}
+p{margin:0;text-align:justify;hyphens:auto}
+button,.botao{font:600 17px/1 Figtree,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.12);color:inherit}
+button:hover,.botao:hover{background:rgba(255,255,255,.2);color:inherit}
+.cheio,.cheio:hover{background:var(--sinal);color:#1b0d08}
+.cheio:hover{background:#f07c5e}
+#topo{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#8fb3bd}
+#cena{position:absolute;inset:0;width:100%;height:100%}
+#topo .fala{position:absolute;left:5vw;top:clamp(28px,7vh,80px);max-width:min(620px,90vw);color:#14252b}
+#topo.escuro .fala,#topo.escuro .hora{color:#fff}
+#topo .fala p{font-size:clamp(18px,1.7vw,23px);line-height:1.4;margin:14px 0 24px;text-align:left;font-weight:500}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+#topo .fala .vidro{background:rgba(255,255,255,.55);color:#14252b}
+#topo .fala .vidro:hover{background:rgba(255,255,255,.75)}
+.hora{position:absolute;right:5vw;top:clamp(28px,7vh,80px);width:min(300px,90vw);color:#14252b;font-weight:600}
+.hora output{display:block;font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--sinal);cursor:pointer;margin:0}
+.faixa{padding:clamp(56px,7vw,110px) 5vw 0}
+.jogo{display:grid;grid-template-columns:minmax(0,960px) minmax(240px,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:28px}
+#painel{width:100%;aspect-ratio:16/9;border-radius:6px;cursor:pointer;background:#1a1b26;touch-action:manipulation}
+.lado{display:grid;gap:20px}
+.lado p{color:var(--leve)}
+.linha{display:flex;flex-wrap:wrap;gap:14px 10px;margin-top:32px}
+.linha button{background:none;padding:6px;min-height:0;border-radius:6px}
+.linha button:hover{background:var(--alto)}
+.linha button[aria-pressed=true]{background:#33524a}
+.linha canvas{height:54px}
+#cidade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:28px;padding-top:28px;border-top:1px solid #33443f}
+#cidade p{color:var(--leve)}
+.coisas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,88px);margin-top:36px}
+.coisas p{color:var(--leve);margin-top:6px}
+code{font:500 15px/1.5 ui-monospace,"JetBrains Mono",monospace;color:#fff;overflow-wrap:anywhere}
+.instala{background:var(--alto);margin-top:clamp(56px,7vw,110px);padding-block:clamp(56px,7vw,96px)}
+.comando{display:flex;gap:12px;align-items:center;background:var(--chao);border-radius:8px;padding:10px 10px 10px 20px;margin:28px 0}
+.comando code{flex:1;font-size:clamp(14px,1.3vw,18px)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.tres p{color:var(--leve);margin-top:6px}
+footer{padding:48px 5vw;color:var(--leve);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+#borda{position:fixed;left:0;right:0;bottom:0;height:76px;z-index:5;transform:translateY(100%);transition:transform .5s;background:#14211f;cursor:pointer;padding:0;border-radius:0;display:block;min-height:0;overflow:hidden}
+#borda.vem{transform:none}
+#borda canvas{height:100%}
+@media(max-width:900px){.jogo,.coisas,.tres,#cidade{grid-template-columns:minmax(0,1fr)}.hora{top:auto;bottom:16px;right:5vw;left:5vw;width:auto;color:#fff;display:flex;gap:16px;align-items:center}.hora output{font-size:24px;margin:0}.linha{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.linha button{flex:none}.comando{flex-wrap:wrap;padding:16px}.comando code{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#borda{transition:none}}
+</style>
+</head>
+<body>
+<header id="topo">
+  <canvas id="cena" role="img" aria-label="Trem a vapor em pixel art atravessando a paisagem"></canvas>
+  <div class="fala">
+    <h1>CPU Express</h1>
+    <p>Um trem que viaja na borda da sua tela e acompanha o seu dia no computador.</p>
+    <div class="acoes"><a class="botao cheio" href="#instalar">Instalar</a><a class="botao vidro" href="#jogar">Jogar aqui</a><button class="vidro" id="som" aria-pressed="false">Ligar som</button></div>
+  </div>
+  <label class="hora"><output id="relogio">12h00</output><input type="range" id="hora" min="0" max="23.75" step="0.25" value="12" aria-label="Hora do dia na paisagem"></label>
+</header>
+<main>
+<section class="faixa" id="jogar">
+  <h2>O jogo inteiro, nesta página</h2>
+  <div class="jogo">
+    <canvas id="painel" width="480" height="270" tabindex="0" role="application" aria-label="Painel do CPU Express. Use as setas, Enter e os números de 1 a 6."></canvas>
+    <div class="lado">
+      <p>Clique em quem está na plataforma. As pessoas têm nome, destino e um pedido; as cargas rendem mais no vagão certo, na posição certa.</p>
+      <p>Toque o sino para partir. Se você não fizer nada, o condutor cuida da carga e o trem segue sozinho.</p>
+      <p>Aqui é uma amostra: a viagem recomeça quando a página fecha. Instalado, o jogo guarda tudo.</p>
+      <div class="acoes"><button id="pausa" aria-pressed="false">Pausar</button></div>
+    </div>
+  </div>
+</section>
+<section class="faixa" id="viajar">
+  <h2>De Curitiba ao mar, em 14 paradas</h2>
+  <div class="linha" id="linha"></div>
+  <div id="cidade" aria-live="polite">
+    <div><h3 id="c-nome">Escolha uma placa</h3><p id="c-km">O trem vai até lá.</p></div>
+    <div><h3 id="c-quem"></h3><p id="c-fala"></p></div>
+    <div><h3 id="c-lembra"></h3><p id="c-conta"></p></div>
+  </div>
+</section>
+<section class="faixa">
+  <h2>Ele repara no que você faz</h2>
+  <div class="coisas">
+    <div><h3>Processador</h3><p>Um pico de uso apressa o trem. Experimente e olhe a faixa aqui embaixo.</p><input type="range" id="cpu" min="0" max="100" value="20" aria-label="Uso do processador"></div>
+    <div><h3>Comandos demorados</h3><p><code>ferrovia carga cargo build</code> engata o comando na cauda do trem. Quando ele termina, você vê a entrega sem trocar de janela.</p></div>
+    <div><h3>Seus projetos</h3><p>Um repositório vira um ramal, e cada commit assenta um quilômetro de trilho. O jogo só lê as datas e a quantidade de versões.</p></div>
+    <div><h3>O seu dia</h3><p>O sol da paisagem é o da sua janela. No fim, sobra um cartão-postal com a vista mais bonita que o trem encontrou.</p></div>
+  </div>
+</section>
+<section class="faixa instala" id="instalar">
+  <h2>Instalar no Linux</h2>
+  <div class="comando"><code id="comando">curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash</code><button class="cheio" id="copiar">Copiar</button></div>
+  <div class="tres">
+    <div><h3>Onde funciona</h3><p>Linux de 64 bits com Wayland e <code>wlr-layer-shell</code>. Foi feito e testado no Omarchy, que usa Hyprland. No GNOME não funciona.</p></div>
+    <div><h3>O que o instalador faz</h3><p>Baixa a versão pronta, confere a soma SHA-256 e instala só para o seu usuário, sem senha. <code>--remover</code> desfaz e mantém o progresso.</p></div>
+    <div><h3>Prefere fazer à mão?</h3><p><a href="https://github.com/pedropasinn/cpu-express/releases/latest">Baixe o pacote</a> ou <a href="https://github.com/pedropasinn/cpu-express#compilar">compile o código</a>. O jogo é gratuito, de código aberto e não usa a rede.</p></div>
+  </div>
+</section>
+</main>
+<footer><span>Licença MIT. Personagens e serviços são ficção.</span><span>Quilômetros da linha: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</span><a href="https://github.com/pedropasinn/cpu-express">Código no GitHub</a></footer>
+<button id="borda" aria-label="Voltar ao painel do jogo"><canvas id="faixa"></canvas></button>
+<script type="module">
+const $=s=>document.getElementById(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const agora=new Date(),parte=e=>e.getContext('2d',{willReadFrequently:true});
+let x;
+try{
+  const r=await fetch('jogo.wasm');
+  if(!r.ok)throw new Error(r.status);
+  x=(await WebAssembly.instantiate(await r.arrayBuffer(),{})).instance.exports;
+}catch(e){
+  $('topo').style.background='#14211f url(capa.png) center/cover';$('cena').remove();$('jogar').remove();$('viajar').remove();$('borda').remove();$('som').remove();$('hora').parentNode.remove();$('cpu').remove();
+  throw e;
+}
+const texto=p=>JSON.parse(new TextDecoder().decode(new Uint8Array(x.memory.buffer,p,x.texto_tamanho())));
+const pinta=(c,p,w,h)=>{if(c.width!==w||c.height!==h){c.width=w;c.height=h}parte(c).putImageData(new ImageData(new Uint8ClampedArray(x.memory.buffer,p,w*h*4),w,h),0,0)};
+x.nasce(Math.floor(Math.random()*1e9),agora.getFullYear(),agora.getMonth()+1,agora.getDate(),12);
+const porHora=h=>{x.hora(h);$('relogio').textContent=`${Math.floor(h)}h${String(Math.round(h%1*60)).padStart(2,'0')}`};
+$('hora').value=agora.getHours()+agora.getMinutes()/60;porHora(+$('hora').value);
+$('hora').oninput=e=>porHora(+e.target.value);
+$('cpu').oninput=e=>x.cpu(e.target.value/100);
+
+const cidades=texto(x.linha());
+cidades.forEach((c,i)=>{
+  const b=document.createElement('button'),t=document.createElement('canvas');
+  b.setAttribute('aria-label',`Viajar para ${c.nome}`);b.setAttribute('aria-pressed','false');
+  const w=x.placa_largura(i);pinta(t,x.placa(i),w,27);t.style.width=w*2+'px';b.append(t);
+  b.onclick=()=>{x.viajar(i);mostra(i)};$('linha').append(b);
+});
+function mostra(i){
+  const c=cidades[i];
+  [...$('linha').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('c-nome').textContent=c.nome;$('c-km').textContent=i?`Quilômetro ${c.km.toFixed(1).replace('.',',')} da linha.`:'Onde a viagem começa.';
+  $('c-quem').textContent=c.morador;$('c-fala').textContent=c.falas[Math.floor(Math.random()*c.falas.length)];
+  $('c-lembra').textContent=c.lembranca;$('c-conta').textContent=c.conta;
+}
+
+const teclas={ArrowLeft:1,ArrowRight:2,ArrowUp:3,ArrowDown:4,Enter:5};
+$('painel').onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=teclas[e.key]||(e.key.length===1?e.key.codePointAt(0):0);
+  if(k){e.preventDefault();x.tecla(k);estado()}
+};
+$('painel').onclick=e=>{const r=e.target.getBoundingClientRect();x.clique((e.clientX-r.left)*480/r.width|0,(e.clientY-r.top)*270/r.height|0);estado()};
+const estado=()=>{const s=texto(x.estado());$('pausa').textContent=s.pausado?'Continuar':'Pausar';$('pausa').setAttribute('aria-pressed',s.pausado);return s};
+$('pausa').onclick=()=>{x.tecla(112);estado()};
+$('borda').onclick=()=>$('jogar').scrollIntoView();
+$('copiar').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('comando').textContent);$('copiar').textContent='Copiado'}
+  catch{getSelection().selectAllChildren($('comando'));$('copiar').textContent='Selecionado'}
+  setTimeout(()=>$('copiar').textContent='Copiar',1800);
+};
+
+// Som: blocos curtos agendados à frente do relógio do áudio
+let audio,ate=0;
+$('som').onclick=async()=>{
+  if(audio){await audio.close();audio=null}else{audio=new AudioContext({sampleRate:44100});ate=audio.currentTime+.1;x.calar()}
+  $('som').textContent=audio?'Calar':'Ligar som';$('som').setAttribute('aria-pressed',!!audio);
+};
+function toca(){
+  if(!audio){x.calar();return}
+  if(ate<audio.currentTime)ate=audio.currentTime+.05;
+  while(ate<audio.currentTime+.25){
+    const n=4410,b=audio.createBuffer(1,n,44100);
+    b.getChannelData(0).set(new Float32Array(x.memory.buffer,x.som(n,.8),n));
+    const s=audio.createBufferSource();s.buffer=b;s.connect(audio.destination);s.start(ate);ate+=n/44100;
+  }
+}
+
+const vista={};
+const olheiro=new IntersectionObserver(es=>es.forEach(e=>{
+  vista[e.target.id]=e.isIntersecting;
+  $('borda').classList.toggle('vem',!vista.topo);
+  x.olhando(vista.painel?1:0);
+}),{threshold:.05});
+['topo','painel'].forEach(i=>olheiro.observe($(i)));
+
+let antes=0,quadro=0,claro;
+function desenha(){
+  const d=devicePixelRatio||1,L=innerWidth;
+  if(vista.topo!==false){
+    const alt=$('topo').clientHeight;
+    // Pixel inteiro da tela, com a cena sempre cheia de trem
+    const esc=Math.max(1,Math.round(Math.max(2,Math.min(alt/210,L/390))*d));
+    const w=Math.ceil(L*d/esc),h=Math.ceil(alt*d/esc),chao=Math.round(h*(L<900?.22:.15));
+    pinta($('cena'),x.paisagem(w,h,chao,esc),w*esc,h);
+    $('cena').style.width=w*esc/d+'px';$('cena').style.height=h*esc/d+'px';
+    if(quadro%30===0){
+      const q=parte($('cena')).getImageData(0,(h*.12)|0,Math.min(400,w*esc),1).data;let s=0;
+      for(let i=0;i<q.length;i+=4)s+=q[i]*.3+q[i+1]*.59+q[i+2]*.11;
+      const c=s/(q.length/4)>112;if(c!==claro){claro=c;$('topo').classList.toggle('escuro',!c)}
+    }
+  }else{
+    const esc=Math.max(1,Math.round(2*d)),w=Math.ceil(L*d/esc);
+    pinta($('faixa'),x.faixa(w,38,esc),w*esc,38);
+    $('faixa').style.width=w*esc/d+'px';$('borda').style.height=38*esc/d+'px';
+  }
+  if(vista.painel)pinta($('painel'),x.painel(),480,270);
+}
+function anda(t){
+  const dt=Math.min(.1,(t-antes)/1000);antes=t;quadro++;
+  x.avancar(dt);toca();desenha();
+  requestAnimationFrame(anda);
+}
+x.viajar(5);x.avancar(.05);
+if(calmo){x.tecla(112);estado();const p=()=>{x.avancar(.02);desenha();setTimeout(()=>requestAnimationFrame(p),100)};p()}
+else requestAnimationFrame(t=>{antes=t;anda(t)});
+</script>
+</body>
+</html>

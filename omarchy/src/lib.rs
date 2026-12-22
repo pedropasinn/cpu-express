@@ -6,7 +6,9 @@ pub mod canvas;
 pub mod config;
 pub mod content;
 pub mod game;
+#[cfg(target_os = "linux")]
 pub mod hypr;
+#[cfg(target_os = "linux")]
 pub mod ipc;
 pub mod machine;
 pub mod rng;
@@ -16,4 +18,5 @@ pub mod scene;
 pub mod sprites;
 pub mod theme;
 pub mod ui;
+#[cfg(target_os = "linux")]
 pub mod wayland;

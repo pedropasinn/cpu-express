@@ -354,7 +354,7 @@ impl Mundo {
     pub fn esperando(&self) -> impl Iterator<Item = (Quem, usize)> + '_ {
         PESSOAS.iter().filter_map(|p| {
             let k = usize::from(self.capitulos[p.quem as usize]);
-            (k < 4 && !self.a_bordo(p.quem)).then(|| (p.quem, k))
+            (k < 4 && !self.a_bordo(p.quem)).then_some((p.quem, k))
         })
     }
 

@@ -398,3 +398,28 @@ fn a_plataforma_responde() {
         }
     }
 }
+
+/// A água junto da via já sumiu e voltou a cada mudança de humor da paisagem.
+#[test]
+fn a_agua_nao_pisca() {
+    let mut m = Mundo::novo(5);
+    m.hoje("2026-12-22");
+    m.pos = 7;
+    m.parado = None;
+    let mut c = ferrovia::cena::Cena::default();
+    c.assentar(&m);
+    let (mut antes, mut viradas, mut subia) = (c.cheia(), 0, true);
+    for _ in 0..(1500.0 / DT) as usize {
+        m.passo(DT, 0.1, false);
+        c.passo(DT, &m);
+        let agora = c.cheia();
+        assert!((agora - antes).abs() < 0.02, "a água pulou de {antes} para {agora}");
+        if (agora - antes).abs() > 1e-6 && (agora > antes) != subia {
+            subia = agora > antes;
+            viradas += 1;
+        }
+        antes = agora;
+    }
+    // Do trecho 7 ao 12: enche no 8, esvazia no 9, enche no 11 e daí em diante fica
+    assert!((2..=5).contains(&viradas), "{viradas}");
+}

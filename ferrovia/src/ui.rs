@@ -339,7 +339,7 @@ fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
     p.c.text_right(PAINEL_W - 8, y, &ganho, p.t.yellow);
     let mut trem = m.trem.clone();
     trem[i].lote = Some(l.clone());
-    let mut xx = p.c.text(x, y + LINE_H, &format!("{}: ", trem[i].tipo.ficha().nome), p.leve);
+    let mut xx = p.c.text(x, y + LINE_H, trem[i].tipo.ficha().nome, p.leve) + 10;
     for (s, k) in &nota(&trem, i, m.serra()).1 {
         p.pontos(xx, y + LINE_H, *k);
         xx = p.c.text(xx + width(&sinal(*k)) + 4, y + LINE_H, s, p.leve) + 10;
@@ -543,6 +543,7 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
         c.rect(tx as i32 - 6, ty - 10, 13, 7, n.red);
         c.text(tx as i32 - 2, ty - 10, if m.desce { "→" } else { "←" }, n.white);
     });
+    #[allow(clippy::needless_range_loop)]
     for i in 0..N {
         let y = 175 + (i as i32 % 3) * 11;
         let w = width(ESTACOES[i].nome);

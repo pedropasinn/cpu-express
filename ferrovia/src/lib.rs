@@ -7,6 +7,7 @@ pub mod disco;
 pub mod estacoes;
 pub mod gente;
 pub mod historias;
+#[cfg(target_os = "linux")]
 pub mod ipc;
 pub mod jogo;
 pub mod linha;
@@ -19,4 +20,5 @@ pub mod quadros;
 pub mod sistema;
 pub mod trem;
 pub mod ui;
+#[cfg(target_os = "linux")]
 pub mod wayland;

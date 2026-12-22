@@ -25,6 +25,10 @@ fn main() -> ExitCode {
             println!("{AJUDA}");
             return ExitCode::SUCCESS;
         }
+        "-V" | "--version" => {
+            println!("CPU Express {}", env!("CARGO_PKG_VERSION"));
+            return ExitCode::SUCCESS;
+        }
         "projeto" => {
             let add = !args.iter().any(|a| a == "--remover");
             let pasta = args[1..].iter().find(|a| *a != "--remover").map_or(".", String::as_str);

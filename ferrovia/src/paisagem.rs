@@ -836,7 +836,7 @@ fn visitas(alvo: &mut Fino, t: &Tela, chao: i32, zona: Zona, hora: f32, clima: W
 fn agua(t: &mut Tela, x: i32, y: i32, wx: i64, k: f32) {
     let c = mix(mix(tinge(0x6fb0bc, t.luz.amb), t.luz.ceu[1], 0.45), tinge(0x3a7c86, t.luz.amb), k);
     let q = hash((wx + (t.t * 2.0) as i64).div_euclid(5), i64::from(y) * 7 + (t.t * 0.8) as i64);
-    t.cru(x, y, if q % 11 == 0 { mix(c, t.luz.ceu[2], 0.6) } else { c });
+    t.cru(x, y, if q.is_multiple_of(11) { mix(c, t.luz.ceu[2], 0.6) } else { c });
 }
 
 /// Água parada, com o reflexo tremido do que está acima dela.
@@ -847,10 +847,11 @@ fn lago(t: &mut Tela, de: i32, ate: i32, d: i64) {
             agua(t, x, y, d + i64::from(x), k);
             let espelho = de - 1 - (y - de) * 2;
             let treme = ((y as f32 * 1.7 + t.t * 1.5).sin() * 1.4) as i32;
-            if espelho >= 0 && k < 0.8 {
-                if let Some(c) = t.le((x + treme).clamp(0, t.w - 1), espelho) {
-                    t.mistura(x, y, c, 0.45 * (1.0 - k));
-                }
+            if espelho >= 0
+                && k < 0.8
+                && let Some(c) = t.le((x + treme).clamp(0, t.w - 1), espelho)
+            {
+                t.mistura(x, y, c, 0.45 * (1.0 - k));
             }
         }
     }
@@ -864,7 +865,7 @@ fn rio(t: &mut Tela, chao: i32, trilho: i32, d: i64) {
         for i in 0..esp {
             agua(t, x, y0 + i, wx, i as f32 / esp as f32);
         }
-        if hash(wx.div_euclid(3), 303) % 17 == 0 {
+        if hash(wx.div_euclid(3), 303).is_multiple_of(17) {
             t.p(x, y0 + 1 + resto(hash(wx, 304), esp), 0xaab0a4);
         }
         t.p(x, y0 - 1, 0xd8cc98);
@@ -880,7 +881,7 @@ fn arrozal(t: &mut Tela, chao: i32, trilho: i32, d: i64) {
                 continue;
             }
             // Quadras alagadas espelham o céu; as outras já brotaram.
-            if hash(quadra, 311) % 2 == 0 {
+            if hash(quadra, 311).is_multiple_of(2) {
                 agua(t, x, y, wx, 0.2);
                 if wx % 4 == 0 && y % 2 == 0 {
                     t.p(x, y, 0x8fbf5c);
@@ -1192,10 +1193,10 @@ fn mata(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita, zona
             t.copa(x, chao - h, raio, tom);
             let flor = if l.var == 1 { 9 } else { 23 };
             // Araucárias furam a mata do planalto; ipês e quaresmeiras pontuam a serra.
-            if fila == 0 && zona == Zona::Planalto && r % 11 == 0 {
+            if fila == 0 && zona == Zona::Planalto && r.is_multiple_of(11) {
                 t.araucaria(x, chao - h + 2, (alto * 0.26) as i32 + 5, r >> 12);
             }
-            if fila == 1 && zona != Zona::Planalto && r % flor == 0 {
+            if fila == 1 && zona != Zona::Planalto && r.is_multiple_of(flor) {
                 t.copa(x, chao - h, raio, if r >> 14 & 1 == 0 { 0xe5bd4e } else { 0xa877b4 });
             }
         }
@@ -1211,7 +1212,7 @@ fn mar(t: &mut Tela, chao: i32, alto: f32, d: i64, porto: bool) {
             let wx = d + i64::from(x) + (t.t * 2.0) as i64;
             let c = mix(fundo, perto, (k * 4.0).floor() / 4.0);
             let q = hash(wx.div_euclid(5), i64::from(y) * 7 + (t.t * 0.8) as i64);
-            t.cru(x, y, if q % 13 == 0 { mix(c, t.luz.ceu[2], 0.6) } else { c });
+            t.cru(x, y, if q.is_multiple_of(13) { mix(c, t.luz.ceu[2], 0.6) } else { c });
         }
     }
     // Ilhas da baía
@@ -1230,7 +1231,7 @@ fn mar(t: &mut Tela, chao: i32, alto: f32, d: i64, porto: bool) {
     for c in d.div_euclid(passo) - 1..(d + i64::from(t.w)).div_euclid(passo) + 2 {
         let r = hash(c, 73);
         let x = (c * passo - d) as i32 + (r >> 4 & 63) as i32;
-        if porto && r % 3 == 0 {
+        if porto && r.is_multiple_of(3) {
             // Cargueiro atracado e guindastes
             let y = chao - 1;
             t.r(x, y - 5, 58, 5, 0x9c4438);
@@ -1281,7 +1282,7 @@ fn campo(t: &mut Tela, chao: i32, trilho: i32, de: &[i64], q: &Receita, l: Lugar
             t.cru(x, y, c);
             if l.var == 1 {
                 let q = hash(wx, i64::from(y) + 340);
-                if q % 19 == 0 {
+                if q.is_multiple_of(19) {
                     t.p(x, y, [0xf2d05c, 0xf4ecf0, 0xd98fb0, 0xc070b0][(q >> 8) as usize % 4]);
                 }
             }
@@ -1508,13 +1509,13 @@ fn via(t: &mut Tela, trilho: i32, d: i64, q: &Receita, l: Lugar) {
             t.r(x, trilho + 1, 1, 2, 0x6e5040);
         }
         let q = hash(wx, 95);
-        if q % 5 == 0 {
+        if q.is_multiple_of(5) {
             t.p(x, trilho + 2 + (q >> 8 & 1) as i32, 0xb9ad94);
         }
         let folha = resto(q >> 12, 3);
         let c = if q & 1 == 0 { mato } else { mix(mato, 0xe8d98c, 0.25) };
         t.r(x, trilho + 5 - folha.min(1), 1, t.h, c);
-        if l.var == 1 && q % 23 == 0 {
+        if l.var == 1 && q.is_multiple_of(23) {
             t.p(x, trilho + 5, [0xf2d05c, 0xf4ecf0, 0xd98fb0][(q >> 16) as usize % 3]);
         }
         if t.h - trilho > 10 {

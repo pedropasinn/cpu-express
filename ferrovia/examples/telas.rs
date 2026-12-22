@@ -49,6 +49,7 @@ fn main() {
     j.tecla(Key::Down);
     j.tecla(Key::Down);
     foto(&mut j, "5-pessoas");
+    #[allow(clippy::needless_range_loop)]
     for q in 34..88 {
         let h = q as f32 / 4.0;
         let v = 0.12 + 0.3 * (h * 1.7).sin().abs() + if (56..61).contains(&q) { 0.55 } else { 0.0 };
@@ -69,7 +70,7 @@ fn main() {
     j.semana = 2972;
     for (k, (nome, de)) in [("cpu-express", 2966u32), ("slate", 2950), ("margem", 2940)].into_iter().enumerate() {
         let semanas: Vec<(u32, u32)> =
-            (de..=2971).filter(|s| (s * 7 + k as u32) % 4 != 0).map(|s| (s, s * 13 % 37 + 1)).collect();
+            (de..=2971).filter(|s| !(s * 7 + k as u32).is_multiple_of(4)).map(|s| (s, s * 13 % 37 + 1)).collect();
         j.mundo.projetos.push(Projeto {
             nome: nome.into(),
             commits: semanas.iter().map(|s| s.1).sum(),

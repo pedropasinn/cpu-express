@@ -152,7 +152,7 @@ fn agua(t: &mut Tela, x: i32, y: i32, w: i32, h: i32) {
     for yy in 0..h {
         let rec = [2, 0, 0, 1, 3][(yy * 5 / h.max(1)) as usize % 5] * w / 24;
         for xx in rec..w - rec {
-            let brilha = hash(i64::from(xx / 4) + (t.t * 0.9) as i64, i64::from(yy) + 721) % 9 == 0;
+            let brilha = hash(i64::from(xx / 4) + (t.t * 0.9) as i64, i64::from(yy) + 721).is_multiple_of(9);
             t.p(
                 x + xx,
                 y + yy,
@@ -460,7 +460,7 @@ fn quadro(t: &mut Tela, qual: Q, x: i32, base: i32, h: i32, s: u64, cx: &Cx) {
             for i in 0..10i32 {
                 let casa = x + 74 + i * 13;
                 let px = casa + (bx - casa) * (2 + i % 3) / 9 + ((t.t * 1.7 + i as f32).sin() * 3.0) as i32;
-                gente(t, px, base + i % 3, (i as u64 * 8 & 24) | if i % 2 == 0 { 0 } else { 2 << 5 });
+                gente(t, px, base + i % 3, ((i as u64 * 8) & 24) | if i % 2 == 0 { 0 } else { 2 << 5 });
             }
             t.p(bx, base + 1 - ((t.t * 5.0).sin().abs() * 3.0) as i32, 0xffffff);
             for i in 0..9 {
@@ -832,7 +832,7 @@ fn quadro(t: &mut Tela, qual: Q, x: i32, base: i32, h: i32, s: u64, cx: &Cx) {
                 t.r(x + 64 + i * 8, base - 2, 1, 2, 0x5f4538);
             }
             // Solda
-            if hash((t.t * 9.0) as i64, 751) % 3 == 0 {
+            if hash((t.t * 9.0) as i64, 751).is_multiple_of(3) {
                 t.cru(x + 70, base - 6, 0xffffff);
                 t.cru(x + 71, base - 5, 0xffd070);
                 t.brilho(x + 70, base - 6, 8, 0.7);
@@ -977,7 +977,7 @@ fn quadro(t: &mut Tela, qual: Q, x: i32, base: i32, h: i32, s: u64, cx: &Cx) {
                 let px = x + 30 + i * 100;
                 let a = h * 14 / 10;
                 for y in 0..a {
-                    let m = 1 + (a - y) * -1 / 9 + a / 9;
+                    let m = 1 + -(a - y) / 9 + a / 9;
                     let m = (m * y / a).max(0) + 1;
                     t.p(px - m, base - a + y, 0x8d9ca0);
                     t.p(px + m, base - a + y, 0x5f6e74);

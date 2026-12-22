@@ -4,6 +4,7 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
+#[cfg(target_os = "linux")]
 use std::time::Duration;
 
 /// Fração de memória em uso.
@@ -88,7 +89,9 @@ struct Visto {
 impl Vigia {
     pub fn novo() -> Self {
         let v = Self::default();
+        #[cfg(target_os = "linux")]
         let fraco = Arc::downgrade(&v.0);
+        #[cfg(target_os = "linux")]
         std::thread::spawn(move || {
             let hypr = cpu_express::hypr::Hypr::find();
             // Termina sozinho quando o jogo fecha.

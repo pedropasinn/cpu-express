@@ -171,6 +171,7 @@ impl Peca<'_, '_> {
     // ---- vagões -----------------------------------------------------------
 
     /// Fileira de janelas com gente dentro, na proporção de quem embarcou.
+    #[allow(clippy::too_many_arguments)]
     fn janelas(&mut self, x: i32, ate: i32, w: i32, topo: i32, h: i32, gente: i32, k: i64) {
         let passo = w + 2;
         let n = ((ate - x) / passo).max(1);
@@ -614,7 +615,7 @@ impl Peca<'_, '_> {
                 self.r(x + 9 - i, 24 + i, 1, 1, 0xc4573f);
             }
             self.r(x, 28, 10, 1, 0xd8dcd6);
-            if hash((self.t.t * 12.0) as i64, 651 + i64::from(x)) % 23 == 0 && self.m.vel > 5.0 {
+            if hash((self.t.t * 12.0) as i64, 651 + i64::from(x)).is_multiple_of(23) && self.m.vel > 5.0 {
                 self.aceso(x + 4, 30, 3, 2, 0xd4f1ff);
             }
         }

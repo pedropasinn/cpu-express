@@ -429,7 +429,7 @@ fn anexo(o: &mut Obra, i: usize, e: &Espera) {
     let r = hash(i as i64, 431);
     let bx = 123 + (r >> 4) as i32 % 5;
     let rabo = i32::from((o.t.t * 2.0).sin() > 0.4);
-    if r % 2 == 0 {
+    if r.is_multiple_of(2) {
         let c = [0xe09a4c, 0x3c3c44, 0xd8d0c0][(r >> 8) as usize % 3];
         o.r(bx, 8, 4, 2, c);
         o.r(bx + 4, 9, 2, 2, c);
@@ -510,7 +510,7 @@ fn plataforma(o: &mut Obra, i: usize, e: &Espera) {
         const PELE: [Rgb; 4] = [0xf0c49a, 0xd79c6c, 0xa86c48, 0x7a4c34];
         const CABELO: [Rgb; 4] = [0x2b2320, 0x6a4430, 0xb9b4ac, 0xc98a4a];
         let cor = (ROUPA[(h >> 8) as usize % 6], PELE[(h >> 14) as usize % 4], CABELO[(h >> 18) as usize % 4]);
-        figura(o, x, 0, cor, h >> 24, (h >> 30) % 4 == 0);
+        figura(o, x, 0, cor, h >> 24, (h >> 30).is_multiple_of(4));
     }
     for (k, q) in e.pessoas.iter().enumerate() {
         // Na beira da plataforma, um passo à frente dos outros
