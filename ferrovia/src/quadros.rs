@@ -167,9 +167,22 @@ fn gente(t: &mut Tela, x: i32, base: i32, k: u64) {
     const ROUPA: [Rgb; 6] = [0xc4573f, 0x3f7f8c, 0xe0a94c, 0xf4ecd6, 0x8a5f94, 0x6b8a54];
     const PELE: [Rgb; 3] = [0xe6b88c, 0xb57c50, 0x7a4c34];
     let anda = i32::from((t.t * 4.0 + (k & 7) as f32).sin() > 0.0);
-    t.p(x, base - 5, PELE[(k >> 3) as usize % 3]);
-    t.r(x, base - 4, 1, 2, ROUPA[(k >> 5) as usize % 6]);
-    t.r(x + if k & 1 == 0 { anda } else { 0 }, base - 2, 1, 2, 0x3c4650);
+    const CABELO: [Rgb; 4] = [0x2b2320, 0x6a4430, 0xc98a4a, 0xe4dfd4];
+    let roupa = ROUPA[(k >> 5) as usize % 6];
+    let anda = if k & 1 == 0 { anda } else { 0 };
+    t.r(x, base - 2, 1, 2, 0x3c4650);
+    t.r(x + 1 - anda, base - 2, 1, 2, 0x2c3640);
+    if k >> 11 & 3 == 0 {
+        t.r(x - 1, base - 2, 4, 1, roupa);
+    }
+    t.r(x, base - 5, 2, 3, roupa);
+    t.r(x + 1, base - 4, 1, 2, mix(roupa, 0x20303c, 0.3));
+    t.r(x, base - 7, 2, 2, PELE[(k >> 3) as usize % 3]);
+    match k >> 13 & 3 {
+        0 => t.r(x - 1, base - 8, 4, 1, 0xe9cf8c),
+        1 => t.r(x, base - 8, 2, 1, ROUPA[(k >> 8) as usize % 6]),
+        _ => t.r(x, base - 8, 2, 1, CABELO[(k >> 9) as usize % 4]),
+    }
 }
 
 fn poste(t: &mut Tela, x: i32, base: i32) {

@@ -1,5 +1,5 @@
 //! Estações baixas, no traço da paisagem, com quem de fato espera nelas.
-use crate::gente::{self, Pose};
+use crate::figura::{Figura, Pose, Traje};
 use crate::historias::Quem;
 use crate::linha::Estacao;
 use crate::paisagem::Tela;
@@ -613,8 +613,7 @@ fn anexo(o: &mut Obra, est: &Estacao, e: &Espera) {
     for k in 0..if e.lembranca { 2 } else { 5 } {
         o.r(94 + k * 3, 8, 2, 2, mercadoria);
     }
-    let (roupa, pele, cabelo) = p.cores;
-    figura(o, 99, 0, (roupa, pele, cabelo), 9, false);
+    p.quem.mini(o.t, o.x + 98, o.y - 3, Pose::Parado, 0.0);
     o.r(92, 5, 18, 5, 0xa87a56);
     o.t.brilho(o.x + 100, o.y - 11, 16, 0.5);
     o.lampiao(116);
@@ -638,8 +637,10 @@ fn anexo(o: &mut Obra, est: &Estacao, e: &Espera) {
     }
     // Chefe da estação: levanta a bandeira verde quando o trem vai sair
     let sai = e.resta.is_some_and(|s| s < 6.0);
-    figura(o, 141, 0, (0x2c4468, 0xd79c6c, 0xe8e2d2), 3, false);
-    o.r(140, 10, 5, 1, 0xc4573f);
+    if let Some(traje) = Traje::ler("curto uniforme calca quepe nada bigode") {
+        let chefe = Figura { traje, roupa: 0x34507c, pele: 0xd79c6c, cabelo: 0xe8e2d2 };
+        chefe.mini(o.t, o.x + 140, o.y - 2, Pose::Parado, o.t.t);
+    }
     if sai {
         let o2 = ((o.t.t * 6.0).sin() * 1.2) as i32;
         o.r(145, 15, 1, 9, 0x5a5048);
@@ -700,17 +701,13 @@ fn plataforma(o: &mut Obra, est: &Estacao, e: &Espera) {
     }
     for k in 0..e.gente.min(7) as i32 {
         let h = hash(i * 40 + i64::from(k), 411);
-        let x = 5 + k * 9 + (h % 5) as i32;
-        const ROUPA: [Rgb; 6] = [0xc4573f, 0x3f7f8c, 0xe0a94c, 0x6b8a54, 0x8a5f94, 0xd9c8a4];
-        const PELE: [Rgb; 4] = [0xf0c49a, 0xd79c6c, 0xa86c48, 0x7a4c34];
-        const CABELO: [Rgb; 4] = [0x2b2320, 0x6a4430, 0xb9b4ac, 0xc98a4a];
-        let cor = (ROUPA[(h >> 8) as usize % 6], PELE[(h >> 14) as usize % 4], CABELO[(h >> 18) as usize % 4]);
-        figura(o, x, 0, cor, h >> 24, (h >> 30).is_multiple_of(4));
+        let x = 4 + k * 10 + (h % 4) as i32;
+        Figura::qualquer(i * 40 + i64::from(k)).mini(o.t, o.x + x, o.y - 2, Pose::Parado, o.t.t);
     }
     for (k, q) in e.pessoas.iter().enumerate() {
         // Na beira da plataforma, um passo à frente dos outros
         let x = 5 + k as i32 * 15;
-        gente::corpo(o.t, o.x + x, o.y, *q, Pose::Parado, o.t.t);
+        Figura::de(*q).mini(o.t, o.x + x, o.y, Pose::Parado, o.t.t);
         if e.reservas.contains(q) {
             // Já tem passagem: segura o bilhete
             o.r(x + 5, 8, 3, 2, 0xf7efd3);
@@ -723,21 +720,5 @@ fn plataforma(o: &mut Obra, est: &Estacao, e: &Espera) {
         o.r(x + 1, 14 + pula, 1, 1, 0xf7efd3);
         o.r(x + 1, 19 + pula, 1, 2, 0xc4573f);
         o.r(x + 1, 16 + pula, 1, 1, 0xc4573f);
-    }
-}
-
-fn figura(o: &mut Obra, x: i32, baixo: i32, (roupa, pele, cabelo): (Rgb, Rgb, Rgb), k: u64, mala: bool) {
-    let respira = i32::from((o.t.t * 1.6 + k as f32 * 1.3).sin() > 0.6);
-    let h = 9 - baixo;
-    o.r(x, 3, 1, 3, 0x3c4a54);
-    o.r(x + 2, 3, 1, 3, 0x3c4a54);
-    o.r(x, h - 3, 3, h - 5, roupa);
-    o.r(x + 2, h - 3, 1, h - 5, mix(roupa, 0x20303c, 0.3));
-    o.r(x, h - 1 + respira, 3, 2, pele);
-    o.r(x, h + respira, 3, 1, cabelo);
-    o.r(x, h - 1 + respira, 1, 1, cabelo);
-    if mala {
-        o.r(x + 4, 3, 4, 3, 0x8f6446);
-        o.r(x + 5, 4, 2, 1, 0x5a4034);
     }
 }

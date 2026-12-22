@@ -19,6 +19,7 @@ placa cordame 1c3c54 e8d2a0 fff4dc
 .YYYYYYY.
 ..YYYYY..
 morador Adelaide, provadora de café | 7a4c34 e0ac7e b9b4ac
+traje ondulado avental saia nada xicara idoso alto
 fala Eu provo café desde os vinte. Durmo muito bem, obrigada.
 fala O bonde vira a esquina, o navio vira a barra. Aqui tudo sabe fazer curva.
 fala Saca de café tem sessenta quilos. A saudade de quem embarca eu nunca pesei.
@@ -38,6 +39,7 @@ placa esmalte 2c5a44 e8c8dc ffffff
 .....G...
 ....GG...
 morador Rubens, da passarela | 4c7a94 a86c48 2b2320
+traje curto jardineira calca bone vassoura cavanhaque largo
 fala Trocaram a estação e deixaram a passarela velha. Fizeram bem: ela sabe o caminho.
 fala O manacá abre branco e vai ficando roxo. Decide a cor com calma, na encosta.
 fala Daqui a serra parece um muro. De perto é escada.
@@ -57,6 +59,7 @@ placa lambrequim 7c2c28 f0e6d0 fff4dc
 CC.NNN.CC
 .CCNNNCC.
 morador Edgar, que dá corda | 5a4a44 f0c49a e8e2d2
+traje repartido colete calca nada relogio idoso oculos bigode largo
 fala Dou corda no relógio toda semana. A neblina atrasa, ele não.
 fala O nome quer dizer lugar de ver o mar. Volte num dia em que dê para ver o lugar.
 fala Os trens subiam puxados por cabo. Eu subo puxado por um bolo de cambuci.
@@ -76,6 +79,7 @@ placa tijolo 3c5c50 b8674c fff4dc
 .GWWNWWG.
 GGGGGGGGG
 morador Cidinha, do coreto | c4573f d79c6c 6a4430
+traje trancas camisa saia feltro nada brinco
 fala A igreja do Pilar fica no alto. Quem chega lá em cima já rezou bastante no caminho.
 fala Aqui o tempo muda entre a bilheteria e a plataforma. Leve o guarda-chuva dos dois lados.
 fala A estação é tombada. Continua em pé, é só jeito de falar.
@@ -95,6 +99,7 @@ WRW...WRW
 WRW...WRW
 WW.....WW
 morador Valdemar, torneiro | 34557c d79c6c 8a8a88
+traje curto xadrez botas bone martelo suspensorio
 fala A cruz do santo é em xis. Pusemos uma em cada passagem de nível, por via das dúvidas.
 fala Aposentei em março. Em abril já tinha consertado o portão da rua inteira.
 fala Antigamente a estação se chamava São Bernardo. O carteiro nunca superou.
@@ -114,6 +119,7 @@ placa ferro 233038 c8a050 f8e8b8
 ....C....
 ..CCCCC..
 morador Odete, da chapelaria | 6d4a7c a86c48 2b2320
+traje cacheado vestido saia nada tecido oculos brinco alto
 fala Guardo malas, chapéus e um guarda-chuva de 1962. O dono disse que já volta.
 fala A torre se vê de longe. O difícil é alguém olhar para cima em São Paulo.
 fala Você tem pressa? Não? Então deve ser de fora. Seja bem-vindo.
@@ -133,6 +139,7 @@ placa fio dcd8cc 6a6a64 38383a
 KKKKKKKKK
 KYKKYKKYK
 morador Zuleica, do trenzinho | c4573f 7a4c34 2b2320
+traje black uniforme calca quepe relogio brinco largo oculos
 fala Metade dos prédios da cidade saiu daqui em pó. A outra metade nem agradeceu.
 fala Bitola de sessenta centímetros. O trenzinho passa, a gente encolhe a barriga.
 fala Esta estação é de 1867. Eu também não digo a minha idade a qualquer um.
@@ -152,6 +159,7 @@ N.WWWWW.C
 N.N......
 ..N......
 morador Seu Arlindo, da oficina | 5a6a4c d79c6c e8e2d2
+traje cacheado jardineira botas capacete martelo idoso cavanhaque
 fala Jundiá é um bagre de bigode. A cidade puxou a ele: fala pouco, conhece o fundo.
 fala Aqui acabava uma companhia e começava outra. Eu dava bom-dia nas duas.
 fala Na festa da uva ninguém pergunta a hora. Pergunta o cacho.
@@ -171,6 +179,7 @@ placa tabuas 5a2440 d8b878 fbeedd
 ....W....
 ..WWWWW..
 morador Norberto, vinhateiro | 6d4a7c f0c49a b9b4ac
+traje repartido jardineira botas palha cesto idoso alto oculos
 fala O nome da cidade já entrega. Eu queria ter ao menos fingido surpresa.
 fala Vinho novo é que nem trem novo: faz barulho e acha que chegou.
 fala Pise a uva descalço. O sapato nunca mais seria o mesmo, nem a uva.
@@ -190,6 +199,7 @@ B..WWW..B
 ..BB.BB..
 ..B...B..
 morador Iracema, das andorinhas | 34444c e0ac7e 6a4430
+traje chanel casaco botas feltro binoculo brinco
 fala Era a cidade das andorinhas. Algumas ainda vêm, só que chegam sem avisar.
 fala Contei trezentas no fio. A de número duzentos e doze olhou para mim.
 fala A torre é de tijolo inglês e a pressa é daqui mesmo.
@@ -214,6 +224,7 @@ CCGCCCGCC
 bbbbbbbbb
 BBbBBBbBB
 morador Jurema, baleira | d98a48 7a4c34 2b2320
+traje ondulado avental saia lenco cesto baixinho
 fala Do alto da torre se vê o mar. Da minha banca se vê a torre. Estou bem servida.
 fala Carioca marca às oito e chega às nove. O trem marcou às oito e saiu às oito. Que susto.
 fala Leva uma bala de gengibre. São Paulo é longe e tem garoa.
@@ -233,6 +244,7 @@ KKKKKRRR.
 KKKKKKKKK
 .WW.WW.W.
 morador Heleno, foguista | 34444c 7a4c34 b9b4ac
+traje careca jardineira botas bone lanterna idoso alto
 fala Daqui para cima é serra. Antigamente se engatava outra máquina só para dar coragem.
 fala A estação tinha cara de casa alemã e calor de Baixada. Ninguém nunca explicou.
 fala Já se chamou Belém. Tem gente que ainda procura o presépio.
@@ -252,6 +264,7 @@ CNC...CNC
 ...CNC...
 ...C.C...
 morador Leonor, das baldeações | 3f5a78 e0ac7e 5a3a24
+traje repartido uniforme calca bone lanterna sardas
 fala Um lado vai a São Paulo, o outro a Minas. No meio tem café.
 fala Já vi gente trocar de trem, de destino e de noivo, tudo em nove minutos.
 fala O ano está no frontão em algarismo romano. Perguntam a hora olhando para ele.
@@ -271,6 +284,7 @@ bbBGGGBbb
 BBBGGGBBB
 GGGGGGGGG
 morador Wilson, do alto-forno | 6a7478 a86c48 2b2320
+traje repartido avental botas nada chave bigode oculos
 fala O rio dá a volta inteira antes de seguir. Já pedi que não aprendesse atalho.
 fala Os trilhos nasceram aqui perto. Quando o trem passa, é visita de família.
 fala De noite o céu fica laranja. Meu filho achava que era o sol fazendo hora extra.
@@ -290,6 +304,7 @@ KKCKCKCKK
 GKKKKKKKG
 GGGGGGGGG
 morador Matilde, alpinista | c4573f d79c6c 8a8a88
+traje chanel sueter botas gorro bengala brinco alto
 fala Aquelas pontas são as Agulhas Negras. Servem para costurar nuvem.
 fala Lá em cima já nevou. Meu tio trouxe um punhado, e chegou só o bolso molhado.
 fala Os cadetes marcham em linha reta. O Paraíba, felizmente, não.
@@ -309,6 +324,7 @@ placa tora 8a5a34 4a2c18 fff0cc
 ..GGGGG..
 GGGGGGGGG
 morador Otávio, dos dois lados | 5a6a4c e0ac7e b9b4ac
+traje careca poncho calca nada sacola idoso bigode alto
 fala Daqui saía a linha que furava a Mantiqueira. Do outro lado do túnel já é outro queijo.
 fala Meu avô plantou a cruz? Não, só a sombra. Ele sentava ali.
 fala Minas começa atrás daquela serra. Quando o vento vira, vem cheiro de doce.
@@ -328,6 +344,7 @@ WWW...WWW
 ....W....
 ....O....
 morador Irmã Benta, das pílulas | 5a4a44 f0c49a e8e2d2
+traje ondulado jaleco calca nada nada idoso oculos brinco baixinho
 fala Guaratinguetá quer dizer muita garça branca. Conte você mesmo, eu espero.
 fala Enrolo papelzinho com oração desde menina. Meus dedos já sabem de cor.
 fala A estação é tão bonita que muita gente se despedia duas vezes.
@@ -347,6 +364,7 @@ bYGGBGGYb
 ....B....
 ...N.N...
 morador Dita, figureira | 2f74b8 a86c48 2b2320
+traje trancas jardineira calca lenco pincel brinco oculos
 fala Faço pavão de barro. O barro é do rio e o azul é meu.
 fala O primeiro saiu com cara de galinha. Vendeu antes dos outros.
 fala Aqui sempre se contou história de bicho que fala. O pavão, ao menos, só se exibe.
@@ -366,6 +384,7 @@ WWWWWWWWW
 ...WWW...
 ....R....
 morador Clarice, projetista | f4efe2 e0ac7e 5a3a24
+traje rabo xadrez botas capacete binoculo sardas
 fala Vinham para cá respirar melhor. Depois resolveram voar. Faz sentido.
 fala O banhado fica logo ali: a cidade para de repente e começa o céu.
 fala Testei o protótipo hoje. É de papel e passou da banca de jornal.
@@ -385,6 +404,7 @@ OOOOOOOOO
 .OOOOOOO.
 ..OOOOO..
 morador Dona Haruko, dos caquis | d98a48 f0c49a b9b4ac
+traje trancas camisa botas palha cesto idoso brinco baixinho oculos
 fala Caqui duro é promessa. Espere três dias. Está vendo como a viagem ajuda?
 fala Meu pai plantou o primeiro pé e disse: demora. Demorou. Valeu.
 fala O trem de subúrbio leva gente. O das cinco da manhã leva alface.
@@ -404,6 +424,7 @@ placa lisa f0d8a8 7a3428 5a2018
 .NNNNNNN.
 .........
 morador Carmela, da pensão | c4573f f0c49a e8e2d2
+traje trancas paleto saialonga feltro mala idoso largo oculos
 fala Meu avô desceu aqui com uma mala. Dentro tinha outra mala. Era otimista.
 fala No Brás se fala com a mão. Por telefone é que a gente gagueja.
 fala Quarto com vista para o trilho custa o mesmo. O despertador é de graça.
@@ -428,6 +449,7 @@ YWWWWWWWY
 .YWWWWWY.
 ..YYYYY..
 morador Ismael, relojoeiro | 34557c 7a4c34 e8e2d2
+traje black colete calca nada relogio idoso alto
 fala São quatro mostradores, um para cada lado. Atraso não tem para onde fugir.
 fala O ponteiro grande é maior que eu. Nós nos respeitamos.
 fala Gente do subúrbio acerta o relógio por este. Gente do Leblon acerta pelo sol.
@@ -447,6 +469,7 @@ OWOOWOOWO
 .OWOWOWO.
 ..OOOOO..
 morador Creusa, dos laranjais | d98a48 7a4c34 2b2320
+traje black camisa botas palha cesto brinco alto suspensorio
 fala Isto tudo era laranjal. Na florada, o trem inteiro descia perfumado.
 fala Antes a cidade era Maxambomba. Mudaram, e eu perdi o melhor nome de time que havia.
 fala Descasco sem quebrar a casca. É o meu diploma.
@@ -466,6 +489,7 @@ placa tora 5c3c24 d8a868 fff4d8
 ..WRRRW..
 ...WWW...
 morador Hermínio, do termômetro | 4c7a94 f0c49a b9b4ac
+traje careca jaleco calca nada nada idoso bigode largo
 fala Dizem que temos um dos melhores climas do mundo. Eu anoto, para o mundo conferir.
 fala Hoje deu vinte e dois graus. Ontem também. É uma profissão tranquila.
 fala Quem vem do Rio chega aqui e respira duas vezes. A segunda é de propósito.
@@ -485,6 +509,7 @@ BB..b..BB
 ..bBbBb..
 .bBbBbBb.
 morador Laerte, barqueiro | 3f7f78 a86c48 6a4430
+traje black listrada calca boina remo bigode
 fala Paraíba, Piabanha e Paraibuna. Na escola eu decorei; no barco eu entendi.
 fala Já foi Entre Rios. Contaram melhor e deram um número.
 fala Cada rio chega de uma cor. Meia hora depois ninguém mais sabe quem é quem.
@@ -504,6 +529,7 @@ placa esmalte 2a3140 f0c44c ffeeb0
 ...CCC...
 ...CKC...
 morador Alcides, eletricista | 5a4a44 e0ac7e 6a6a6c
+traje careca avental botas capacete chave baixinho sardas
 fala A luz da usina chegou aqui antes de quase todo mundo. O lampião fez cara feia.
 fala Troco a lâmpada da torre de noite. Se der errado, ninguém enxerga.
 fala Carioca acha que é mineiro, mineiro acha que é carioca. Nós achamos ótimo.
@@ -523,6 +549,7 @@ WWWWWWWWW
 .WWWWWWWW
 .........
 morador Zulmira, chapeleira | c4a070 d79c6c 5a3a24
+traje cacheado sueter calca nada tecido baixinho
 fala O filho mais famoso daqui saiu do chão. A mãe devia avisar: leva o chapéu.
 fala Chapéu bom é o que volta com o vento. O resto é empréstimo.
 fala O ramal dava uma volta por cima dele mesmo. Até o trem quis fazer acrobacia.
@@ -542,6 +569,7 @@ placa lambrequim f8e4e0 9c3448 7c2038
 .GG.GGG..
 ..GGG....
 morador Glorinha, roseira | c4573f f0c49a b9b4ac
+traje longo jardineira botas nada flores idoso brinco
 fala Rosa gosta de frio e de conversa. Aqui tem as duas coisas.
 fala Mando caixas para o Rio no trem da noite. Chegam lá ainda com sono.
 fala Espinho é para quem tem pressa. Pegue por aqui, devagar.
@@ -561,6 +589,7 @@ placa tabuas 6c3f22 e0b060 ffe8b8
 .OOONOOO.
 .OOOOOOO.
 morador Tonico, violeiro | 6b8a54 a86c48 2b2320
+traje cacheado vestido saia nada nada alto
 fala A viola daqui tem mais flor desenhada que jardim. E desafina menos.
 fala A cidade se chamava Queluz. A viola não mudou de nome, é teimosa.
 fala Afino pelo apito do trem. Quando ele atrasa, a moda sai triste.
@@ -580,6 +609,7 @@ placa petitpave 4a5c58 d4d8cc ffffff
 ..CKCKC..
 .CCCCCCC.
 morador Nivaldo, da pedra-sabão | 8a8f8c 7a4c34 b9b4ac
+traje ondulado jardineira calca boina martelo idoso baixinho oculos
 fala Os profetas ficam no adro tomando chuva há dois séculos. Nenhum pediu capa.
 fala Pedra-sabão é macia. Ela escorrega para onde você quer, se você souber o que quer.
 fala São doze. De noite conto de novo, por garantia.
@@ -599,6 +629,7 @@ GGGGGGGGG
 WWWWWWW..
 ..WW.WWWW
 morador Zenaide, jardineira | 6b8a54 a86c48 6a4430
+traje longo xadrez saia nada flores alto suspensorio
 fala O nome vem da bruma. Às sete ela ainda está na cama, junto com a serra.
 fala Rego um jardim onde a escultura não pega sol e a palmeira parece escultura.
 fala O Paraopeba vem do lado do trem desde lá de cima. Nenhum dos dois quis ir na frente.
@@ -618,6 +649,7 @@ BWbWbWbWB
 BWWbWbWWB
 BWWWWWWWB
 morador Gilberto, azulejista | 2f74b8 d79c6c 2b2320
+traje repartido camisa calca lenco pincel cavanhaque alto
 fala A estação ficou pronta antes da cidade. Alguém precisava receber a cidade.
 fala A igrejinha da lagoa tem telhado de onda. Mineiro sente falta do mar assim, calado.
 fala É logo ali, moço. Logo ali, em Minas, dá uns quarenta minutos.
@@ -642,6 +674,7 @@ OOONNNOOO
 .OWWWWWO.
 ..OOOOO..
 morador Dona Ivete, mascareira | c4573f a86c48 2b2320
+traje trancas camisa calca lenco pincel
 fala No congo todo mundo sabe quem está atrás da máscara. Fingir é a parte bonita.
 fala O João Bananeira se veste de folha seca. Faz mais barulho que o trem.
 fala São mais de treze horas até o fim. Leve casaco, Minas é lá em cima.
@@ -661,6 +694,7 @@ GGGGNGG..
 N..RR.GG.
 N..RR....
 morador Anselmo, colhedor | 6b8a54 d79c6c 6a4430
+traje repartido xadrez botas palha cesto baixinho
 fala Fundão é o nome. O mar fica logo ali, raso que só ele.
 fala Café conilon não faz cerimônia. É igual ao meu tio: forte e de chinelo.
 fala A vila nasceu porque o trem parou. Desde então ela puxa conversa com ele.
@@ -680,6 +714,7 @@ bbBbbbBbb
 BbbBbbbBb
 ...YYY...
 morador Lurdes, do pôr do sol | d98a48 a86c48 2b2320
+traje chanel paleto saia nada jornal brinco baixinho
 fala O sol daqui se põe dentro do rio. Toda tarde eu confiro se apagou direito.
 fala Tem gente que viaja a noite toda para ver isto. Eu trouxe uma cadeira.
 fala O trilho passava no meio da rua. O pão chegava quente e a sesta, picada.
@@ -699,6 +734,7 @@ placa tabuas e4ecc4 5a9c54 2c4a24
 ..NNNNN..
 .NNNNNNN.
 morador Terezinha, do viveiro | 6b8a54 a86c48 e8e2d2
+traje ondulado xadrez calca palha flores idoso largo
 fala Plantei uma muda, depois outra. Um dia fui contar e me perdi: era mata.
 fala A nascente voltou sem avisar. Eu fiz café para ela.
 fala Árvore é que nem trem: some na paisagem, mas chega.
@@ -718,6 +754,7 @@ pppppppPP
 ....P....
 .........
 morador Amâncio, garimpeiro | 8a5f94 7a4c34 b9b4ac
+traje curto camiseta calca bone chave idoso oculos
 fala Pedra boa não brilha na hora. Ela espera você lavar o rosto dela.
 fala Achei uma lilás do tamanho de um feijão. Dei para a minha mulher. Ela plantou.
 fala O alto-falante da estação dava choque. Todo aviso saía com muita emoção.
@@ -737,6 +774,7 @@ RR.....RR
 ....K....
 ...KKK...
 morador Joelma, do voo livre | c4573f d79c6c 6a4430
+traje rabo casaco bermuda gorro bengala brinco baixinho
 fala Do alto do Ibituruna se vê o trem inteirinho. Eu aceno, mas ele é tímido.
 fala Todo mundo aqui tem um primo longe. O telefone toca em dois fusos.
 fala Pular é fácil. Difícil é escolher em qual quintal descer.
@@ -756,6 +794,7 @@ YYYKKKYYY
 .Y.YYY.Y.
 ...YYY...
 morador Edmilson, do laminador | 34557c a86c48 2b2320
+traje ondulado avental botas capacete chave barba alto
 fala Dizem que a cidade é de aço. É de aço e de bicicleta na hora da troca de turno.
 fala A chapa entra vermelha e sai prata. Eu entro acordado e saio contando chapa.
 fala Do lado de lá do rio tem mata que nunca viu relógio de ponto. Faço inveja a mim mesmo.
@@ -775,6 +814,7 @@ placa lambrequim 3a5c88 f4f0e2 ffffff
 ..GGGGG..
 ....G....
 morador Geraldina, bordadeira | 4c7a94 7a4c34 e8e2d2
+traje trancas sueter saia nada tecido idoso oculos baixinho
 fala Isto já foi São José da Lagoa. O santo ficou, a lagoa ninguém me mostra.
 fala Trocaram o nome da estação três vezes. Eu bordo a lápis primeiro.
 fala Era nova quando? Pergunte baixo, que ela se acha jovem.
@@ -794,6 +834,7 @@ CCCCCCCCC
 ..CCCCCCC
 ..KKKKKKK
 morador Seu Jairo, ferreiro | 5a4a44 7a4c34 b9b4ac
+traje curto avental botas nada martelo idoso
 fala A primeira forja daqui é mais velha que a estrada de ferro. O trilho é neto dela.
 fala Bigorna boa responde afinado. Esta dá um lá.
 fala A usina fica no fundo do vale e as casas sobem o morro. Todo mundo tem camarote.
@@ -813,6 +854,7 @@ YYYYYYYYY
 .WWWWWWW.
 .........
 morador Zizinha, da banda | 6d4a7c d79c6c 8a8a88
+traje coque vestido saia nada violao brinco
 fala O barão deu o nome e foi embora. A banda ficou e ensaia às quintas.
 fala Ali na serra tem desenho feito na pedra por gente muito antiga. Sem assinatura.
 fala Era Morro Grande. Virou barão, mas ainda sobe a ladeira a pé.
@@ -832,6 +874,7 @@ WWWWWWWWW
 .WWWWWWW.
 .........
 morador Consolação, queijeira | faf4e2 a86c48 b9b4ac
+traje longo avental saia cozinheiro cesto idoso alto oculos
 fala Você veio do mar? Senta. O queijo já está cortado.
 fala Queijo meia-cura é o que tentou ficar para o Natal e não conseguiu.
 fala O trem chegou. Pode deixar o trem aí que a gente come um trem primeiro.
@@ -856,6 +899,7 @@ WWWWWWWWW
 OOOOOOOOO
 .OOOOOOO.
 morador Eunice, da chapa | faf4e2 d79c6c 6a4430
+traje chanel avental calca cozinheiro xicara brinco baixinho
 fala Rosbife, queijo derretido, tomate e picles no pão sem miolo. O resto é boato.
 fala Três ferrovias numa estação só. Já vi passageiro embarcar por educação.
 fala Até Corumbá dá tempo de fazer amizade, brigar e fazer as pazes.
@@ -875,6 +919,7 @@ NbBbbbBbN
 NbbbBbbbN
 .NNNNNNN.
 morador Seu Kenji, das termas | 3f7f8c f0c49a e8e2d2
+traje repartido camisa calca lenco sacola idoso suspensorio
 fala A água já sai quente do chão. O chuveiro, coitado, se sente dispensável.
 fala Meu avô ia ficar cinco anos e voltar. Faz cem. Ele era péssimo de conta.
 fala Banho antes do trem, banho depois do trem. No meio, poeira da boa.
@@ -894,6 +939,7 @@ NN.WWW.NN
 ...ppp...
 ...pKp...
 morador Belmiro, leiloeiro | 5a6a4c d79c6c 5a3a24
+traje cacheado poncho botas nada livro cavanhaque largo
 fala Dou-lhe uma, dou-lhe duas. Desculpe, é costume. Bom dia.
 fala O boi daqui viaja de trem, com janela. Nunca vi um reclamar do lanche.
 fala Araçá era a fruta do lugar. O boi comeu a fama dela.
@@ -913,6 +959,7 @@ WW.....NN
 ...NNN...
 .........
 morador Lázaro, do berrante | c4573f a86c48 2b2320
+traje curto camisa botas couro nada alto
 fala A cidade e a estação fazem anos no mesmo dia. Um bolo só, economia boa.
 fala Toco o berrante e o trem apita de volta. Os bois ficam sem saber a quem seguir.
 fala Aqui o rio Paraná já está perto. Dá para ouvir, se o Sérgio parar de falar.
@@ -932,6 +979,7 @@ placa barco 246074 d8ecd8 ffffff
 bbWbb....
 .bbb.....
 morador Eva, das capivaras | 6b8a54 7a4c34 6a4430
+traje longo casaco saia feltro binoculo
 fala São três lagoas. A maior ficou com a fama, a pista de caminhada e as capivaras.
 fala Capivara atravessa na faixa. Quem não atravessa é o moço da moto.
 fala Você passou o rio e mudou a hora. Ganhou sessenta minutos, gaste bem.
@@ -951,6 +999,7 @@ placa fio 1f5c78 9cd4ec ffffff
 ..WWWWW..
 .........
 morador Nazaré, do filtro de barro | 4c7a94 a86c48 b9b4ac
+traje curto avental calca nada xicara idoso
 fala O nome é propaganda, mas é verdade. Beba um copo e discuta comigo depois.
 fala A outra vila fica a cem quilômetros. É vizinha, a gente se cumprimenta por carta.
 fala O filtro pinga a noite inteira. É o relógio da casa, e nunca adiantou.
@@ -970,6 +1019,7 @@ placa bandeira 8a3420 f0c878 fff0d0
 ..NNYNBBN
 ......BB.
 morador Seu Higa, do sobá | faf4e2 f0c49a 2b2320
+traje curto avental calca lenco cesto idoso bigode baixinho
 fala A arara mora no centro e grita às seis. Não pago despertador desde 1998.
 fala Sobá veio de Okinawa de navio e de trem. Aqui ganhou tereré e ficou.
 fala A terra é vermelha. Sapato branco, só em fotografia.
@@ -989,6 +1039,7 @@ KKKKKKKKK
 .K.....K.
 bKbbbbbKb
 morador Rosalvo, da ponte | 3f7f78 a86c48 e8e2d2
+traje curto listrada calca boina flores idoso bigode
 fala Do outro lado da ponte já é Anastácio. Namorei lá. Gastei muita ponte.
 fala Aqui o morro acaba e o Pantanal começa. O trem até endireita as costas.
 fala Trem cheio de pescador na ida. Na volta, cheio de história de peixe.
@@ -1008,6 +1059,7 @@ NNWNNNWNN
 .NNWWWNN.
 ..KKKKK..
 morador Cleonice, ceramista | c4573f a86c48 2b2320
+traje cacheado vestido saia boina pincel brinco
 fala O barro é vermelho e o desenho é branco. Minha avó terena errava de propósito, num canto.
 fala Potes no trem vão no colo. Bagageiro é para quem não tem amor.
 fala Quando a água sobe, o trilho vira a rua principal dos bichos.
@@ -1027,6 +1079,7 @@ placa barco 2c5c50 d8c490 fff4dc
 RRRRRRRRR
 bbBbbbBbb
 morador Dorival, piloto de lancha | f4efe2 7a4c34 b9b4ac
+traje careca sueter botas gorro remo idoso alto
 fala Aqui acabava o trilho e começava o vapor. A esperança era de haver lugar.
 fala A ponte veio e o trem passou direto. O rio não: esse para e conversa.
 fala Jacaré no barranco é tronco. Tronco na água é jacaré. Decorou?
@@ -1046,6 +1099,7 @@ placa cordame 2c5c7c e8b060 ffffff
 ....K.K..
 ....K.K..
 morador Mercedita, da fronteira | 8a5f94 a86c48 2b2320
+traje longo casaco saia boina jornal alto
 fala Aqui se diz bom-dia em dois idiomas e se pechincha em três.
 fala O tuiuiú anda como quem usa sapato novo. Respeite, é o dono do lugar.
 fala O casario do porto olha o rio de frente. O calor olha a gente do mesmo jeito.
@@ -1071,6 +1125,7 @@ pppPppppP
 ....N....
 .p.pNp.p.
 morador Doralice, livreira | 8a5f94 f0c49a b9b4ac
+traje chanel paleto saia nada livro idoso oculos
 fala Na feira do livro o jacarandá chove roxo nas páginas. Não cobro a mais.
 fala O rio aqui é lago, dizem uns. Outros brigam. O sol se põe nos dois.
 fala A estação velha parecia um castelinho. Cavalo tinha, faltou o rei.
@@ -1090,6 +1145,7 @@ CCC...CCC
 ...CKC...
 ...CCC...
 morador Gomercindo, mecânico | 5a6a4c e0ac7e 6a6a6c
+traje cacheado xadrez botas bone chave oculos
 fala Vagão que tosse, eu escuto da cozinha. Nem levanto: é o terceiro da fila.
 fala Aqui se consertava de tudo para a estrada de ferro. Até relógio de cuco, uma vez.
 fala Fizeram um atalho e o trem parou de vir reto. Vem quem gosta. Gostei de você.
@@ -1109,6 +1165,7 @@ CCCCCCCCC
 .CCKKKCC.
 CCCKKKCCC
 morador Eulália, sentinela do forte | 6b8a54 d79c6c e8e2d2
+traje chanel uniforme calca quepe lanterna idoso oculos
 fala O forte nunca foi tomado. Hoje a gente deixa entrar, das nove às cinco.
 fala A enchente de 49 cobriu a estação. O bilheteiro vendeu passagem de bote.
 fala Tem uma rua calçada tão antiga que o sapato fica com sotaque.
@@ -1128,6 +1185,7 @@ placa cascata 7c6420 f8ecb8 fff8dc
 ...GG....
 ..GG.....
 morador Osvaldina, arrozeira | e0bd4c e0ac7e 5a3a24
+traje chanel jardineira botas palha cesto brinco largo
 fala Arroz soltinho é questão de caráter. E de não mexer na panela.
 fala O nome é Cachoeira, mas ela foi embora debaixo da barragem. Ficou a fama e o chafariz.
 fala O sino da estação foi a leilão. Desde então o almoço sai no palpite.
@@ -1147,6 +1205,7 @@ placa lisa e4dcd0 5c4c6c 3c2c4c
 .NNNNNNN.
 .......RR
 morador Noeli, das linhas | c4573f d79c6c 6a4430
+traje cacheado colete calca nada tecido oculos gravata
 fala Filho de ferroviário brincava com carretel. Um deles cresceu e só pintou carretel.
 fala Temos café e museu na estação. O trem é o único que passa sem tomar nada.
 fala Seca é só o nome. Quando o Vacacaí resolve, a gente usa bota.
@@ -1166,6 +1225,7 @@ KKKKKKKKK
 ...RRR...
 ....R....
 morador Volnei, da vila ferroviária | 34444c a86c48 b9b4ac
+traje cacheado jardineira botas bone sacola idoso baixinho oculos
 fala É o coração do Rio Grande. Por isso todo trilho vinha bater aqui.
 fala Na vila, as casas são iguais. A gente acerta a porta pelo cheiro da janta.
 fala Estudante chega em março e chora. Em dezembro chora de novo, porque vai embora.
@@ -1185,6 +1245,7 @@ placa ferro 2c3c34 e8d8a0 fff8dc
 .K.CCC...
 KKK......
 morador Setembrino, sinaleiro | 3f5a78 e0ac7e 8a8a88
+traje repartido uniforme calca quepe lanterna oculos
 fala Um trilho vai para Uruguaiana, outro para Rio Grande. Eu fico, para ninguém se perder.
 fala Quem errava de trem aqui, almoçava aqui. Fiz grandes amigos assim.
 fala Verde é siga, vermelho é pare. O resto da vida é amarelo.
@@ -1204,6 +1265,7 @@ GGGGGGGG.
 ..NNNNN..
 ...NNN...
 morador Adão, do mate | 6b8a54 d79c6c 2b2320
+traje curto avental calca nada xicara
 fala Não pergunte onde fica o Alegrete. Siga o rumo do coração, ou este trilho mesmo.
 fala Roda de mate tem regra: não mexa na bomba. O resto se perdoa.
 fala Aqui o horizonte é tão reto que dá para ver o trem de amanhã.
@@ -1223,6 +1285,7 @@ placa fio 3c5c74 d8dcd0 ffffff
 ..N.N.N..
 ..N...N..
 morador Ortiz, do cata-vento | c4573f e0ac7e 6a4430
+traje careca camiseta botas nada martelo
 fala O minuano passa aqui sem parar. É o único expresso que ainda está no horário.
 fala Vizinho mais perto: uma ema. Reservada, mas pontual.
 fala Alto, alto, não é. Mas em terra plana qualquer degrau tem nome.
@@ -1242,6 +1305,7 @@ placa petitpave f0dcb4 7c3c24 5c2814
 KKNNNNN..
 KNNNNNNN.
 morador Ramona, da aduana | 34557c d79c6c 2b2320
+traje coque casaco saia nada bengala oculos
 fala Do outro lado do rio é Argentina. O cachorro da estação tem dupla nacionalidade.
 fala Algo a declarar? Saudade também conta. Preencha a segunda linha.
 fala Temos carnaval fora de época. A gente espera os outros cansarem.
@@ -1266,6 +1330,7 @@ NNNNNNNNN
 .NNNNNNN.
 bBbbBbbBb
 morador Anacleto, do museu do mar | 34557c a86c48 e8e2d2
+traje ondulado sueter calca nada livro idoso largo
 fala Barco aposentado mora em museu. Eu também, só que pago aluguel.
 fala A cidade é uma ilha. O trem chegou aqui de sapato seco e muito orgulho.
 fala A soja vem de longe só para ver o mar. Depois embarca, a ingrata.
@@ -1285,6 +1350,7 @@ pPPPPPPPp
 .ppPPPpp.
 ..p.p.p..
 morador Ondina, do maracujá | 8a5f94 d79c6c 6a4430
+traje trancas camisa botas palha cesto alto
 fala Maracujá acalma. Olhe o chefe da estação: três copos por dia, e o trem nem veio.
 fala A flor é bonita demais para uma fruta tão enrugada. Vale para muita gente.
 fala Os bombeiros moraram na estação. Nunca o café saiu tão rápido.
@@ -1304,6 +1370,7 @@ K.RK.KR.K
 K..K.K..K
 .KK...KK.
 morador Edeltraud, bailarina | c4573f f0c49a b9b4ac
+traje trancas vestido saia nada nada idoso brinco
 fala Fui de bicicleta ao ensaio e de sapatilha para casa. Choveu nos dois casos.
 fala Aqui chove tanto que a previsão é por canção: hoje, uma valsa.
 fala A estação de enxaimel não tem prego à vista. É a modéstia da casa.
@@ -1323,6 +1390,7 @@ WW.WRW.WW
 ..WWWWW..
 ..WWWWW..
 morador Siegfried, da malharia | 4c7a94 f0c49a 6a6a6c
+traje cacheado sueter calca nada tecido oculos barba
 fala A camisa que você está usando talvez já tenha passado por aqui. Diga que mandei um oi.
 fala Sou do turno das cinco. Às duas da tarde já sou outra pessoa, de pijama.
 fala Tem sociedade de tiro com cem anos. Ninguém se feriu, só o alvo e o orgulho.
@@ -1342,6 +1410,7 @@ pppppppp.
 ...PPP...
 ....G....
 morador Dona Irmgard, orquidófila | 6d4a7c f0c49a e8e2d2
+traje chanel avental botas nada flores idoso largo oculos
 fala Orquídea floresce quando ninguém está pedindo. Aprendi a disfarçar.
 fala Daqui o trem sobe mais de setecentos metros. Levou chuchu, volta com casaco.
 fala Era Hansa, virou Corupá. As bananas nem notaram, seguem crescendo para o lado errado.
@@ -1361,6 +1430,7 @@ YYYYYYYY.
 YYYY.YYY.
 .YY......
 morador Leopoldina, da banda | c4573f e0ac7e 5a3a24
+traje cacheado vestido saia nada bandeira baixinho
 fala O museu da estação é de música. O trem entra em fá e sai em si bemol.
 fala Neblina na serra é a surdina da montanha. Falo como trombonista.
 fala São quatro túneis até aqui em cima. Prendi a respiração em três.
@@ -1380,6 +1450,7 @@ placa tora c89460 5c3820 2c180c
 ..N...N..
 ..N...N..
 morador Aroldo, marceneiro | 9c4a3c d79c6c 6a4430
+traje cacheado avental calca nada chave cavanhaque
 fala Cadeira boa é a que não reclama. Sente nesta. Ouviu? Nada.
 fala A maria-fumaça mora aqui. Domingo ela sai e deixa a roupa do varal com cheiro de infância.
 fala Meço duas vezes e corto uma. Com a língua faço ao contrário.
@@ -1399,6 +1470,7 @@ CC.W.W.W.
 C........
 .........
 morador Rosane, dos fósseis | 6b8a54 e0ac7e 6a4430
+traje cacheado xadrez botas capacete martelo oculos barba alto sardas
 fala Isto aqui já foi mar. Achei um peixe na pedra, com cara de quem perdeu o trem.
 fala Atravesse a ponte e está em Rio Negro, no Paraná. Meu café fica lá, a xícara cá.
 fala Trezentos milhões de anos. Perto disso, o seu atraso é muito educado.
@@ -1418,6 +1490,7 @@ CCCCCCCC.
 .CCCCCCC.
 ..C.C.C..
 morador Estanislau, da serraria | c4573f f0c49a b9b4ac
+traje curto jardineira calca nada martelo idoso
 fala Aqui funcionou uma serraria do tamanho de uma cidade. Tinha até cinema para o serrote.
 fala Os pinheiros altos se foram. Eu planto pinhão no bolso furado, de propósito.
 fala Museu de madeira sobre madeira. O prédio é a peça principal.
@@ -1437,6 +1510,7 @@ GWWGGWG..
 ...NGWWGG
 ..N..GGG.
 morador Ludovico, ervateiro | 5a9c54 e0ac7e 6a4430
+traje ondulado avental calca nada xicara cavanhaque baixinho
 fala Erva-mate se seca com paciência e fumaça. O casaco fica defumado de brinde.
 fala A estação era Valões. O decreto mudou ela dois quilômetros. Ninguém consultou o cachorro.
 fala O Iguaçu passa ali embaixo sem fazer barulho. É rio de boa família.
@@ -1456,6 +1530,7 @@ Y...WY..W
 .YYY.WWW.
 .........
 morador Iolanda, dos dois estados | 3f5a78 f0c49a e8e2d2
+traje rabo xadrez botas boina livro idoso brinco oculos
 fala Deste trilho para lá é Paraná, para cá é Santa Catarina. Eu durmo atravessada.
 fala Duas cidades e uma estação só. Dividimos o relógio, mas não a receita de cuca.
 fala Meu marido foi para outro estado comprar pão. Voltou em cinco minutos.
@@ -1480,6 +1555,7 @@ RRRWRRRRR
 ..RRRRR..
 .KKKKKKK.
 morador Dalva, do café coado | c4573f a86c48 6a4430
+traje coque colete saia nada xicara largo
 fala O café daqui é do cerrado. O bule é da minha avó, e quem manda é ele.
 fala Uma ferrovia acabava, outra começava. A gente vivia do cafezinho entre as duas.
 fala A estação virou prefeitura. Agora tem fila sem ter trem.
@@ -1499,6 +1575,7 @@ NNNNNNNNN
 .NNNNNNN.
 ..NNNNN..
 morador Percival, contador de causos | 5a4a44 d79c6c b9b4ac
+traje curto camisa calca boina sacola idoso baixinho
 fala Diz a lenda que um bandeirante pôs fogo na cachaça e jurou que era água. Que desperdício.
 fala É um dos menores municípios do Brasil. Fofoca aqui dá a volta e chega cansada.
 fala A estação se foi, a placa ficou. Quase todo mundo começou assim: por uma placa.
@@ -1518,6 +1595,7 @@ placa tijolo e8d0a8 9c4c30 6c2c18
 .CNNNNNNN
 CCNNNNNNN
 morador Abadia, da ladeira | c4573f 7a4c34 e8e2d2
+traje coque sueter calca nada sacola idoso brinco
 fala Eram duas estações e uma ladeira entre elas. Conheço cada pedra pelo nome feio.
 fala Teve uma criança que nasceu no meio da subida. Já chegou descansada.
 fala Eu levo a sua mala até a metade. A outra metade é de cada um.
@@ -1537,6 +1615,7 @@ CKCKCKCKC
 .KKKKKK.Y
 ..K..K...
 morador Juvenal, projecionista | 34444c e0ac7e 8a8a88
+traje repartido casaco calca boina camera cavanhaque alto
 fala O filme vinha de trem. Quando a lata atrasava, eu contava o enredo no microfone.
 fala Meu final era melhor. Teve gente que pediu a segunda sessão sem a fita.
 fala A estação virou centro cultural. O trem sempre foi, ninguém reparava.
@@ -1556,6 +1635,7 @@ placa tabuas dcd4b4 5c4c34 3c3828
 NNNNNNNNN
 ....NN...
 morador Firmino, vigia da noite | 6a7478 a86c48 b9b4ac
+traje repartido casaco calca quepe lanterna idoso oculos
 fala Está vendo aquele toco? Pois é um urutau. Está vendo aquele urutau? É um toco.
 fala Ele canta como quem lembrou de alguém. Eu canto pior e mais cedo.
 fala Vigiei esta estação doze anos. Nunca sumiu nada, só o sono.
@@ -1575,6 +1655,7 @@ placa azulejo f4f4ec 3c6c8c 24506c
 BBBBBBBBB
 ..BBBBB..
 morador Hilda, do museu ferroviário | 3f5a78 d79c6c 6a4430
+traje cacheado colete calca nada livro alto
 fala A cidade tem Pires no nome e me cobram a xícara. Toda visita, a mesma graça.
 fala A ponte de ferro veio primeiro, a cidade veio atrás. Quem faz isso é gente prática.
 fala A locomotiva do museu não anda mais. Cochicho no ouvido dela que é feriado.
@@ -1594,6 +1675,7 @@ placa rebites 6c3c2c c8d0cc fff4e4
 ..KK.KK..
 ..K...K..
 morador Lindomar, das caixas-d'água | 4c7a94 a86c48 2b2320
+traje ondulado avental botas capacete chave alto
 fala São duas caixas-d'água de ferro. Uma eu encho, a outra eu escuto.
 fala Quem ia ver Brasília nascer descia aqui e pegava ônibus. Chegavam vermelhos de poeira.
 fala Um moço esqueceu a prancheta no banco. Vai ver falta uma esquina lá na capital.
@@ -1613,6 +1695,7 @@ WWWWKWWWW
 WWWWKWWWW
 RR.RRR.RR
 morador Professora Célia | 5a6a4c e0ac7e e8e2d2
+traje rabo colete saia nada livro idoso oculos brinco alto
 fala A estação ficou longe do centro. Um prefeito não quis o barulho. Hoje faz falta a visita.
 fala Nossa placa de inauguração é enorme. Dá para ler do trem, se ele colaborar.
 fala Já fomos Bonfim. Eu corrijo com lápis azul, porque nome não é erro.
@@ -1632,6 +1715,7 @@ GGWWWWWGG
 .GGGGGGG.
 ..GGGGG..
 morador Divina, dos pequis | e0bd4c 7a4c34 6a4430
+traje cacheado avental saia cozinheiro xicara baixinho
 fala Pequi não se morde, se rói. O aviso é de graça, o espinho também.
 fala Mais de mil metros de altitude. É o ponto mais alto da linha e do meu orgulho.
 fala Daqui sai um ramal para Anápolis. O cheiro do meu tacho vai nos dois trens.
@@ -1651,6 +1735,7 @@ KRC.C.CRY
 RR.C.C.RR
 .........
 morador Anésia, sanfoneira | c4573f a86c48 b9b4ac
+traje coque camisa calca palha sanfona idoso brinco oculos
 fala A estação virou biblioteca com salão de baile. Lê-se de dia e pisa-se no pé à noite.
 fala O fole respira igual à maria-fumaça. Aprendi a tocar ouvindo uma subir.
 fala Goiânia é ali. Você já pode ir ajeitando o cabelo.
@@ -1670,6 +1755,7 @@ YYYOOOYYY
 OOWWWWWOO
 YYYYYYYYY
 morador Belchior, pintor de letras | f4efe2 d79c6c 5a3a24
+traje repartido camisa calca nada pincel barba gravata
 fala Cidade desenhada em prancheta. A curva veio depois, com o pessoal.
 fala Tem mural de frade no saguão. Fique uns minutos: a parede viaja mais do que o trem.
 fala Letra art déco não tem barriga. Eu, que pinto, tenho por ela.

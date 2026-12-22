@@ -1,6 +1,7 @@
 //! As ferrovias. Cada uma vem de um arquivo em `dados/`: estações, relevo, moradores e placas.
 //! Quilômetros, altitudes e coordenadas são reais; moradores, objetos e serviços são ficção.
 use crate::estacoes::Predio;
+use crate::figura::{Figura, Traje};
 use crate::placas::{Forma, Placa};
 use crate::vista::{Flora, Vista};
 use cpu_express::theme::Rgb;
@@ -24,7 +25,7 @@ impl Regiao {
 pub struct Parada {
     pub morador: &'static str,
     /// Roupa, pele e cabelo do morador.
-    pub cores: (Rgb, Rgb, Rgb),
+    pub quem: Figura,
     pub falas: [&'static str; 3],
     pub lembranca: &'static str,
     pub conta: &'static str,
@@ -222,6 +223,7 @@ fn ler(texto: &'static str, saida: &mut Vec<Linha>) -> Result<(), String> {
                 };
                 let [morador, tintas] = campos(pega("morador")?).ok_or_else(ruim)?;
                 let [roupa, pele, cabelo] = cores(tintas).ok_or_else(ruim)?;
+                let traje = Traje::ler(pega("traje")?).ok_or_else(ruim)?;
                 let falas = [pega("fala")?, pega("fala")?, pega("fala")?];
                 let [lembranca, conta] = campos(pega("lembranca")?).ok_or_else(ruim)?;
                 let [toldo, mercadoria] = cores(pega("banca")?).ok_or_else(ruim)?;
@@ -241,7 +243,7 @@ fn ler(texto: &'static str, saida: &mut Vec<Linha>) -> Result<(), String> {
                     placa,
                     parada: Parada {
                         morador,
-                        cores: (roupa, pele, cabelo),
+                        quem: Figura { traje, roupa, pele, cabelo },
                         falas,
                         lembranca,
                         conta,

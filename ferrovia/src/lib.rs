@@ -6,6 +6,7 @@ pub mod cena;
 pub mod comboio;
 pub mod disco;
 pub mod estacoes;
+pub mod figura;
 pub mod gente;
 pub mod historias;
 #[cfg(target_os = "linux")]

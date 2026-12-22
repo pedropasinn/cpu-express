@@ -4,7 +4,8 @@ use crate::camadas::{Fino, Olhar, passo};
 use crate::comboio::{self, Marcha};
 pub use crate::comboio::{MAQUINA, PASSO};
 use crate::estacoes::{self, Espera, PLATAFORMA};
-use crate::gente::{self, Pose};
+use crate::figura::{Figura as Pessoa, Pose};
+use crate::gente;
 use crate::historias::Quem;
 use crate::momentos::{MOMENTOS, Momento};
 use crate::mundo::{Mundo, PARADA};
@@ -604,7 +605,7 @@ impl Cena {
             let x = passo(f64::from(cam) + f64::from(a.x()) + a.chao - dist, v.esc);
             let molde = o.molde();
             alvo.peca(&molde, x - i64::from(8 * v.esc), v.trilho - 20, 24, 18, |t| {
-                gente::corpo(t, 8, 17, quem, Pose::Acena, tempo);
+                Pessoa::de(quem).mini(t, 8, 17, Pose::Acena, tempo);
             });
         }
         let dentro =
@@ -725,9 +726,11 @@ impl Cena {
                 match a.quem {
                     Figura::Quem(q) => {
                         let pose = if a.chegou() { Pose::Acena } else { Pose::Anda };
-                        gente::corpo(&mut t2, x, base, q, pose, o.tempo);
+                        Pessoa::de(q).mini(&mut t2, x, base, pose, o.tempo);
                     }
-                    Figura::Gente(k) => gente::passageiro(&mut t2, x, base, k, o.tempo),
+                    Figura::Gente(k) => {
+                        Pessoa::qualquer(k).mini(&mut t2, x, base, Pose::Anda, o.tempo + k as f32 * 0.13)
+                    }
                     Figura::Carga(e) => gente::carrinho(&mut t2, x, base, e, o.tempo),
                 }
             }

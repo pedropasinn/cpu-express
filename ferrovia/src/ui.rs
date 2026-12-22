@@ -2,6 +2,7 @@
 use crate::atlas;
 use crate::cena::Vista;
 use crate::comboio;
+use crate::figura::{Figura, Pose};
 use crate::gente;
 use crate::historias::{MAQUINAS, Maquina, PESSOAS, Quem};
 use crate::jogo::{Aba, Jogo, PAINEL_H, PAINEL_W};
@@ -228,11 +229,9 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
         escolha(p, x, w, on, k);
         let meio = x + w / 2;
         let cor = if let Some(q) = l.quem {
-            gente::torso(p.c, meio - 19, PISO, q);
-            let alto = if q == Quem::Nono { 18 } else { 22 };
-            let pula = i32::from(on && (j.cena.tempo * 3.0).sin() > 0.3);
-            rosto(p.c, meio - 20, PISO - alto - 26 - pula, q, 2);
-            gente::bagagem(p.c, meio + 9, PISO, q);
+            let pose = if on { Pose::Acena } else { Pose::Parado };
+            let dx = if q == Quem::Teo { 6 } else { 0 };
+            Figura::de(q).inteira(p.c, meio - dx, PISO, pose, j.cena.tempo);
             if m.reservado(q) {
                 p.c.rect(meio + 10, PISO - 46, 13, 8, 0xfaf4e2);
                 p.c.rect(meio + 12, PISO - 43, 9, 1, 0x5a8a54);
@@ -240,7 +239,7 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
             }
             p.t.orange
         } else {
-            gente::grupo(p.c, meio, PISO, l);
+            gente::grupo(p.c, meio, PISO, w, l, j.cena.tempo);
             if cabe { p.t.fg } else { p.leve }
         };
         let cols = ((w - 2) / 6) as usize;
@@ -263,7 +262,10 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
         let on = k == cur;
         escolha(p, x, w, on, k);
         match i {
-            0 => gente::morador(p.c, x + 14, PISO, par.cores, on && j.conversa),
+            0 => {
+                let pose = if on && j.conversa { Pose::Fala } else { Pose::Parado };
+                par.quem.inteira(p.c, x + w / 2 - 3, PISO, pose, j.cena.tempo);
+            }
             1 => gente::banca(p.c, x + 4, PISO, par.banca, !nova),
             _ => {
                 let bate = if on { ((j.cena.tempo * 5.0).sin() * 1.4) as i32 } else { 0 };
@@ -641,7 +643,7 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
         let pula = ((j.cena.tempo * 3.0 + i as f32).sin() * 1.5) as i32;
         let lado =
             m.esperando().take_while(|x| x.0 != q).filter(|x| x.0.pessoa().capitulos[x.1].de == i).count() as i32;
-        rosto(p.c, xs(i) - 6 + lado * 14, (ys(i) - 20 + pula).max(119), q, 1);
+        rosto(p.c, xs(i) - 6 + lado * 14, (ys(i) - 20 + pula).max(119), q);
     }
     let y = 211;
     p.c.rect(8, y - 3, PAINEL_W - 16, 1, p.t.lifted);
@@ -687,7 +689,7 @@ fn pessoas(j: &Jogo, p: &mut Pincel) {
         let y = 20 + i as i32 * 46;
         let k = m.capitulos[i];
         p.cartao(6, y, 136, 42, i == cur);
-        rosto(p.c, 12, y + 7, g.quem, 2);
+        Figura::de(g.quem).retrato(p.c, 12, y + 7, 1, j.cena.tempo);
         p.c.text(44, y + 8, g.nome, p.t.fg);
         for q in 0..4 {
             let cor = if q < i32::from(k) { p.t.accent } else { p.t.bg };
@@ -757,7 +759,7 @@ fn carta(j: &Jogo, q: Quem, k: usize, p: &mut Pincel) {
     p.c.window(x + 6, y + 6, w - 12, FOTO, |c| j.cena.postal(c, w - 12, FOTO, &j.mundo, cap.para));
     p.c.frame(x + 6, y + 6, w - 12, FOTO, 0xd9c79a);
     let (y, h) = (y + FOTO, h - FOTO);
-    rosto(p.c, x + 14, y + 16, q, 4);
+    Figura::de(q).retrato(p.c, x + 14, y + 16, 2, j.cena.tempo);
     p.c.text(x + 76, y + 14, g.nome, n.ink);
     p.c.text_right(x + w - 14, y + 14, casa(cap.para).nome, n.brown);
     p.c.paragraph(x + 76, y + 30, w - 90, cap.chegada, n.ink);
@@ -767,7 +769,8 @@ fn carta(j: &Jogo, q: Quem, k: usize, p: &mut Pincel) {
 }
 
 /// Retratos de 13×14, desenhados para o jogo. `k` é o tamanho do pixel.
-pub fn rosto(c: &mut Canvas, x: i32, y: i32, q: Quem, k: i32) {
+/// Alfinete do mapa: só o rosto, em 13×14.
+fn rosto(c: &mut Canvas, x: i32, y: i32, q: Quem) {
     #[rustfmt::skip]
     let (arte, cabelo, pele, roupa): ([&str; 14], Rgb, Rgb, Rgb) = match q {
         Quem::Cida => ([
@@ -805,7 +808,7 @@ pub fn rosto(c: &mut Canvas, x: i32, y: i32, q: Quem, k: i32) {
                 b'G' => 0xd98fb0,
                 _ => continue,
             };
-            c.rect(x + i as i32 * k, y + j as i32 * k, k, k, cor);
+            c.set(x + i as i32, y + j as i32, cor);
         }
     }
 }

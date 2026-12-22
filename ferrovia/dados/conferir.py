@@ -6,6 +6,8 @@ pega = lambda t: set(re.search(t + r": (.+)", F).group(1).split())
 PREDIOS, PLACAS = pega("Prédios"), pega("Placas")
 VISTAS = {"brasil": pega("Vistas do Brasil"), "europa": pega("Vistas da Europa"), "eua": pega("Vistas dos Estados Unidos")}
 LETRAS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?()'\"-/%áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇäëïöüÄËÏÖÜèìòùÈÌÒÙîûñÑ")
+LISTAS = [pega(x) for x in ("Cortes", "Roupas", "Baixos", "Chapéus", "Objetos")]
+DETALHES = pega("Detalhes")
 erros, ids, nomes, lemb = [], set(), {}, set()
 
 def confere(arq):
@@ -15,7 +17,7 @@ def confere(arq):
     e = lambda i, m: erros.append(f"{arq}:{i}: {m}")
     def fecha(i):
         if est is not None:
-            for c in ("predio", "placa", "morador", "lembranca", "banca"):
+            for c in ("predio", "placa", "morador", "traje", "lembranca", "banca"):
                 if c not in est: e(i, f"{est['nome']}: falta {c}")
             if est.get("fala", 0) != 3: e(i, f"{est['nome']}: precisa de 3 falas")
     def texto(i, s, n, o):
@@ -60,6 +62,14 @@ def confere(arq):
                 if k >= len(ls) or not re.fullmatch(r"[.WKNOGBbCYRPp]{9}", ls[k][1]): e(i, "emblema precisa de 9 linhas de 9 caracteres"); break
                 k += 1
         elif cab == "morador": est["morador"] = 1; texto(i, c[0], 28, "morador"); cores(i, c[1].split() if len(c) > 1 else [], 3)
+        elif cab == "traje":
+            est["traje"] = 1; v = r.split()
+            if len(v) < 5: e(i, "traje precisa de 5 palavras, mais os detalhes")
+            for p, lista in zip(v, LISTAS):
+                if p not in lista: e(i, f"traje: {p} não existe nessa posição")
+            for p in v[5:]:
+                if p not in DETALHES: e(i, f"traje: detalhe {p} não existe")
+            if v[1:2] == ["vestido"] and v[2] not in ("saia", "saialonga"): e(i, "vestido pede saia ou saialonga")
         elif cab == "fala": est["fala"] = est.get("fala", 0) + 1; texto(i, r, 95, "fala")
         elif cab == "lembranca":
             est["lembranca"] = 1; texto(i, c[0], 24, "lembrança"); texto(i, c[1] if len(c) > 1 else "", 75, "conto da lembrança")

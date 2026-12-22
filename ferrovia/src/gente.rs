@@ -1,4 +1,5 @@
-//! Pessoas em três tamanhos: na plataforma da faixa, na janela do vagão e na plataforma do painel.
+//! Quem viaja junto, o que espera na plataforma e quem aparece na janela do vagão.
+use crate::figura::{Baixo, Chapeu, Corte, Figura, Objeto, Pose, Roupa, Traje};
 use crate::historias::Quem;
 use crate::paisagem::Tela;
 use crate::trem::{Especie, Lote};
@@ -7,83 +8,10 @@ use cpu_express::rng::hash;
 use cpu_express::theme::{Rgb, mix};
 
 const TINTA: Rgb = 0x263738;
-const PELE: [Rgb; 4] = [0xf0c49a, 0xd79c6c, 0xa86c48, 0x7a4c34];
-const CABELO: [Rgb; 4] = [0x2b2320, 0x6a4430, 0xb9b4ac, 0xc98a4a];
-const ROUPA: [Rgb; 6] = [0xc4573f, 0x3f7f8c, 0xe0a94c, 0x6b8a54, 0x8a5f94, 0xd9c8a4];
-
-/// Roupa, pele e cabelo, as mesmas em todo lugar: é por elas que se reconhece alguém de longe.
-pub fn cores(q: Quem) -> (Rgb, Rgb, Rgb) {
-    match q {
-        Quem::Cida => (0xa8649c, 0xb67a52, 0xd8d3c8),
-        Quem::Anselmo => (0x3f66a0, 0xe0ac7e, 0xf0eadc),
-        Quem::Teo => (0x4f8a62, 0x8a5636, 0x2b2320),
-        Quem::Lia => (0x76b066, 0xf0c49a, 0xb4532e),
-        Quem::Nono => (0xe8923e, 0xd79c6c, 0x5a3a24),
-    }
-}
-
-fn chapeu(q: Quem) -> Option<Rgb> {
-    match q {
-        Quem::Anselmo => Some(0x2f4c7c),
-        Quem::Lia => Some(0xf2c94e),
-        _ => None,
-    }
-}
-
-#[derive(Clone, Copy, PartialEq)]
-pub enum Pose {
-    Parado,
-    Anda,
-    Acena,
-}
-
-/// Corpo inteiro de 11 pixels, para a faixa. `t` é o relógio de quem anda ou acena.
-pub fn corpo(p: &mut Tela, x: i32, base: i32, q: Quem, pose: Pose, t: f32) {
-    let (roupa, pele, cabelo) = cores(q);
-    let baixo = if q == Quem::Nono { 2 } else { 0 };
-    let topo = base - 11 + baixo;
-    let passo = pose == Pose::Anda && (t * 7.0) as i32 % 2 == 0;
-    let (a, b) = if passo { (0, 3) } else { (1, 2) };
-    p.r(x + a, base - 3, 1, 3, 0x3c4a54);
-    p.r(x + b, base - 3, 1, 3, 0x2c3840);
-    p.r(x, topo + 4, 4, base - 3 - topo - 4, roupa);
-    p.r(x + 3, topo + 4, 1, base - 3 - topo - 4, mix(roupa, 0x20303c, 0.3));
-    p.r(x, topo + 1, 4, 3, pele);
-    p.r(x, topo, 4, 1, cabelo);
-    p.r(x, topo + 1, 1, 2, cabelo);
-    if let Some(c) = chapeu(q) {
-        p.r(x - 1, topo, 6, 1, c);
-        p.r(x, topo - 1, 4, 1, c);
-    }
-    match q {
-        Quem::Cida => {
-            // Coque e a sacola de livros
-            p.r(x - 1, topo, 2, 2, cabelo);
-            p.r(x - 3, base - 5, 3, 3, 0xd9b04c);
-        }
-        Quem::Teo => {
-            // Contrabaixo nas costas, mais alto do que ele
-            p.r(x - 3, base - 8, 3, 3, 0xb0603c);
-            p.r(x - 4, base - 5, 5, 4, 0xb0603c);
-            p.r(x - 4, base - 2, 5, 1, 0x7a3f28);
-            p.r(x - 2, base - 15, 1, 8, 0x5a3424);
-            p.r(x - 3, base - 15, 3, 1, 0x5a3424);
-        }
-        Quem::Lia => p.r(x - 2, topo + 4, 2, 4, 0x8a5a3c),
-        Quem::Anselmo => p.r(x + 5, base - 5, 2, 3, 0xffd27a),
-        // O mapa aberto, maior do que os braços
-        Quem::Nono => p.r(x + 2, topo + 5, 5, 3, 0xfaf4e2),
-    }
-    if pose == Pose::Acena {
-        let alto = if (t * 5.0) as i32 % 2 == 0 { 2 } else { 0 };
-        p.r(x + 4, topo + 3, 1, 2, roupa);
-        p.r(x + 5, topo + 1 - alto / 2, 1, 2, pele);
-    }
-}
 
 /// Meio corpo numa janela só para a pessoa. `x`,`y` é o canto de um vidro de 11×8.
 pub fn busto(p: &mut Tela, x: i32, y: i32, q: Quem, t: f32) {
-    let (roupa, pele, cabelo) = cores(q);
+    let Figura { roupa, pele, cabelo, .. } = Figura::de(q);
     let vidro = if p.escuro() { 0xffd98a } else { 0xbfe0e2 };
     p.r(x - 1, y - 1, 13, 10, 0xf5e6c0);
     let mut acende = |x0: i32, y0: i32, w: i32, h: i32, c: Rgb| {
@@ -130,104 +58,208 @@ impl Bloco<'_> {
     fn r(&mut self, x: i32, alto: i32, w: i32, h: i32, c: Rgb) {
         self.c.rect(self.x + x * 2, self.y - alto * 2, w * 2, h * 2, c);
     }
+    /// Um pixel de cada vez, na mesma posição de um bloco.
+    fn f(&mut self, x: i32, alto: i32, w: i32, h: i32, c: Rgb) {
+        self.c.rect(self.x + x, self.y - alto, w, h, c);
+    }
     fn barril(&mut self, x: i32, y: i32, c: Rgb) {
-        self.r(x, y + 9, 7, 9, c);
-        self.r(x, y + 9, 1, 9, mix(c, 0xffffff, 0.3));
-        self.r(x + 6, y + 9, 1, 9, mix(c, TINTA, 0.4));
-        self.r(x, y + 7, 7, 1, mix(c, TINTA, 0.45));
-        self.r(x, y + 3, 7, 1, mix(c, TINTA, 0.45));
-        self.r(x + 1, y + 10, 5, 1, mix(c, 0xffffff, 0.45));
+        let (x, y) = (x * 2, y * 2);
+        for k in 0..19 {
+            // Bojo no meio, aduelas e a luz da esquerda
+            let m = [1, 1, 0, 0][(k.min(18 - k) / 2).min(3) as usize];
+            self.f(x + m, y + 19 - k, 15 - 2 * m, 1, c);
+            self.f(x + m, y + 19 - k, 1, 1, mix(c, TINTA, 0.55));
+            self.f(x + m + 1, y + 19 - k, 2, 1, mix(c, 0xffffff, 0.32));
+            self.f(x + 11 - m, y + 19 - k, 3, 1, mix(c, TINTA, 0.28));
+            self.f(x + 14 - m, y + 19 - k, 1, 1, mix(c, TINTA, 0.6));
+            for a in [5, 9] {
+                self.f(x + a, y + 19 - k, 1, 1, mix(c, TINTA, 0.14));
+            }
+        }
+        for k in [16, 5] {
+            self.f(x + 1, y + k, 13, 2, mix(c, TINTA, 0.55));
+            self.f(x + 2, y + k, 3, 1, 0xb8c0c0);
+        }
+        self.f(x + 1, y + 20, 13, 1, mix(c, TINTA, 0.55));
+        self.f(x + 2, y + 19, 11, 1, mix(c, 0xffffff, 0.45));
+        self.f(x + 1, y + 1, 13, 1, mix(c, TINTA, 0.6));
     }
     fn caixa(&mut self, x: i32, y: i32, topo: Option<Rgb>) {
-        let c = 0xc8945c;
-        self.r(x, y + 7, 9, 7, c);
-        for k in [6, 3] {
-            self.r(x, y + k, 9, 1, 0x9c6c44);
+        let (x, y) = (x * 2, y * 2);
+        let (c, e) = (0xc8945c, 0x7c5436);
+        self.f(x, y + 15, 19, 15, e);
+        for k in 0..3 {
+            self.f(x + 1, y + 14 - k * 5, 17, 4, c);
+            self.f(x + 1, y + 14 - k * 5, 17, 1, 0xe4b880);
+            self.f(x + 4 + k * 3, y + 12 - k * 5, 5, 1, 0xb07c48);
         }
-        self.r(x, y + 7, 1, 7, 0xe0b47c);
-        self.r(x + 8, y + 7, 1, 7, 0x8f6446);
+        for dx in [1, 15] {
+            self.f(x + dx, y + 14, 3, 13, 0xd8a870);
+            self.f(x + dx + 2, y + 14, 1, 13, 0xa8764a);
+            for k in [13, 8, 3] {
+                self.f(x + dx + 1, y + k, 1, 1, 0x4a4a50);
+            }
+        }
         if let Some(t) = topo {
-            for k in 0..4 {
-                self.r(x + 1 + k * 2, y + 8 + k % 2, 2, 2, if k % 2 == 0 { t } else { mix(t, 0xffffff, 0.3) });
+            for k in 0..5 {
+                let a = 16 + k % 2;
+                self.f(x + 2 + k * 3, y + a + 2, 4, 4, mix(t, TINTA, 0.35));
+                self.f(x + 2 + k * 3, y + a + 2, 3, 3, t);
+                self.f(x + 2 + k * 3, y + a + 2, 1, 1, mix(t, 0xffffff, 0.55));
             }
         }
     }
     fn saco(&mut self, x: i32, y: i32, c: Rgb) {
-        self.r(x + 1, y + 7, 6, 1, c);
-        self.r(x, y + 6, 8, 6, c);
-        self.r(x, y + 6, 1, 5, mix(c, 0xffffff, 0.35));
-        self.r(x + 7, y + 6, 1, 6, mix(c, TINTA, 0.35));
-        self.r(x + 3, y + 8, 2, 1, 0xc4573f);
+        let (x, y) = (x * 2, y * 2);
+        let e = mix(c, TINTA, 0.5);
+        for (k, m) in [5, 4, 5, 3, 2, 1, 1, 0, 0, 0, 0, 0, 1].into_iter().enumerate() {
+            let a = y + 15 - k as i32;
+            self.f(x + m, a, 17 - 2 * m, 1, c);
+            self.f(x + m, a, 1, 1, e);
+            self.f(x + m + 1, a, 1, 1, mix(c, 0xffffff, 0.45));
+            self.f(x + 14 - m, a, 2, 1, mix(c, TINTA, 0.22));
+            self.f(x + 16 - m, a, 1, 1, e);
+        }
+        self.f(x + 5, y + 14, 7, 1, 0xc4573f);
+        self.f(x + 1, y + 2, 15, 1, e);
+        self.f(x + 5, y + 9, 1, 4, mix(c, TINTA, 0.18));
+        self.f(x + 9, y + 8, 4, 3, mix(c, TINTA, 0.16));
     }
 }
 
-fn anonimo(b: &mut Bloco, x: i32, h: u64, nome: &str, k: i32) {
-    let mut roupa = ROUPA[(h >> 8) as usize % 6];
-    let pele = PELE[(h >> 14) as usize % 4];
-    let mut cabelo = CABELO[(h >> 18) as usize % 4];
-    let alto = 15 + (h >> 22) as i32 % 3;
+/// Gente que viaja junta se veste de acordo.
+fn do_grupo(nome: &str, k: i32, s: i64) -> Figura {
+    let mut f = Figura::qualquer(s * 13 + i64::from(k));
+    let h = hash(s + i64::from(k), 811);
+    let t = &mut f.traje;
+    let sorteia = |v: &[&'static str]| v[(h >> 7) as usize % v.len()];
+    let mut veste = |s: &str, objeto: Objeto| {
+        let novo = Traje::ler(&format!("{} {s} nada", ["curto", "longo", "cacheado", "rabo"][(h >> 12) as usize % 4]));
+        if let Some(n) = novo {
+            (t.roupa, t.baixo, t.chapeu, t.objeto) = (n.roupa, n.baixo, n.chapeu, objeto);
+            t.mais.cachecol = false;
+        }
+    };
+    let par = |v: [Objeto; 3]| v[(k as usize + s.unsigned_abs() as usize) % 3];
+    use Objeto as O;
     match nome {
-        "um time de futsal" => roupa = 0x3f66a0,
-        "um coral" => roupa = 0x8c3f4c,
-        "ferroviários de folga" => roupa = 0x4c6a94,
-        "enfermeiras do plantão" | "padeiros" => roupa = 0xf4efe2,
-        "uma excursão de avós" => cabelo = 0xe4dfd4,
-        "recém-casados" => roupa = if k % 2 == 0 { 0xfaf6ec } else { 0x2c3440 },
-        _ => {}
-    }
-    b.r(x + 1, 5, 2, 5, 0x34444c);
-    b.r(x + 4, 5, 2, 5, 0x2a383f);
-    b.r(x, alto - 4, 7, alto - 9, roupa);
-    b.r(x + 6, alto - 4, 1, alto - 9, mix(roupa, TINTA, 0.35));
-    b.r(x + 1, alto, 5, 4, pele);
-    b.r(x + 1, alto + 1, 5, 2, cabelo);
-    b.r(x + 1, alto - 1, 1, 2, cabelo);
-    b.r(x + 3, alto - 2, 1, 1, TINTA);
-    b.r(x + 5, alto - 2, 1, 1, TINTA);
-    match nome {
-        "estudantes" | "trilheiros" => b.r(x - 2, alto - 4, 2, 6, 0xd98a48),
+        "estudantes" => {
+            veste(
+                sorteia(&["sueter calca nada", "camiseta bermuda bone", "camisa saia nada"]),
+                par([O::Livro, O::Sacola, O::Livro]),
+            );
+            f.roupa = [0x3f66a0, 0xc4573f, 0x4f8a72][k as usize % 3];
+        }
+        "um time de futsal" => {
+            veste("listrada bermuda nada", if k == 0 { O::Bola } else { O::Nada });
+            f.roupa = 0x3f66a0;
+        }
+        "um coral" => {
+            veste("uniforme saialonga nada", O::Livro);
+            t.mais.crianca = false;
+            t.roupa = Roupa::Sueter;
+            f.roupa = 0x9c3f50;
+        }
+        "ferroviários de folga" => {
+            veste(
+                sorteia(&["uniforme calca quepe", "jardineira botas bone", "colete calca quepe"]),
+                par([O::Lanterna, O::Mala, O::Jornal]),
+            );
+            t.mais.crianca = false;
+            f.roupa = 0x4c6a94;
+        }
+        "vigias" => {
+            veste("uniforme calca quepe", par([O::Lanterna, O::Xicara, O::Lanterna]));
+            t.mais.crianca = false;
+            f.roupa = 0x46567c;
+        }
+        "enfermeiras do plantão" => {
+            veste(sorteia(&["jaleco saia nada", "jaleco calca nada"]), par([O::Xicara, O::Sacola, O::Nada]));
+            t.corte = [Corte::Coque, Corte::Rabo, Corte::Chanel, Corte::Cacheado][k as usize % 4];
+            (t.mais.crianca, t.mais.barba, t.mais.bigode) = (false, false, false);
+            f.roupa = 0x7cb4b8;
+        }
+        "padeiros" => {
+            veste("avental calca cozinheiro", par([O::Pao, O::Cesto, O::Pao]));
+            t.mais.crianca = false;
+            f.roupa = 0xf2ece0;
+        }
+        "músicos da noite" => {
+            veste(
+                sorteia(&["paleto calca feltro", "colete calca nada", "casaco calca boina"]),
+                par([O::Violao, O::Sanfona, O::Mala]),
+            );
+            t.mais.crianca = false;
+        }
+        "uma excursão de avós" => {
+            t.mais.idoso = true;
+            t.mais.crianca = false;
+            t.objeto = par([O::Bengala, O::Sacola, O::Flores]);
+            f.cabelo = [0xe4dfd4, 0xc8c4bc, 0xf0ece4][k as usize % 3];
+        }
+        "famílias" => {
+            t.mais.crianca = k % 3 == 2;
+            t.mais.alto = k == 0;
+            t.objeto = [O::Mala, O::Cesto, O::Bola, O::Sacola][k as usize % 4];
+        }
+        "recém-casados" => {
+            (t.mais.crianca, t.mais.idoso, t.mais.cachecol) = (false, false, false);
+            t.chapeu = Chapeu::Nada;
+            if k % 2 == 0 {
+                (t.corte, t.roupa, t.baixo, t.objeto) = (Corte::Coque, Roupa::Vestido, Baixo::SaiaLonga, O::Flores);
+                (t.mais.barba, t.mais.bigode, t.mais.brinco) = (false, false, true);
+                f.roupa = 0xf8f4ec;
+            } else {
+                (t.corte, t.roupa, t.baixo, t.objeto) = (Corte::Repartido, Roupa::Paleto, Baixo::Calca, O::Mala);
+                f.roupa = 0x3a4658;
+            }
+        }
         "turistas" | "fotógrafos" => {
-            b.r(x + 2, alto - 6, 3, 2, TINTA);
-            b.r(x + 3, alto - 6, 1, 1, 0x9cc8d8);
-            b.r(x, alto + 1, 7, 1, 0xe8d49a);
+            veste(
+                sorteia(&["camiseta bermuda palha", "camisa bermuda bone", "listrada saia palha"]),
+                par([O::Camera, O::Mapa, O::Camera]),
+            );
+            if nome == "fotógrafos" {
+                t.objeto = O::Camera;
+            }
         }
         "observadores de aves" => {
-            b.r(x + 2, alto - 2, 5, 1, TINTA);
-            b.r(x, alto + 1, 7, 1, 0x6b8a54);
+            veste(sorteia(&["colete botas palha", "xadrez botas feltro", "casaco calca bone"]), O::Binoculo);
+            f.roupa = [0x6b8a54, 0x8a7a4c, 0x4f7a72][k as usize % 3];
         }
-        "padeiros" => b.r(x + 1, alto + 3, 5, 2, 0xffffff),
-        "enfermeiras do plantão" => b.r(x + 3, alto - 6, 1, 3, 0xc4573f),
-        "ferroviários de folga" | "vigias" => b.r(x, alto + 1, 7, 1, 0x2f4c7c),
-        "músicos da noite" => {
-            b.r(x + 7, 8, 3, 7, 0x5a3424);
-            b.r(x + 8, 11, 1, 4, 0x5a3424);
-        }
-        "recém-casados" if k % 2 == 0 => {
-            b.r(x - 1, 7, 9, 5, 0xfaf6ec);
-            b.r(x, alto - 6, 3, 2, 0xe08a9c);
+        "trilheiros" => {
+            veste(
+                sorteia(&["xadrez botas gorro", "casaco bermuda bone", "camiseta botas nada"]),
+                par([O::Bengala, O::Sacola, O::Bengala]),
+            );
         }
         "feirantes" => {
-            b.r(x + 7, 6, 5, 4, 0xb58258);
-            b.r(x + 7, 7, 5, 1, 0x8fb858);
+            veste(sorteia(&["avental calca palha", "avental saia lenco", "xadrez botas palha"]), O::Cesto);
+            t.mais.crianca = false;
         }
-        "um time de futsal" if k == 0 => {
-            b.r(x + 8, 3, 3, 3, 0xf4efe2);
-            b.r(x + 9, 2, 1, 1, TINTA);
-        }
-        _ if h >> 26 & 1 == 1 => b.r(x + 7, 4, 4, 4, 0x8f6446),
         _ => {}
     }
+    if matches!(t.baixo, Baixo::Saia | Baixo::SaiaLonga) {
+        (t.mais.barba, t.mais.bigode, t.mais.cavanhaque) = (false, false, false);
+        if matches!(t.corte, Corte::Curto | Corte::Careca | Corte::Espetado) {
+            t.corte = Corte::Ondulado;
+        }
+    }
+    f
 }
 
-/// O grupo ou a carga de uma oferta, de pé na plataforma. `x` é o centro; altura de uns 40 pixels.
-pub fn grupo(c: &mut Canvas, x: i32, base: i32, l: &Lote) {
+/// O grupo ou a carga de uma oferta, de pé na plataforma. `x` é o centro da vaga de largura `w`.
+pub fn grupo(c: &mut Canvas, x: i32, base: i32, w: i32, l: &Lote, t: f32) {
     let nome = l.nome.as_str();
     let s = nome.bytes().fold(7i64, |a, b| a * 31 + i64::from(b)) + l.destino as i64;
     if l.especie.gente() {
-        let n = if nome == "recém-casados" { 2 } else { (l.quantos as i32 / 5).clamp(2, 4) };
-        let mut b = Bloco { c, x: x - n * 9 - 1, y: base };
+        let cabem = ((w - 6) / 22).clamp(1, 4);
+        let n = if nome == "recém-casados" { 2 } else { (l.quantos as i32 / 5).clamp(2, 4) }.min(cabem);
+        let passo = (w - 24) / n.max(2);
+        let passo = passo.min(27);
         for k in 0..n {
-            anonimo(&mut b, k * 9 + 1, hash(s + i64::from(k), 811), nome, k);
+            let meio = x - (n - 1) * passo / 2 + k * passo - 2;
+            do_grupo(nome, k, s).inteira(c, meio, base - (k & 1), Pose::Parado, t + k as f32 * 1.3);
         }
         return;
     }
@@ -253,9 +285,22 @@ pub fn grupo(c: &mut Canvas, x: i32, base: i32, l: &Lote) {
                 "areia" => 0xd9c08a,
                 _ => 0x9a958a,
             };
-            for k in 0..11 {
-                b.r(k, k + 1, 22 - k * 2, 1, if k % 3 == 0 { mix(cor, TINTA, 0.18) } else { cor });
-                b.r(k, k + 1, 2, 1, mix(cor, 0xffffff, 0.35));
+            // Monte com encosta em sombra e grãos soltos
+            for k in 0..24 {
+                let m = 23 - k + (24 - k) / 6 - i32::from(k > 20);
+                let h = (hash(i64::from(k), 53) % 3) as i32;
+                let (e, w) = (22 - m + h / 2, 2 * m + 1 - h);
+                b.f(e, k + 1, w, 1, cor);
+                b.f(e, k + 1, (w / 6).max(1), 1, mix(cor, 0xffffff, 0.35));
+                b.f(e + w * 6 / 10, k + 1, w - w * 6 / 10, 1, mix(cor, TINTA, 0.16));
+                b.f(e + w - 1, k + 1, 1, 1, mix(cor, TINTA, 0.4));
+            }
+            for i in 0..44 {
+                let h = hash(i, 71);
+                let alto = 2 + (h % 18) as i32;
+                let dx = (h >> 8) as i32 % (2 * (20 - alto) + 5) - (20 - alto) - 2;
+                let c = if h >> 20 & 1 == 0 { mix(cor, TINTA, 0.28) } else { mix(cor, 0xffffff, 0.4) };
+                b.f(22 + dx, alto, 1 + (h >> 24 & 1) as i32, 1, c);
             }
         }
         (Especie::Malote, "jornais" | "revistas") => {
@@ -281,28 +326,60 @@ pub fn grupo(c: &mut Canvas, x: i32, base: i32, l: &Lote) {
             b.saco(5, 7, cor);
         }
         (_, "bicicletas") => {
-            for (dx, cor) in [(0, 0xc4573f), (9, 0x3f7f8c)] {
-                for r in [dx, dx + 8] {
-                    b.r(r + 1, 6, 3, 1, TINTA);
-                    b.r(r + 1, 1, 3, 1, TINTA);
-                    b.r(r, 5, 1, 4, TINTA);
-                    b.r(r + 4, 5, 1, 4, TINTA);
+            for (dx, cor) in [(0, 0xc4573f), (20, 0x3f7f8c)] {
+                for rx in [dx + 5, dx + 20] {
+                    for a in 0..32 {
+                        let g = a as f32 * std::f32::consts::TAU / 32.0;
+                        let (x, y) = ((g.cos() * 5.2).round() as i32, (g.sin() * 5.2).round() as i32);
+                        b.f(rx + x, 7 + y, 1, 1, TINTA);
+                    }
+                    b.f(rx - 4, 7, 9, 1, 0x8a949a);
+                    b.f(rx, 11, 1, 9, 0x8a949a);
+                    b.f(rx, 7, 1, 1, 0xe8ecec);
                 }
-                b.r(dx + 2, 8, 8, 1, cor);
-                b.r(dx + 3, 7, 1, 4, cor);
-                b.r(dx + 6, 5, 1, 2, cor);
-                b.r(dx + 2, 10, 3, 1, TINTA);
-                b.r(dx + 9, 11, 1, 4, cor);
-                b.r(dx + 9, 11, 3, 1, TINTA);
+                let (x0, y0) = (b.x + dx, b.y);
+                for ((ax, ay), (bx, by)) in [
+                    ((5, 7), (9, 15)),
+                    ((9, 15), (18, 15)),
+                    ((9, 15), (12, 7)),
+                    ((12, 7), (18, 15)),
+                    ((5, 7), (12, 7)),
+                    ((20, 7), (17, 18)),
+                ] {
+                    b.c.line(x0 + ax, y0 - ay, x0 + bx, y0 - by, cor);
+                }
+                b.f(dx + 6, 18, 6, 2, 0x4a342c);
+                b.f(dx + 9, 17, 1, 2, 0x8a949a);
+                b.f(dx + 16, 20, 5, 1, TINTA);
+                b.f(dx + 20, 19, 1, 2, TINTA);
             }
         }
         (_, "cerâmica") => {
-            for (dx, h, cor) in [(0, 12, 0xb8674c), (8, 9, 0x4c7a94), (15, 13, 0xd9a86c)] {
-                b.r(dx + 1, h, 5, 1, cor);
-                b.r(dx + 2, h - 1, 3, 2, mix(cor, TINTA, 0.2));
-                b.r(dx, h - 3, 7, h - 4, cor);
-                b.r(dx + 1, 1, 5, 1, cor);
-                b.r(dx, h / 2, 7, 1, 0xf4ecd6);
+            for (dx, alto, cor) in [(0, 24, 0xb8674c), (16, 18, 0x4c7a94), (30, 26, 0xd9a86c)] {
+                for k in 0..alto {
+                    // Boca, gargalo, bojo e pé
+                    let p = k * 100 / alto;
+                    let m = match p {
+                        0..=7 => 4,
+                        8..=18 => 2,
+                        19..=29 => 4,
+                        30..=39 => 6,
+                        40..=69 => 7,
+                        70..=84 => 6,
+                        85..=94 => 4,
+                        _ => 5,
+                    };
+                    let faixa = matches!(p, 44..=49 | 60..=65);
+                    let c = if faixa { 0xf4ecd6 } else { cor };
+                    b.f(dx + 7 - m, alto - k, 2 * m + 1, 1, c);
+                    b.f(dx + 7 - m, alto - k, 1, 1, mix(cor, TINTA, 0.5));
+                    b.f(dx + 8 - m, alto - k, 2, 1, mix(c, 0xffffff, 0.35));
+                    b.f(dx + 5 + m, alto - k, 2, 1, mix(c, TINTA, 0.25));
+                    b.f(dx + 7 + m, alto - k, 1, 1, mix(cor, TINTA, 0.55));
+                }
+                for k in 0..4 {
+                    b.f(dx + 2 + k * 3, alto * 47 / 100, 2, 2, mix(cor, 0xc4573f, 0.5));
+                }
             }
         }
         _ => {
@@ -319,88 +396,16 @@ pub fn grupo(c: &mut Canvas, x: i32, base: i32, l: &Lote) {
     }
 }
 
-/// O que cada um carrega, ao lado do retrato grande.
-pub fn bagagem(c: &mut Canvas, x: i32, base: i32, q: Quem) {
-    let mut b = Bloco { c, x, y: base };
-    match q {
-        Quem::Teo => {
-            b.r(3, 27, 3, 2, 0x4a2c24);
-            b.r(4, 26, 1, 12, 0x4a2c24);
-            b.r(1, 16, 7, 6, 0xb0603c);
-            b.r(2, 11, 5, 2, 0xb0603c);
-            b.r(0, 9, 9, 8, 0xb0603c);
-            b.r(8, 9, 1, 8, 0x7a3f28);
-            b.r(4, 15, 1, 11, 0xe8d8b0);
-            b.r(4, 1, 1, 1, TINTA);
-        }
-        Quem::Cida => {
-            b.r(0, 7, 8, 7, 0xd9b04c);
-            b.r(2, 9, 1, 2, 0xa8843c);
-            b.r(5, 9, 1, 2, 0xa8843c);
-            b.r(3, 9, 2, 2, 0xc4573f);
-        }
-        Quem::Anselmo => {
-            b.r(1, 8, 5, 7, 0x34444c);
-            b.r(2, 7, 3, 4, 0xffd27a);
-            b.r(2, 10, 3, 1, 0x34444c);
-        }
-        Quem::Lia => {
-            b.r(0, 5, 8, 5, 0x8a5a3c);
-            b.r(1, 8, 1, 3, 0x5a8a54);
-            b.r(3, 10, 1, 5, 0x5a8a54);
-            b.r(3, 11, 2, 2, 0xd98fb0);
-            b.r(6, 7, 1, 2, 0x5a8a54);
-        }
-        Quem::Nono => {
-            b.r(0, 11, 11, 7, 0xfaf4e2);
-            b.r(1, 9, 3, 1, 0x4c7a94);
-            b.r(4, 8, 3, 1, 0xc4573f);
-            b.r(7, 7, 2, 1, 0x5a8a54);
-            b.r(3, 6, 6, 1, 0x4c7a94);
-        }
-    }
-}
-
-/// Corpo para o retrato de 26×28 feito pelo painel, que vai por cima.
-pub fn torso(c: &mut Canvas, x: i32, base: i32, q: Quem) {
-    let (roupa, ..) = cores(q);
-    let mut b = Bloco { c, x, y: base };
-    let perna = if q == Quem::Nono { 3 } else { 5 };
-    b.r(3, perna, 3, perna, 0x34444c);
-    b.r(7, perna, 3, perna, 0x2a383f);
-    b.r(1, perna + 6, 11, 6, roupa);
-    b.r(11, perna + 6, 1, 6, mix(roupa, TINTA, 0.35));
-}
-
 // ---- gente sem nome e carregadores, na escala da faixa ----------------------
-
-pub fn passageiro(p: &mut Tela, x: i32, base: i32, k: i64, t: f32) {
-    let h = hash(k, 821);
-    let (roupa, pele, cabelo) =
-        (ROUPA[(h >> 8) as usize % 6], PELE[(h >> 14) as usize % 4], CABELO[(h >> 18) as usize % 4]);
-    let passo = (t * 7.0 + k as f32) as i32 % 2 == 0;
-    let (a, b) = if passo { (0, 2) } else { (1, 1) };
-    p.r(x + a, base - 3, 1, 3, 0x3c4a54);
-    p.r(x + b, base - 3, 1, 3, 0x2c3840);
-    p.r(x, base - 7, 3, 4, roupa);
-    p.r(x, base - 9, 3, 2, pele);
-    p.r(x, base - 10, 3, 1, cabelo);
-    match h >> 22 & 3 {
-        0 => p.r(x + 3, base - 4, 3, 3, 0x8f6446),
-        1 => p.r(x - 2, base - 7, 2, 3, 0xd98a48),
-        2 => p.r(x - 1, base - 10, 5, 1, 0xe8d49a),
-        _ => {}
-    }
-}
 
 /// Carregador de boné empurrando a carga num carrinho.
 pub fn carrinho(p: &mut Tela, x: i32, base: i32, e: Especie, t: f32) {
-    let passo = (t * 7.0) as i32 % 2 == 0;
-    p.r(x + i32::from(!passo), base - 3, 1, 3, 0x3c4a54);
-    p.r(x + if passo { 2 } else { 1 }, base - 3, 1, 3, 0x2c3840);
-    p.r(x, base - 7, 3, 4, 0x4c6a94);
-    p.r(x, base - 9, 3, 2, 0xd79c6c);
-    p.r(x, base - 10, 4, 1, 0xc4573f);
+    let mut quem = Figura::qualquer(e as i64 + 40);
+    (quem.traje.chapeu, quem.traje.objeto, quem.traje.baixo) = (Chapeu::Bone, Objeto::Nada, Baixo::Calca);
+    quem.traje.mais.crianca = false;
+    quem.traje.roupa = Roupa::Jardineira;
+    quem.roupa = 0x4c6a94;
+    quem.mini(p, x - 2, base, Pose::Anda, t);
     p.r(x + 3, base - 6, 3, 1, 0x6d7a80);
     p.r(x + 5, base - 2, 10, 1, 0x6d7a80);
     p.r(x + 6, base - 1, 2, 1, TINTA);
@@ -432,54 +437,80 @@ pub fn carrinho(p: &mut Tela, x: i32, base: i32, e: Especie, t: f32) {
     }
 }
 
-/// Uma figura solta na plataforma do painel: morador, em blocos de 2×2.
-pub fn morador(c: &mut Canvas, x: i32, base: i32, (roupa, pele, cabelo): (Rgb, Rgb, Rgb), fala: bool) {
-    let mut b = Bloco { c, x, y: base };
-    b.r(1, 5, 2, 5, 0x34444c);
-    b.r(5, 5, 2, 5, 0x2a383f);
-    b.r(0, 12, 8, 7, roupa);
-    b.r(7, 12, 1, 7, mix(roupa, TINTA, 0.35));
-    b.r(1, 17, 6, 5, pele);
-    b.r(1, 18, 6, 2, cabelo);
-    b.r(1, 16, 1, 2, cabelo);
-    b.r(3, 15, 1, 1, TINTA);
-    b.r(5, 15, 1, 1, TINTA);
-    if fala {
-        b.r(3, 13, 3, 1, 0x9b4438);
-        b.r(8, 13, 1, 2, roupa);
-        b.r(9, 15, 1, 2, pele);
-    }
-}
-
 /// A banca de lembranças: toldo listrado e mercadoria na cor da cidade.
 pub fn banca(c: &mut Canvas, x: i32, base: i32, (toldo, mercadoria): (Rgb, Rgb), vazia: bool) {
     let mut b = Bloco { c, x, y: base };
-    b.r(1, 18, 1, 18, 0x7a5644);
-    b.r(20, 18, 1, 18, 0x7a5644);
-    b.r(1, 7, 20, 7, 0xa87a56);
-    b.r(1, 7, 20, 1, 0xd0a478);
-    for k in (3..20).step_by(4) {
-        b.r(k, 5, 1, 5, 0x8a6044);
+    for dx in [2, 40] {
+        b.f(dx, 37, 2, 37, 0x7a5644);
+        b.f(dx, 37, 1, 37, 0xa87a56);
     }
+    // Sombra debaixo do toldo e prateleira do fundo
+    b.f(4, 34, 36, 3, 0x8c7c64);
+    b.f(4, 25, 36, 1, 0x8a6044);
+    for k in 0..6 {
+        let h = 3 + k * 5 % 4;
+        b.f(6 + k * 6, 25 + h, 3, h, mix(mercadoria, [0x3f7f8c, 0xf4ecd8, 0xc4573f][k as usize % 3], 0.55));
+    }
+    // Balcão de tábuas, com placa
+    b.f(1, 16, 41, 16, 0xa87a56);
+    for k in (6..41).step_by(5) {
+        b.f(k, 13, 1, 13, 0x86603f);
+        b.f(k + 1, 13, 1, 13, 0xb88a62);
+    }
+    b.f(0, 16, 43, 3, 0xd0a478);
+    b.f(0, 16, 43, 1, 0xecc89c);
+    b.f(0, 13, 43, 1, 0x7a5640);
+    b.f(1, 1, 41, 1, 0x6a4a34);
+    b.f(14, 11, 15, 7, 0xf4ecd8);
+    b.f(14, 5, 15, 1, 0xc8bca0);
+    b.f(19, 9, 5, 3, mercadoria);
+    b.f(19, 9, 2, 1, mix(mercadoria, 0xffffff, 0.5));
+    // Toldo de gomos arredondados
     for k in 0..11 {
         let c = if k % 2 == 0 { toldo } else { 0xfaf4e2 };
-        b.r(k * 2, 21, 2, 4, c);
-        b.r(k * 2, 17, 2, 1, mix(c, TINTA, 0.25));
+        b.f(k * 4, 43, 4, 7, c);
+        b.f(k * 4, 43, 4, 1, mix(c, 0xffffff, 0.35));
+        b.f(k * 4, 37, 4, 2, mix(c, TINTA, 0.18));
+        b.f(k * 4, 35, 4, 1, mix(c, TINTA, 0.25));
+        b.f(k * 4 + 1, 34, 2, 1, mix(c, TINTA, 0.32));
     }
-    for k in 0..if vazia { 2 } else { 5 } {
-        b.r(3 + k * 3 + k / 2, 9, 2, 2, mercadoria);
-        b.r(3 + k * 3 + k / 2, 9, 1, 1, mix(mercadoria, 0xffffff, 0.45));
+    b.f(0, 44, 44, 1, 0x7a5644);
+    for k in 0..if vazia { 2 } else { 6 } {
+        let dx = 4 + k * 6 + k % 2;
+        b.f(dx, 21, 5, 5, mix(mercadoria, TINTA, 0.45));
+        b.f(dx, 21, 4, 5, mercadoria);
+        b.f(dx, 21, 2, 1, mix(mercadoria, 0xffffff, 0.55));
+        b.f(dx + 1, 18, 2, 1, mix(mercadoria, 0xffffff, 0.3));
     }
 }
 
 pub fn sino(c: &mut Canvas, x: i32, base: i32, balanca: i32) {
     let mut b = Bloco { c, x, y: base };
-    b.r(4, 20, 2, 20, 0x40505a);
-    b.r(4, 20, 9, 1, 0x40505a);
-    b.r(2, 1, 6, 1, 0x40505a);
-    b.r(10 + balanca, 19, 2, 1, 0xb8863c);
-    b.r(9 + balanca, 18, 4, 3, 0xe9bd5c);
-    b.r(8 + balanca, 15, 6, 2, 0xe9bd5c);
-    b.r(8 + balanca, 14, 6, 1, 0xb8863c);
-    b.r(10 + balanca * 2, 13, 2, 1, 0x6a4a24);
+    let ferro = 0x46565f;
+    b.f(9, 40, 2, 40, ferro);
+    b.f(9, 40, 1, 40, 0x76868e);
+    b.f(5, 2, 10, 2, ferro);
+    b.f(7, 4, 6, 2, ferro);
+    b.f(7, 42, 6, 2, 0x76868e);
+    b.f(9, 39, 17, 2, ferro);
+    b.f(9, 39, 17, 1, 0x76868e);
+    // Voluta que segura o braço
+    for (dx, a) in [(12, 34), (13, 35), (14, 36), (16, 37), (11, 32), (11, 30), (12, 29), (13, 29), (14, 30), (14, 31)]
+    {
+        b.f(dx, a, 2, 1, ferro);
+    }
+    let dx = 21 + balanca * 2;
+    b.f(dx - 1, 37, 3, 2, 0x8a6430);
+    for (k, m) in [2, 3, 4, 4, 4, 5, 5, 5, 6, 7].into_iter().enumerate() {
+        let a = 35 - k as i32;
+        b.f(dx - m, a, 2 * m + 1, 1, 0xe4b04c);
+        b.f(dx - m, a, 1, 1, 0x9a6c2c);
+        b.f(dx - m + 1, a, 2, 1, 0xfae4a0);
+        b.f(dx + m - 2, a, 2, 1, 0xb8863c);
+        b.f(dx + m, a, 1, 1, 0x80581f);
+    }
+    b.f(dx - 7, 25, 15, 1, 0x9a6c2c);
+    b.f(dx - 1 + balanca * 2, 24, 3, 2, 0x6a4a24);
+    b.f(dx + balanca * 2, 22, 1, 8, 0xd8ccb0);
+    b.f(dx + balanca * 2, 14, 1, 2, 0xc4573f);
 }

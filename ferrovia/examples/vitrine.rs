@@ -5,6 +5,7 @@ use cpu_express::game::Key;
 use ferrovia::cena::Vista;
 use ferrovia::comboio;
 use ferrovia::disco::png;
+use ferrovia::figura::Pose;
 use ferrovia::historias::Maquina;
 use ferrovia::jogo::Jogo;
 use ferrovia::mundo::Dia;
@@ -74,6 +75,20 @@ fn main() {
         placas::no_papel(&mut c, 14 + (i as i32 / 7) * 140, 12 + (i as i32 % 7) * 28, &l.estacoes[l.n() / 2]);
     }
     png(&dir.join("placas.png"), &c, 3).unwrap();
+
+    // Moradores de várias linhas, lado a lado
+    let mut c = Canvas::new(480, 126);
+    c.rect(0, 0, 480, 126, 0xb8aa8c);
+    for f in 0..2 {
+        c.rect(0, 56 + f * 63, 480, 7, 0x8a7a60);
+        c.rect(0, 56 + f * 63, 480, 1, 0xe8dcc0);
+    }
+    let gente: Vec<_> = ferrovia::linha::linhas().iter().flat_map(|l| &l.estacoes).collect();
+    for k in 0..24 {
+        let quem = gente[k * 15 % gente.len()].parada.quem;
+        quem.inteira(&mut c, 19 + k as i32 % 12 * 40, 58 + k as i32 / 12 * 63, Pose::Parado, 1.0 + k as f32);
+    }
+    png(&dir.join("pessoas.png"), &c, 3).unwrap();
 
     // A faixa, um dia inteiro em doze segundos
     let mut f = std::fs::File::create(dir.join("faixa.rgb")).unwrap();

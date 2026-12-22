@@ -17,6 +17,7 @@ placa azulejo 24507c f4f0e2 ffffff
 .YYYYYYY.
 ..C...C..
 morador Amélia, calceteira | 5a7a8c d79c6c 6a6a6c
+traje rabo jardineira calca nada martelo baixinho oculos
 fala A calçada é lisa de propósito: ensina a olhar para o chão e depois para o rio.
 fala São sete colinas, dizem. O meu joelho contou nove.
 fala O Tejo aqui é tão largo que chamam de mar. Ele não corrige ninguém.
@@ -36,6 +37,7 @@ KK.....KK
 ...OOO...
 ...O.O...
 morador Tomás, da lezíria | c4573f e0ac7e 5a3a24
+traje repartido avental botas palha cesto baixinho
 fala Do outro lado do rio é só lezíria. Dá para ver o tempo chegando com meia hora de folga.
 fala Tenho um cavalo que conhece o horário do trem. Encosta na cerca e avalia a pontualidade.
 fala Os azulejos da estação têm mais bois do que o meu patrão.
@@ -55,6 +57,7 @@ WbWWBWWbW
 .WbWBWbW.
 ..WWWWW..
 morador Graça, restauradora | 8a5f94 f0c49a 2b2320
+traje coque avental calca lenco pincel brinco baixinho
 fala A cidade fica lá em cima e a estação aqui embaixo. As duas se escrevem.
 fala Nas Portas do Sol a gente vê o Tejo inteiro. Eu subo, vejo e desço para o almoço.
 fala Igreja gótica aqui é como guarda-chuva: toda família esqueceu uma em algum lugar.
@@ -74,6 +77,7 @@ CW.....WC
 CW.....WC
 W.......W
 morador Lurdes, agulheira | 34557c a86c48 2b2320
+traje chanel colete saia nada tecido oculos brinco largo
 fala A cidade nasceu do cruzamento. Primeiro vieram os trilhos, depois arrumaram gente.
 fala Aqui ninguém pergunta para onde você vai. Pergunta por qual linha.
 fala Desviei um trem errado em trinta anos. Eles gostaram do passeio.
@@ -93,6 +97,7 @@ placa bandeira 7c2f3c f0d8a0 ffffff
 ....WW...
 ....O.O..
 morador Duarte, columbófilo | 7a8a94 d79c6c e8e2d2
+traje ondulado xadrez calca bone binoculo idoso alto
 fala Solto os pombos no Porto e volto de trem. Eles me esperam com cara de atraso.
 fala O castelo tem vista para a linha. Construíram uns setecentos anos antes, por precaução.
 fala A pomba do letreiro sou eu que limpo. As de verdade não colaboram.
@@ -112,6 +117,7 @@ placa cordame 26242c c8a050 f8ecc8
 .OOOOOOO.
 ..OOOOO..
 morador Inês, afinadora | 2b2b34 f0c49a 5a3a24
+traje cacheado jardineira botas bone chave baixinho
 fala O B é porque existe outra Coimbra mais perto do rio. Todo mundo desce aqui e estranha.
 fala A guitarra de Coimbra afina um tom abaixo da de Lisboa. É a hora em que ela acorda.
 fala O sino da torre se chama Cabra. Passou séculos acordando estudante, e não se desculpa.
@@ -131,6 +137,7 @@ YRN.N..NN
 bbBbbBbbB
 .bb.bbb..
 morador Celeste, salineira | f4efe2 a86c48 d8d3c8
+traje chanel xadrez botas palha cesto idoso brinco oculos
 fala O sal se colhe em agosto. No resto do ano ele está pensando.
 fala Os barcos têm um desenho atrevido na proa. O meu tem dois, para equilibrar.
 fala A ria é metade mar, metade rio. Não a obrigue a escolher.
@@ -150,6 +157,7 @@ WbBBBbWW.
 bBBBBBbbW
 BBBBBBBBB
 morador Nélson, puxador de rede | 3f7f8c 7a4c34 2b2320
+traje repartido xadrez botas gorro peixe cavanhaque
 fala A estação fica debaixo da terra. O mar não viu e continua procurando.
 fala As ruas aqui têm número, não nome. Marquei encontro na 19 e fui parar na 21.
 fala A rede sai do mar puxada da areia. Se vier leve, a conversa rende mais.
@@ -169,6 +177,7 @@ W.......W
 .bbbbbbb.
 bBbbBbbBb
 morador Fernando, tanoeiro | 6d4a3c e0ac7e 6a6a6c
+traje careca camiseta calca boina chave sardas
 fala O vinho descia o rio de barco e envelhecia do lado de lá. O nome ficou com o lado de cá.
 fala Da ponte não se olha para baixo. Da ponte se olha para baixo devagar.
 fala Granito molhado brilha. Por isso a chuva aqui é considerada iluminação pública.
@@ -192,6 +201,7 @@ G.GGOGG.G
 ...OO....
 ..WWWWW..
 morador Pilar, jardineira | 5a8a54 d79c6c 2b2320
+traje chanel xadrez botas palha flores
 fala Tem um jardim tropical dentro da estação antiga. Eu rego em casaco de lã.
 fala A palmeira mais alta já viu mais despedidas do que o guarda. E chora menos.
 fala Madri não tem mar. Em compensação, tem céu até tarde.
@@ -211,6 +221,7 @@ RRRRYRRRR
 ..RRRRR..
 ....R....
 morador Blas, dos morangos | c4573f e0ac7e 9c4a2c
+traje cacheado jardineira botas palha cesto alto
 fala Os morangos iam para Madri de trem. Alguns ainda preferem a janela.
 fala O rei plantou os jardins para passear em maio. Em agosto ele também não aguentava.
 fala Prova este. Agora prova este outro. Agora compra, que já é meia caixa.
@@ -230,6 +241,7 @@ O.......O
 .OWWNWWO.
 ..WWNWW..
 morador Casilda, moleira | 3f5a78 f0c49a e8e2d2
+traje rabo avental saialonga cozinheiro pao idoso brinco
 fala Moinho não é gigante. Mas em dia de vento eu falo com ele de baixo para cima.
 fala Cada vento da Mancha tem nome. O de hoje eu chamei de Paciência.
 fala Metade dos trens da Espanha já trocou de rumo aqui. O café da estação sabia de todos.
@@ -249,6 +261,7 @@ placa trama 3c3428 c8a050 f8ecd0
 ....C....
 ..CCCCC..
 morador Eusebio, da adega | 6d3a4c d79c6c 6a6a6c
+traje cacheado casaco calca nada flores
 fala A adega fica embaixo da rua. Pise leve, tem safra dormindo.
 fala As talhas de barro são maiores do que eu. Já entrei numa para limpar e fiquei para a sesta.
 fala Vinho bom não tem pressa. Trem bom também não, mas avisa.
@@ -268,6 +281,7 @@ CC.CCCC..
 .C...C..C
 CCCCCCCCC
 morador Rosario, ex-mineira | 5a6a74 a86c48 b9b4ac
+traje cacheado xadrez botas capacete chave idoso alto oculos
 fala Havia chumbo embaixo e oliveira em cima. O chumbo cansou primeiro.
 fala A estação leva o nome de duas cidades e não fica em nenhuma. É muito diplomática.
 fala Na mina a gente cantava para saber onde estavam os outros. Eu ainda canto na cozinha.
@@ -287,6 +301,7 @@ WWOWKWOWW
 WW.WWW.WW
 .W.....W.
 morador Joaquín, guarda do monte | 6b8a54 e0ac7e 5a3a24
+traje cacheado casaco botas gorro bengala barba
 fala O lince mora na serra. Ele me viu quarenta vezes; eu o vi duas.
 fala Se aparecer um rastro redondo e sem unha, é ele. Se tiver unha, é o meu cachorro.
 fala Andar na serra é fácil: você faz silêncio e ela conta tudo.
@@ -306,6 +321,7 @@ RW.....WR
 ..C...C..
 .CCC.CCC.
 morador Soledad, dos pátios | c86a8c d79c6c 2b2320
+traje cacheado paleto calca boina flores
 fala Conto os vasos toda manhã. São cento e doze, e um é emprestado.
 fala Na mesquita há colunas para se perder uma tarde. Eu achei a tarde, não a saída.
 fala O verão aqui se resolve com parede branca, pátio e meia frase por hora.
@@ -325,6 +341,7 @@ placa esmalte fff4dc d8782c 8a3c14
 .OOOOOOO.
 ..OOOOO..
 morador Curro, dos laranjais | d98a48 a86c48 2b2320
+traje cacheado jardineira botas palha cesto
 fala Na primavera a cidade inteira cheira a flor. O trem leva um pouco e não paga.
 fala Aqui dois rios se encontram e a laranja fica com a melhor parte.
 fala Descasco uma laranja numa tira só. É o meu diploma.
@@ -344,6 +361,7 @@ placa azulejo f8f0dc c89830 7a3018
 ..ONONO..
 ..OOOOO..
 morador Macarena, ceramista | 3f7f78 f0c49a 5a3a24
+traje trancas camisa saia boina pincel gravata
 fala A Giralda não tem escada, tem rampa. Dava para subir a cavalo. Eu subo de sandália.
 fala Pinto azulejo de rua. Se alguém se perde, a culpa é da minha letra.
 fala Trinta e oito graus à sombra. A sombra está lotada, mas chega um pouco para lá.
@@ -367,6 +385,7 @@ placa ferro 34424c c8b070 f8ecc8
 .CC...CC.
 CC.....CC
 morador Odile, relojoeira | 5a4a6c f0c49a 9c4a2c
+traje longo colete saia nada relogio
 fala O relógio da torre tem quatro faces. Eu discuto com uma de cada vez.
 fala Perdi um trem em 1998 e fiquei. O bairro tem boas padarias.
 fala O teto do restaurante tem o mar pintado. Tem gente que almoça e desiste de ir.
@@ -386,6 +405,7 @@ OOOYOYOOO
 ....O....
 .........
 morador Bastien, guarda-florestal | 5a7a4c e0ac7e 5a3a24
+traje repartido jardineira botas nada flores bigode
 fala As carpas do lago do palácio são gordas e antigas. Têm modos de duquesa.
 fala Os blocos de pedra da floresta parecem bichos deitados. Eu desvio, por garantia.
 fala Aqui escalador anda com um colchão nas costas. Ninguém acha estranho há décadas.
@@ -405,6 +425,7 @@ placa petitpave ecdfba 6a2c4c 5a1c3c
 ..NONON..
 ...O.O...
 morador Colette, das especiarias | e0a94c d79c6c b9b4ac
+traje trancas avental saialonga nada sacola idoso baixinho
 fala Passe a mão esquerda na corujinha da igreja e faça um pedido. Ela já está gasta de tanto sim.
 fala A semente de mostarda não arde. Só arde quando a gente insiste.
 fala Tenho pão de especiarias de ontem. Ele melhora com os dias, ao contrário das notícias.
@@ -424,6 +445,7 @@ GYRGYGRYG
 WWWWWWWWW
 WNWNWNWNW
 morador Firmin, telhadista | 8c4438 e0ac7e 6a6a6c
+traje repartido jardineira botas bone martelo baixinho
 fala São quatro cores de telha esmaltada. Se uma cai, passo o dia combinando com o céu.
 fala O telhado mais bonito da cidade era de um hospital. Olhar para cima fazia parte.
 fala Entre uma vinha e outra há um muro de pedra e uma opinião.
@@ -443,6 +465,7 @@ OOYYNYYOO
 .OOOOOOO.
 ..OOOOO..
 morador Zélie, tecelã de seda | b04c5c 7a4c34 2b2320
+traje cacheado avental saia nada tecido
 fala Os tecelões cortavam caminho por dentro dos prédios, para a seda não tomar chuva. Eu também.
 fala Dois rios, duas colinas. Numa se reza, na outra se trabalha. O almoço fica no meio.
 fala O tear antigo faz bistanclac. Você escuta e já sabe o nome dele.
@@ -462,6 +485,7 @@ RRRRRRRRR
 .WCCWCCW.
 CCCCCCCCC
 morador Lucien, do coreto | 3c5a7c a86c48 e8e2d2
+traje curto colete calca nada bandeira idoso barba alto
 fala Toquei trompa no coreto quarenta anos. Um casal sempre ficava até o fim. Hoje trazem os netos.
 fala Dizem que o sul começa aqui. Eu notei pelo chapéu.
 fala Pêssego do vale se come inclinado para a frente. É a única regra da cidade.
@@ -481,6 +505,7 @@ W..W...W.
 bbbbbbbbb
 bBbbBbbBb
 morador Mireille, do teatro | 8a4a7c f0c49a 2b2320
+traje repartido camisa calca feltro nada cavanhaque
 fala A ponte para no meio do rio. A gente dança até onde ela vai.
 fala Em julho há teatro em cada porão. No resto do ano os porões ensaiam.
 fala Quando sopra o mistral, segure o chapéu, a toalha e a opinião.
@@ -500,6 +525,7 @@ NWNWNWNWN
 NWNWNWNWN
 NNNNNNNNN
 morador Rémi, do arrozal | 3f7f8c d79c6c 6a4430
+traje careca xadrez botas palha cesto cavanhaque suspensorio
 fala A arena é romana e ainda tem programação. Vinte séculos sem trocar a arquibancada.
 fala Mais ao sul é Camarga: arroz, sal e flamingo. Os três gostam de água rasa.
 fala A luz daqui já fez muito pintor perder o jantar.
@@ -519,6 +545,7 @@ OOOOOOOOO
 .OOOOOOO.
 ..OOOOO..
 morador Nadia, saboeira | 6b8a54 a86c48 2b2320
+traje chanel avental calca lenco xicara
 fala Desça a escadaria devagar. São cento e quatro degraus, e a cidade espera em todos.
 fala Sabão daqui é azeite, soda e paciência. O cubo seca meses antes de ver uma mão.
 fala O barco do porto velho atravessa em poucos minutos. Eu vou e volto quando preciso pensar.
@@ -538,6 +565,7 @@ BBBBBBBBB
 BBBBBBBBB
 .........
 morador Gaspard, cordoeiro naval | 34557c e0ac7e e8e2d2
+traje curto colete botas feltro jornal idoso
 fala Tocar no pompom vermelho do marinheiro dá sorte. Pergunte antes ao marinheiro.
 fala Já fiz corda para navio maior do que a minha rua. O nó era o mesmo do varal.
 fala O porto é cinza, a água é azul e o teleférico vê os dois juntos.
@@ -557,6 +585,7 @@ BBBBBBB..
 .B.....B.
 BB.....BB
 morador Ondine, das cadeiras | 2f7cb4 f0c49a c89858
+traje trancas jardineira botas nada chave largo
 fala As cadeiras azuis olham para o mar o dia inteiro. Não me consta que tenham cansado.
 fala A praia é de pedra. A gente deita, reclama e volta amanhã.
 fala Ao meio-dia dão um tiro de canhão. É só para avisar do almoço.
@@ -580,6 +609,7 @@ C..YYY...
 CC.Y.Y...
 ...YYY...
 morador Morag, ex-soldadora | 4a5a64 f0c49a 9c4a2c
+traje ondulado camiseta calca capacete martelo idoso
 fala O guindaste do rio não levanta mais navio. Virou relógio: vejo a hora pela sombra.
 fala A cidade tem mais parque do que dia seco. A gente usa os dois ao mesmo tempo.
 fala O túnel logo na saída sobe que é uma parede. Antigamente puxavam o trem com um cabo.
@@ -599,6 +629,7 @@ WWWWWWWWW
 .WRWRWRW.
 bbbRWRbbb
 morador Archie, da maquete | 34557c e0ac7e e8e2d2
+traje ondulado jardineira calca lenco pincel idoso oculos
 fala Em 1812 um vapor de rodas já trazia gente de Glasgow. Chegava, para surpresa geral.
 fala Tem uma estação lá embaixo, com loja. Esta tem vista e um banco.
 fala Escrevo Upper no envelope e a carta chega à outra. Aprendi a passear.
@@ -618,6 +649,7 @@ OO..O..OO
 .OOOOOOO.
 ..OOOOO..
 morador Isla, remadora | c86a4c f0c49a 5a3a24
+traje cacheado vestido saia boina remo oculos
 fala De um lago ao outro é meia hora a pé. Os vikings vieram carregando os barcos nas costas.
 fala Um lago é doce, o outro é salgado. Já me enganei uma vez, no chá.
 fala Aquela montanha torta parece um sapateiro curvado. Daqui ele nunca acaba o sapato.
@@ -637,6 +669,7 @@ BWWBWWB.B
 BBBBBBBB.
 .BBBBB...
 morador Euan, da sala de chá | 5a7a4c d79c6c 9c4a2c
+traje repartido avental calca boina xicara
 fala O trem se divide: metade vai para Oban, metade para Mallaig. Confira onde deixou o chá.
 fala Peça para levar. O trem espera, mas olha feio.
 fala Três vales se encontram aqui. O vento escolhe um e muda de ideia.
@@ -656,6 +689,7 @@ placa tabuas e8dcb4 6c5434 4a3420
 KKKKKKKKK
 K.KK.KK.K
 morador Fiona, andarilha | d98a48 e0ac7e 2b2320
+traje chanel casaco botas gorro sacola baixinho oculos sardas
 fala Vim a pé desde Glasgow. O trem leva pouco mais de duas horas. Eu levei quatro bolhas.
 fala Ali atrás a linha dá uma volta em ferradura. Faltou verba para o viaduto, sobrou paisagem.
 fala A montanha aqui parece um cone desenhado por criança caprichosa.
@@ -675,6 +709,7 @@ G...G...G
 .GG.G.GG.
 ...GGG...
 morador Hamish, do pântano | 6d4a7c f0c49a b9b4ac
+traje curto jardineira botas palha cesto idoso barba oculos sardas
 fala A estrada acaba aqui. Quem chega de carro olha em volta e pergunta por quê.
 fala Os trilhos boiam no pântano. Em dia quieto dá para sentir a cama embaixo do trem.
 fala Vizinho mais próximo: um cervo. Segundo mais próximo: outro cervo.
@@ -694,6 +729,7 @@ OOO...OOO
 ...OOO...
 ....K....
 morador Una, do albergue | 3f5a78 7a4c34 2b2320
+traje black casaco saia feltro mala
 fala Não há estrada até aqui. Se esqueceu o leite, são dois trens de diferença.
 fala É a estação de linha principal mais alta do país. Quatrocentos e oito metros e nenhuma escada.
 fala O lago fica a uma caminhada. À noite as estrelas vêm até a porta.
@@ -713,6 +749,7 @@ CCCCGCCCC
 CCGGGCGGG
 GGGGGGGGG
 morador Callum, do socorro alpino | c4573f e0ac7e 9c4a2c
+traje cacheado sueter bermuda bone sacola bigode
 fala O Ben Nevis está ali atrás. Se você está vendo, tire foto. Se não está, é o normal.
 fala Subiu de tênis? Então já nos conhecemos, ou vamos nos conhecer.
 fala Do forte sobrou um muro na beira da água. O nome ficou por educação.
@@ -732,6 +769,7 @@ C..C..C.C
 C..C..C.C
 C..C..C.C
 morador Sorcha, do museuzinho | 8c3c34 f0c49a 5a3a24
+traje cacheado colete saia nada livro brinco alto
 fala São vinte e um arcos de concreto. Conto todos os dias e nunca faltou nenhum.
 fala Todo mundo corre para a janela da esquerda. O trem até inclina, na minha opinião.
 fala Gosto do viaduto vazio, depois que o vapor vai embora. Ele descansa os ombros.
@@ -751,6 +789,7 @@ placa trama 1f5468 d8c8a0 ffffff
 CC.CCC.CC
 bbbbbbbbb
 morador Ruaridh, barqueiro | 2f6c80 d79c6c e8e2d2
+traje careca listrada calca palha remo idoso barba largo
 fala É a estação mais a oeste da Grã-Bretanha. Depois daqui o trem vira para o norte, encabulado.
 fala As focas ficam nas pedras e viram a cabeça juntas. Parecem um comitê.
 fala A areia ali adiante é branca de verdade. A água é que é da Escócia.
@@ -770,6 +809,7 @@ CWWW.WWWC
 ...O.O...
 bBbbBbbBb
 morador Catriona, da balsa | e0bd4c e0ac7e 2b2320
+traje rabo camisa bermuda gorro remo brinco largo
 fala A balsa para Skye espera o trem. O trem não espera a balsa. Há anos discutem isso.
 fala A gaivota daqui sabe abrir embrulho. Coma de costas para a parede.
 fala No tempo do arenque o cais inteiro brilhava. Os gatos ainda contam para os filhotes.
@@ -793,6 +833,7 @@ placa lisa 26343c d8c8a0 ffffff
 .RRRNRRR.
 .RRRNRRR.
 morador Joost, do barco-casa | 3f6f8c f0c49a c89858
+traje careca sueter botas gorro remo bigode sardas
 fala A estação fica em cima de milhares de estacas de madeira. Pise com gratidão.
 fala Minha casa sobe e desce com a água. O gato já não repara.
 fala As casas se inclinam para a rua por causa do gancho dos móveis. Ou por curiosidade.
@@ -812,6 +853,7 @@ W.YYYW.YW
 W..W.W..W
 .WW...WW.
 morador Femke, das bicicletas | d8a83c a86c48 2b2320
+traje black avental calca nada chave
 fala Cabem mais de doze mil bicicletas aí embaixo. Anote onde pôs a sua. Eu avisei.
 fala A nave da igreja caiu numa tempestade em 1674. A torre ficou, sozinha e muito alta.
 fala Os canais têm cais no andar de baixo. A gente almoça ao lado dos patos, no mesmo nível.
@@ -831,6 +873,7 @@ placa fio 3c6c50 d8e0c8 ffffff
 .WYWWWYW.
 ..K...K..
 morador Wim, do trólebus | 3c6c50 e0ac7e 6a6a6c
+traje cacheado uniforme calca quepe nada alto
 fala Meu ônibus anda pendurado no fio. É um bonde que não quis trilho.
 fala Aqui o Reno se divide e troca de nome. Nem todo mundo cresce em linha reta.
 fala Esta estação não tem canto reto. Já marquei encontro na esquina e ninguém achou.
@@ -850,6 +893,7 @@ placa ferro 5c2c34 b8b8b0 ffffff
 .CCCWCCC.
 .CCCNCCC.
 morador Resi, vidraceira | b83c3c f0c49a 9c4a2c
+traje cacheado camisa calca boina pincel brinco alto oculos
 fala A catedral levou mais de seiscentos anos. Hoje me pediram uma janela para sexta.
 fala Saiu do trem, deu de cara com a catedral. Todo mundo faz a mesma boca aberta.
 fala Na ponte há tantos cadeados que o trem passa devagar, por respeito.
@@ -869,6 +913,7 @@ placa lambrequim f8e4ea a84c74 7a2850
 .pp...pp.
 ....N....
 morador Anselm, afinador de pianos | 4a4a5c e0ac7e e8e2d2
+traje ondulado camiseta botas bone martelo idoso barba
 fala Por duas semanas de abril a rua fica cor-de-rosa. Nas outras cinquenta, a gente comenta.
 fala Já foi capital. Depois devolveu a chave e voltou a dormir cedo.
 fala Todo piano desta cidade acha que é importante. Alguns têm razão.
@@ -888,6 +933,7 @@ bbb...GGG
 ...BbB...
 ...bBb...
 morador Hedwig, do teleférico | c8903c d79c6c b9b4ac
+traje curto uniforme calca quepe relogio idoso
 fala O Mosela chega verde e o Reno segue cinza. Andam um tempo lado a lado antes de se misturar.
 fala Da cabine se vê a confluência inteira. Levo dois rios de passageiros por dia.
 fala O nome da cidade quer dizer encontro de rios. Pouparam criatividade para o vinho.
@@ -907,6 +953,7 @@ placa tijolo e8dcc0 7a4428 4a2414
 .NNWNWNN.
 .NWNNNWN.
 morador Balthasar, vinhateiro | 6d3a4c e0ac7e 5a3a24
+traje cacheado xadrez botas palha cesto
 fala O vinhedo é tão em pé que eu amarro a cesta. E, em anos bons, a mim.
 fala A casa torta da praça está assim desde o século catorze. Já nem é torta, é o estilo.
 fala Rio abaixo tem uma rocha que canta. Marinheiro ouvia moça; eu ouço vento e trem.
@@ -926,6 +973,7 @@ CWCWCWCWC
 CWCCWCCWC
 CCCCCCCCC
 morador Traudel, tipógrafa | 2c2c34 f0c49a 6a6a6c
+traje rabo sueter botas nada jornal brinco
 fala As letras se guardam ao contrário. Depois de um tempo, estranho são os letreiros.
 fala Foi aqui que o livro aprendeu a se repetir. As erratas vieram logo em seguida.
 fala Falta um E na minha caixa. Escrevo cartas curtas ou muito criativas.
@@ -945,6 +993,7 @@ YYYYWYYYY
 .WW.W.WW.
 WW..W..WW
 morador Irmgard, cartógrafa | e0a94c d79c6c 9c4a2c
+traje trancas colete calca nada livro oculos brinco
 fala As ruas saem do palácio como as varetas de um leque. Perder-se aqui exige talento.
 fala Dizem que o fundador dormiu na mata e sonhou a cidade. Eu sonho e só acordo atrasada.
 fala O bonde daqui sai da rua e entra na ferrovia. Ninguém lhe explicou a diferença.
@@ -964,6 +1013,7 @@ WWWWWWWWW
 bbBbbbBbb
 .bbbbBbb.
 morador Leni, dos regatos | 5c9cc0 f0c49a c89858
+traje cacheado jardineira botas palha cesto bigode
 fala Corre um fio d'água na beira da rua. Quem pisa sem querer casa na cidade. Eu pisei duas vezes.
 fala As crianças puxam barquinhos pelo regato. Tem engarrafamento aos sábados.
 fala Dali para lá é Floresta Negra. É verde; o nome é porque ela é funda.
@@ -983,6 +1033,7 @@ WWKWWKWWK
 RRRRRRRRR
 .........
 morador Urs, tamborileiro | 5a4a6c e0ac7e 6a4430
+traje cacheado colete calca feltro bandeira barba alto
 fala Uma vez por ano, às quatro da manhã, apagam as luzes e tocamos tambor. Vizinho nenhum reclama.
 fala A balsa cruza o Reno só com a força da corrente. O barqueiro dirige com a paciência.
 fala No verão a gente volta do trabalho nadando. A roupa vai numa bolsa em forma de peixe.
@@ -1006,6 +1057,7 @@ WWWWWWWWW
 .WWWKWWW.
 ..WWWWW..
 morador Vreni, dos achados | 4c6c84 f0c49a b9b4ac
+traje cacheado casaco calca feltro mala idoso barba
 fala O ponteiro dos segundos chega ao topo e descansa um instante. Eu respeito.
 fala Já me trouxeram um violoncelo, uma dentadura e um pato. O pato foi buscado primeiro.
 fala No verão a cidade almoça dentro do lago. Volta penteada às duas.
@@ -1025,6 +1077,7 @@ RWRRRWRR.
 RRRRRRRR.
 .RR..RR..
 morador Seppi, das cerejeiras | 8c2434 e0ac7e 6a6a6c
+traje curto xadrez botas nada flores
 fala Em junho, quando tocava o sino das cerejas, a cidade corria com escada no ombro.
 fala A torta daqui leva aguardente de cereja. Criança come da beirada; adulto, do meio.
 fala O pôr do sol no lago atrasa gente todo dia. Já é motivo aceito.
@@ -1044,6 +1097,7 @@ WWC...CWW
 .WWWWWWW.
 ...W.W...
 morador Rosmarie, da cremalheira | b83c3c d79c6c 5a3a24
+traje rabo uniforme calca quepe relogio brinco largo
 fala O trem do monte Rigi sobe agarrado numa corrente de dentes. Eu lubrifico a coragem dele.
 fala Em 1806 metade da montanha desceu. A estação passa no meio das pedras que ficaram.
 fala Lá em cima se vê o sol nascer. Aqui embaixo se vê quem madrugou à toa.
@@ -1063,6 +1117,7 @@ KKKKKKKKK
 ..RRRRR..
 ...R.R...
 morador Walti, do barco a vapor | f4efe2 e0ac7e e8e2d2
+traje curto listrada botas quepe remo idoso alto
 fala Aqui o lago acaba e a montanha começa, sem apresentação.
 fala Contam de um pai, uma flecha e uma maçã. O menino, dizem, ficou bem quietinho.
 fala Quando o vento sul entra no lago, os barcos ficam no porto e o chapéu vai a Lucerna.
@@ -1082,6 +1137,7 @@ CKKKKKKKC
 CKKCKCKKC
 CKCKKKCKC
 morador Kari, do túnel | d98a48 d79c6c 2b2320
+traje ondulado uniforme calca bone lanterna
 fala São quinze quilômetros até o sol, ou até a chuva do outro lado. Aposto um café.
 fala Um bisavô cavou daqui, o outro cavou de lá. Encontraram-se em 1880, quase sem desvio.
 fala Você viu três vezes a igrejinha de Wassen. É a mesma; o trem é que sobe rodando.
@@ -1101,6 +1157,7 @@ OONOOOONO
 OOOONOOOO
 OOOOOOOOO
 morador Nives, queijeira | f4efe2 f0c49a 9c4a2c
+traje ondulado avental saia lenco xicara brinco largo
 fala Entrou em alemão e saiu em italiano. O túnel não cobra pela tradução.
 fala O queijo desce do alpe em setembro, com as vacas. As vacas vêm enfeitadas; o queijo, calado.
 fala Aqui se olha primeiro para a encosta, depois para o relógio. A neve decide a ordem.
@@ -1120,6 +1177,7 @@ W..WWWW..
 .W......R
 ..WWWWWRR
 morador Delio, chefe de estação | 34557c a86c48 6a6a6c
+traje repartido uniforme calca quepe bandeira bigode
 fala A linha dá a volta na montanha e passa embaixo de si mesma. Acene para a sua janela.
 fala Os trens rápidos vão pelo túnel novo. Por aqui passam os que gostam da montanha.
 fala A cachoeira fica atrás da vila. Eu ponho o rádio alto e ela ganha.
@@ -1139,6 +1197,7 @@ CCC.C.CCC
 .CCCNCCC.
 .CCCNCCC.
 morador Teodora, dos castelos | 6b7a44 d79c6c 2b2320
+traje trancas casaco saia quepe lanterna brinco oculos
 fala São três castelos para guardar um vale. O inimigo demorou; o turista veio direto.
 fala Tenho as chaves dos três e só um bolso. Ando inclinada para a esquerda.
 fala No sábado a feira toma a cidade velha. É o único cerco que deu certo.
@@ -1158,6 +1217,7 @@ placa azulejo f4ecd4 2c7c80 1c4c54
 BBBBBBBBB
 bBbbBbbBb
 morador Ottavio, da funicular | 2c7c80 f0c49a e8e2d2
+traje cacheado uniforme calca quepe relogio idoso alto oculos sardas
 fala A funicular leva da estação ao centro em um minuto e meio. É o tempo de um pensamento curto.
 fala As magnólias florescem em março, com neve no morro da frente. Ninguém avisou nenhuma das duas.
 fala O pão de açúcar daqui tem parente famoso no Rio. Não se falam, mas se parecem.
@@ -1177,6 +1237,7 @@ placa trama 6c3c6c e8d0e0 ffffff
 ..OOOOO.p
 .OOOOOOOp
 morador Mariuccia, da seda | 8a5f94 e0ac7e b9b4ac
+traje ondulado vestido saialonga nada tecido idoso oculos brinco baixinho
 fala O bicho-da-seda come o dia inteiro e fia sem reclamar. Só pede silêncio e amoreira.
 fala Estampei um lenço que foi mais longe do que eu. Mandou um cartão, imagina.
 fala O lago tem forma de letra Y. A resposta fica em Bellagio, no meio.
@@ -1196,6 +1257,7 @@ NNNNNNNNN
 .OROOOOO.
 ..OOOOO..
 morador Ambrogio, confeiteiro | f4efe2 d79c6c 6a6a6c
+traje curto avental calca cozinheiro pao baixinho
 fala O panetone cresce três dias e esfria de cabeça para baixo. Já tive semanas assim.
 fala A estação parece feita para gigantes. Eles também se atrasam, daí as escadas largas.
 fala Em fevereiro a gente come o último panetone do Natal. Diz-se que é remédio para a garganta.
@@ -1219,6 +1281,7 @@ WpWWWWWpW
 WWWWNWWWW
 WpWWNWWpW
 morador Ornella, do bonde | e0a94c e0ac7e 2b2320
+traje ondulado uniforme calca quepe nada
 fala Meu bonde é de 1928 e tem banco de madeira. Sacode, mas nunca mentiu sobre o conforto.
 fala A catedral tem mais de cem agulhas. Quando a neblina baixa, elas aparecem uma por uma.
 fala A cidade tem canais escondidos embaixo do asfalto. Em dia de chuva eles se lembram.
@@ -1238,6 +1301,7 @@ placa esmalte f8f0c8 6c3c84 4c2464
 ....G....
 ..GGG....
 morador Ottilia, perfumista | 6c3c84 f0c49a b9b4ac
+traje trancas vestido saia nada xicara idoso brinco
 fala A violeta é pequena e se esconde. Para achar, siga o nariz e peça licença.
 fala Aqui a cidade é amarela por decisão. Quando chove, fica cor de pão.
 fala Na ópera, o balcão mais alto é o que mais entende. E o que menos perdoa.
@@ -1257,6 +1321,7 @@ CCCCCCCCC
 .OOOOOOO.
 ..CCCCC..
 morador Ermes, do sótão | 5a3a3c d79c6c e8e2d2
+traje repartido colete calca nada livro idoso
 fala O vinagre passa a vida mudando de barril, sempre para um menor. Sai de lá sabendo tudo.
 fala Quando nasce criança, a família começa um barril. Os dois ficam prontos mais ou menos juntos.
 fala Uma gota. Eu disse uma. Isso aí foi uma colher.
@@ -1276,6 +1341,7 @@ placa tijolo a24022 6c2c1c fff0d4
 ..WW.WW..
 .WWWWWWW.
 morador Fiorenza, da massa | f4efe2 f0c49a 6a4430
+traje cacheado avental calca cozinheiro pao brinco alto
 fala Tem quase quarenta quilômetros de pórtico na cidade. Meu guarda-chuva se aposentou.
 fala As duas torres são tortas, cada uma para o seu lado. Coisa de vizinhos antigos.
 fala Abro a massa até enxergar a colina do outro lado. A colina já sabe e acena.
@@ -1295,6 +1361,7 @@ RRR.R.RRR
 ..RRRRR..
 .R..R..R.
 morador Lapo, dourador de molduras | 5a7a6c e0ac7e 2b2320
+traje cacheado camisa calca lenco pincel alto
 fala Douro moldura há trinta anos. O quadro leva a fama e eu levo o ouro nas unhas.
 fala A cúpula se vê de toda parte. Até de olho fechado, para quem mora aqui.
 fala O rio já subiu até aquela marca na parede. Desde então os livros moram no andar de cima.
@@ -1314,6 +1381,7 @@ placa bandeira 3c4c3c d8b860 f8e8b8
 .YY...YY.
 ..YYYYY..
 morador Settimia, ourives | 3c5a4c f0c49a e8e2d2
+traje longo casaco botas nada sacola idoso
 fala Metade da cidade trabalha com ouro. A outra metade varre com muito cuidado.
 fala No primeiro domingo do mês a praça vira antiquário. Já comprei de volta a minha cadeira.
 fala A praça é inclinada. Bola de criança aqui aprende cedo sobre a vida.
@@ -1333,6 +1401,7 @@ RRRRRRRRR
 .CWCWCWC.
 .CCCCCCC.
 morador Primo, do poço | 7a5c3c a86c48 6a6a6c
+traje repartido jardineira botas capacete martelo bigode baixinho oculos
 fala O poço tem duas escadas em caracol. Quem desce nunca encontra quem sobe, só ouve.
 fala A cidade fica em cima da rocha. Embaixo dela há outra, de adegas, tão grande quanto.
 fala São duzentos e quarenta e oito degraus. A água não vem buscar ninguém.
@@ -1352,6 +1421,7 @@ GGGGGGGGG
 ....O....
 ..CCOCC..
 morador Oreste, dos chafarizes | 4c6c84 d79c6c b9b4ac
+traje cacheado jardineira calca bone vassoura idoso barba largo
 fala Tape o bico da fonte com o dedo e a água pula pelo furo de cima. Pronto, você é daqui.
 fala Fui trocar um cano e achei um mosaico. Fui trocar outro e achei um imperador. Uso balde.
 fala Os pinheiros são guarda-sóis que alguém esqueceu abertos. Ainda bem.
@@ -1371,6 +1441,7 @@ GG.GGG...
 .PPPPPPpP
 ..PP..PP.
 morador Assunta, das redes | 346474 f0c49a 2b2320
+traje longo sueter botas bone peixe oculos
 fala Do lado de lá do golfo é Gaeta. De noite a gente compara as luzes.
 fala A azeitona daqui é roxa e pequena. Fica meses na salmoura pensando na vida.
 fala Remendo rede olhando o trem. Já saiu um peixe com desenho de janela.
@@ -1390,6 +1461,7 @@ NNNNNNNNN
 bbbbbbbbb
 bBbbBbbBb
 morador Gennarino, do café | c4573f d79c6c 2b2320
+traje repartido colete calca nada xicara cavanhaque
 fala Tome um e deixe outro pago. Alguém que você não conhece vai gostar de você às quatro.
 fala O vulcão está quieto. A gente cumprimenta toda manhã, para não perder a amizade.
 fala Varal atravessado na rua é correspondência: hoje os do terceiro andar têm visita.
@@ -1413,6 +1485,7 @@ WWWWWWWWW
 bbBbbBbbB
 .bb.bbb.b
 morador Sunniva, da ópera | 2b2b34 f0c49a c89858
+traje longo camisa calca nada nada alto gravata
 fala Pode andar em cima da ópera. O telhado é uma rampa e ninguém desafina lá em cima.
 fala No inverno levo os esquis de metrô até a floresta. O vagão faz silêncio de neve.
 fala No fiorde há saunas que boiam. A gente entra vermelho e sai convencido.
@@ -1432,6 +1505,7 @@ placa rebites 3c4a3c b8b8a0 fff4d0
 ....C....
 ...CCC...
 morador Torleif, sinaleiro | 34444c e0ac7e e8e2d2
+traje cacheado uniforme calca bone bandeira idoso bigode
 fala A linha vem de Oslo e aqui escolhe: norte ou oeste. Eu só levanto o braço.
 fala Passa mais carga do que gente. Tora de madeira é passageiro calmo.
 fala Meu sinal tem dois braços. Eu também. Às vezes a gente troca de turno.
@@ -1451,6 +1525,7 @@ placa tabuas e8d0a0 6c4428 4a2414
 .KRRRRRK.
 ..KKKKK..
 morador Gudrun, da meteorologia | c4573f f0c49a b9b4ac
+traje careca jaleco calca nada livro idoso largo
 fala Em junho de 1970 fez trinta e cinco graus e seis décimos. Recorde do país. Eu estava de casaco.
 fala No inverno o mesmo termômetro desce dos trinta negativos. Ele não guarda rancor.
 fala O vale aqui é fundo e o ar fica parado, escutando.
@@ -1470,6 +1545,7 @@ placa tora e4e8e0 5c4030 3c2418
 OONNNNNOO
 .NNNKNNN.
 morador Embrik, entalhador | 7a4c34 e0ac7e 9c4a2c
+traje curto avental calca nada pincel bigode baixinho
 fala A igreja de madeira daqui foi para um museu em Oslo. Fizemos outra. Esta não sai de casa.
 fala Os dragões do telhado olham para fora. São eles que espantam o mau humor.
 fala Entalhe bom começa pelo cheiro. Pinho de encosta norte cheira a segunda chance.
@@ -1489,6 +1565,7 @@ RR.....YY
 .YY...RR.
 YY.....RR
 morador Liv, da oficina de esquis | 5c9cc0 f0c49a c89858
+traje cacheado avental saia capacete martelo brinco
 fala Cera azul para frio seco, vermelha para neve molhada. Para dúvida, chocolate.
 fala Em janeiro tem concerto com instrumentos de gelo. O músico toca de luva e bem depressa.
 fala Aqui a floresta vai ficando baixinha. Mais um pouco e ela senta.
@@ -1508,6 +1585,7 @@ BBBBbBBBB
 .B..B..B.
 ....B....
 morador Aslaug, do limpa-neves | d98a48 e0ac7e 6a6a6c
+traje ondulado colete calca bone vassoura baixinho
 fala Não há estrada até aqui. A neve chega de graça; o resto vem de trem.
 fala Em fevereiro a porta da frente é a janela do segundo andar.
 fala A geleira ali atrás faz um azul que não existe em lata de tinta. Já procurei.
@@ -1527,6 +1605,7 @@ WW.......
 .WW......
 ..WWWWWWW
 morador Jorunn, das cabras | 5a7a4c d79c6c 2b2320
+traje careca jardineira botas palha cesto bigode
 fala Dali sai o trem que desce ao fiorde: vinte quilômetros, quase novecentos metros de queda.
 fala A estrada lá embaixo tem vinte e uma curvas. Minhas cabras usam só três.
 fala Aqui troca-se de trem, de altitude e de opinião sobre escadas.
@@ -1546,6 +1625,7 @@ K...K...K
 ...KKK...
 ....K....
 morador Odd, dobrador de paraquedas | d85c30 f0c49a c89858
+traje careca sueter botas gorro sacola baixinho
 fala Em junho cai gente do céu. Eles acenam, e eu confiro as cordas daqui.
 fala Dobrar paraquedas é como dobrar lençol, mas o lençol perdoa.
 fala O lago é raso na beira e gelado no resto. Entro até o joelho desde menino.
@@ -1565,6 +1645,7 @@ placa trama 7c2434 f0e4d8 ffffff
 ..RWRW...
 ..WWWW...
 morador Brita, tecelã | 7c2434 e0ac7e b9b4ac
+traje cacheado colete saia nada tecido idoso baixinho oculos
 fala A água desce da montanha, move a fábrica e segue sem pedir recibo.
 fala O fio passa dentro da luva em duas cores. Por fora é desenho, por dentro é calor.
 fala Chove tanto que a ovelha já vem lavada. É o que contamos aos turistas.
@@ -1584,6 +1665,7 @@ R..R.R..R
 ..C.C....
 ..CCC....
 morador Mons, dos guarda-chuvas | e0bd4c e0ac7e 6a4430
+traje cacheado camisa botas palha cesto oculos suspensorio
 fala Chove uns duzentos e tantos dias por ano. Nos outros, eu descanso a voz.
 fala As casas do cais são tortas e coloridas. Sobraram de muitos incêndios e continuam de pé.
 fala Sete montanhas em volta. As nuvens entram, gostam e não acham a saída.
@@ -1607,6 +1689,7 @@ C.C.C.C.C
 .Y..C..Y.
 ..CYCYC..
 morador Leopoldine, bilheteira | 6d3a4c f0c49a 6a6a6c
+traje longo uniforme calca quepe bandeira alto
 fala A roda-gigante é de 1897 e gira devagar. Quem tem pressa vê menos cidade.
 fala No café, um expresso dá direito à mesa, ao jornal e a uma tarde de silêncio.
 fala Vendi um bilhete só de ida e a moça voltou por outro caminho. Também vale.
@@ -1626,6 +1709,7 @@ OOOYNYOOO
 ....O....
 ....O....
 morador Etelka, do forte | 5c6c44 d79c6c 2b2320
+traje cacheado casaco saia quepe lanterna brinco alto oculos
 fala O forte tem quilômetros de corredor e nunca foi tomado. Eu já me perdi, o que é parecido.
 fala Do outro lado da ponte a cidade tem o mesmo nome com sotaque. Somos primas.
 fala O Danúbio aqui é fronteira só no mapa. Os patos votam nos dois lados.
@@ -1645,6 +1729,7 @@ YBbBbBbBY
 .YbbbbbY.
 ..YYYYY..
 morador Lajos, das termas | 5c9cc0 e0ac7e e8e2d2
+traje curto avental calca lenco sacola idoso
 fala Jogo xadrez dentro d'água há vinte anos. O bispo flutua, a rainha afunda.
 fala Buda é o morro, Peste é a planície. O rio passa no meio e não toma partido.
 fala A água sai quente da terra. Alguém deixou ligada no tempo dos romanos.
@@ -1664,6 +1749,7 @@ B...G...B
 BB.GGG.BB
 .BBGGGBB.
 morador Ilonka, ceramista | 2c7c6c f0c49a 9c4a2c
+traje coque avental saia boina pincel brinco alto
 fala A prefeitura parece feita de biscoito. Já peguei um turista cheirando a parede.
 fala Aqui se dá bom-dia em três línguas antes do café. Depois a gente mistura.
 fala Os azulejos têm tulipas que não existem em jardim nenhum. Melhor: não precisam de água.
@@ -1683,6 +1769,7 @@ placa tijolo 34546c c88c58 ffffff
 .WWWWWWW.
 .WCWCWCW.
 morador Vojin, relojoeiro da torre | 4c5c7c e0ac7e b9b4ac
+traje cacheado colete calca nada relogio idoso oculos barba baixinho gravata
 fala No relógio da fortaleza o ponteiro grande marca as horas. É para o barqueiro ver de longe.
 fala Todo mundo aqui chega na hora errada pelo menos uma vez. Depois, combina na torre.
 fala Embaixo da fortaleza há quilômetros de túneis. O frio de lá é de outro século.
@@ -1702,6 +1789,7 @@ placa petitpave c8d8dc 54606c 2c3840
 ...WWW...
 ...O.O...
 morador Milena, livreira de rua | 8c4438 d79c6c 2b2320
+traje longo paleto saia nada livro brinco largo
 fala Vim com uma caixa de livros e uma cadeira. A cadeira já foi vendida quatro vezes.
 fala Da fortaleza se vê o Sava entrar no Danúbio. Todo fim de tarde tem plateia.
 fala O pardal é o dono da calçada. A gente anda, ele autoriza.
@@ -1721,6 +1809,7 @@ KYYWKWYYK
 KYYYWYYYK
 KKKKKKKKK
 morador Desanka, tecelã de tapetes | 9c2430 e0ac7e e8e2d2
+traje trancas colete calca nada tecido idoso oculos brinco baixinho
 fala O tapete daqui não tem avesso. Quando um lado cansa, a gente vira e ele recomeça.
 fala Cada desenho tem nome: tartaruga, bomba, lua. Quem senta em cima deve escolher bem.
 fala Um metro e pouco por mês. O trem faz isso num piscar, mas não aquece os pés.
@@ -1740,6 +1829,7 @@ WWWWWWWWW
 .WNWNWNW.
 .WNWNWNW.
 morador Rayna, da fonte mineral | 3f7f78 f0c49a 5a3a24
+traje cacheado camisa calca lenco xicara brinco sardas
 fala A água sai morna da fonte pública. Traga garrafa e assunto, porque a fila conversa.
 fala Os paralelepípedos do centro são amarelos. Com chuva, a rua parece passada na manteiga.
 fala A montanha fica no fim do bonde. Dá para esquiar e voltar para o jantar.
@@ -1759,6 +1849,7 @@ KYKYYYKYK
 ..KYYYK..
 ...KKK...
 morador Zlatka, do teatro antigo | 7c3c5c d79c6c 6a6a6c
+traje rabo colete saia nada bandeira brinco alto
 fala O teatro romano ficou séculos debaixo da terra. Mal saiu, já tinha programação.
 fala As casas da cidade velha se alargam no andar de cima. Embaixo é rua, em cima é família.
 fala Sete colinas, e uma virou calçamento. Contamos sete do mesmo jeito.
@@ -1778,6 +1869,7 @@ WWWWWWWWW
 WNWNWNWNW
 WNWNWNWNW
 morador Nermin, dos sabonetes | 5a8a94 f0c49a 2b2320
+traje curto camisa calca nada sacola suspensorio sardas
 fala Faço sabonete em forma de fruta. Todo mês alguém morde um, e sempre volta para rir.
 fala Os quatro minaretes parecem dois de longe e quatro de perto. O arquiteto gostava de surpresa.
 fala A antiga estação virou universidade. Os alunos ainda chegam atrasados.
@@ -1797,6 +1889,7 @@ placa barco f4ecd8 1f5470 1c3c54
 KKKKKKKKK
 .KKKKKKK.
 morador Kemal, da balsa | 1f5470 d79c6c 6a4430
+traje curto camisa bermuda gorro remo gravata
 fala Os trilhos da Europa acabam ali. A Ásia fica a vinte minutos de balsa e um chá.
 fala O gato da plataforma dois é o chefe da estação. O chefe da estação confirma.
 fala Jogo rosca para as gaivotas. Elas acompanham a balsa e fazem a baldeação.
@@ -1820,6 +1913,7 @@ placa neon 2c2c4c e8607c ffe4e8
 .CYCCCYC.
 CCCCNCCCC
 morador Halina, dos letreiros | c4506c f0c49a b9b4ac
+traje ondulado camisa calca boina pincel idoso brinco
 fala Conserto neon antigo. Este aqui passou vinte anos apagado e acordou cantando.
 fala A cidade velha foi refeita tijolo por tijolo, olhando pinturas. É nova e lembra de tudo.
 fala A estação central fica embaixo da terra. Os trens entram de lanterna acesa, educados.
@@ -1839,6 +1933,7 @@ GGGGGGGGG
 .GGG.GGG.
 .G.....G.
 morador Rafalo, esperantista | 2c7c44 e0ac7e 6a4430
+traje careca paleto calca nada livro
 fala Aqui nasceu quem inventou uma língua para todos se entenderem. Bonan tagon, amigo.
 fala Ensino esperanto às terças. Tenho quatro alunos e quarenta países.
 fala Ao sul fica uma floresta muito antiga, com bisões. Eles não falam esperanto, mas escutam.
@@ -1858,6 +1953,7 @@ RRRRWRRRR
 bbbbbbbbb
 bBbbBbbBb
 morador Jagna, eclusista | 5c84a8 d79c6c c89858
+traje ondulado camisa calca palha remo brinco baixinho
 fala O canal tem dezoito eclusas. Eu abro a minha na manivela e no bom-dia.
 fala De caiaque se chega longe daqui, desde que não se tenha hora.
 fala A floresta tem lago dentro e o lago tem floresta dentro. Depende do vento.
@@ -1877,6 +1973,7 @@ RRRRKRRRR
 .RRWRWRR.
 ...RRR...
 morador Ramute, dos diabos | b83c3c e0ac7e 9c4a2c
+traje cacheado casaco botas nada jornal baixinho
 fala Temos um museu com três mil diabos. O mais bravo está perto do bebedouro.
 fala Aqui a largura do trilho muda. Você troca de trem e ganha oito centímetros e meio de mundo.
 fala Dois rios se encontram atrás do castelo. No fim da ponta tem sempre alguém pensando.
@@ -1896,6 +1993,7 @@ YYY..Y..W
 .GGGGGGGG
 GGGGGGGGG
 morador Vaidotas, carpinteiro | 7a5c3c d79c6c e8e2d2
+traje curto avental botas nada chave idoso cavanhaque largo
 fala Há uma colina com cruzes que ninguém consegue contar. Tentei e me emocionei no meio.
 fala Derrubaram a colina mais de uma vez. De manhã havia cruzes novas.
 fala Quando venta, as pequenas batem nas grandes. Parece chuva começando.
@@ -1915,6 +2013,7 @@ OKOO.OOON
 .....OOOO
 ....OOOOO
 morador Ilze, dos cavalos | 5c7c4c f0c49a c89858
+traje ondulado avental botas palha cesto alto sardas
 fala Os cavalos da ilha vivem soltos ao lado do palácio. É o jardim mais bem aparado da cidade.
 fala O palácio virou universidade de agronomia. Tem trator onde havia carruagem.
 fala Na primavera o rio sobe na campina. Os cavalos vão para o alto e fazem reunião.
@@ -1934,6 +2033,7 @@ YYYYYYY..
 ....C....
 .CCCCCCC.
 morador Janis, funileiro das torres | 4c6c74 e0ac7e 6a6a6c
+traje cacheado xadrez botas capacete martelo bigode alto
 fala O galo da torre gira com o vento. Antigamente avisava o porto; hoje me avisa do casaco.
 fala As fachadas têm caras de pedra por todo lado. Uma delas lembra a minha tia, e ela sabe.
 fala O mercado fica em antigos hangares de dirigível. As abóboras têm bastante espaço.
@@ -1953,6 +2053,7 @@ placa fio f0e4c4 a84c34 6c2414
 ....B....
 ...R.....
 morador Austra, das bengalas | c86a4c d79c6c b9b4ac
+traje ondulado casaco botas nada sacola idoso brinco
 fala Pinto bengalas desde menina. É o único lugar onde a gente quer uma antes de precisar.
 fala No outono o vale fica vermelho. O teleférico passa em silêncio, para não derrubar folha.
 fala Do outro lado tem uma caverna com nomes riscados há séculos. Amor antigo com letra ótima.
@@ -1972,6 +2073,7 @@ placa lisa 2c506c f0f0e8 ffffff
 ..WWWWW..
 CCCCCCCCC
 morador Peeter, das duas cidades | 34557c e0ac7e c89858
+traje ondulado paleto botas boina sacola bigode
 fala A fronteira passa no meio da cidade. Compro pão na Estônia e manteiga na Letônia.
 fala Há um balanço bem em cima da linha. Vai para um país, volta para o outro.
 fala Do lado de lá a cidade se chama Valka. Uma letra de distância, a pé.
@@ -1991,6 +2093,7 @@ BWCCBCCWB
 BBBWBWBBB
 ...BBB...
 morador Maarja, bibliotecária | 2c5c84 f0c49a 9c4a2c
+traje cacheado sueter saia nada livro oculos sardas
 fala A universidade é de 1632. Os prazos de devolução parecem da mesma época.
 fala Tem uma casa inclinada na praça e um museu dentro dela. Os quadros são os únicos retos.
 fala Na fonte, dois estudantes se beijam sob um guarda-chuva. São de bronze e não têm prova.
@@ -2010,6 +2113,7 @@ placa petitpave 3c4c5c e0d8c8 ffffff
 ..WWKWW..
 ..WWWWW..
 morador Kadri, do marzipã | c86a8c e0ac7e 2b2320
+traje careca avental calca cozinheiro pao barba
 fala Pinto bichinhos de marzipã. O porco-espinho leva uma hora e some em duas mordidas.
 fala As torres têm nomes. Uma delas se chama Margarida Gorda e nunca se ofendeu.
 fala No verão às onze da noite ainda é tarde. Durma quando lembrar.

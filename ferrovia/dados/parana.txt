@@ -15,6 +15,7 @@ placa petitpave 1f5a48 f4f0e2 ffffff 123a2e
 ...WNW...
 ....W....
 morador Dirceu, jornaleiro | 5a6a4c e0ac7e 6a6a6c
+traje curto camisa calca bone jornal
 fala O relógio da torre adianta dois minutos. É de propósito: assim ninguém perde o trem.
 fala Previsão de sol. Eu trouxe casaco, capa e cachecol.
 fala Vendi mais jornal no dia em que o trem atrasou do que na semana inteira.
@@ -35,6 +36,7 @@ GGGGGGGGG
 ....N....
 ....N....
 morador Neusa, costureira | c4573f a86c48 2b2320
+traje black avental saia nada tecido oculos brinco largo
 fala Trem bom é o que passa na hora do café. O seu passou.
 fala Eu conto os vagões. Se der ímpar, chove. Funciona metade das vezes.
 fala Meu neto acha que o maquinista me conhece. Dá uma buzinada, vai.
@@ -55,6 +57,7 @@ placa lambrequim f0c45c 9c6a30 4a3018
 .BbbBBBB.
 ..BBBBB..
 morador Seu Olavo, da nascente | 4c7a94 d79c6c e8e2d2
+traje curto camisa calca lenco sacola idoso barba largo
 fala A água que Curitiba bebe passa primeiro por aqui. Eu cumprimento cada balde.
 fala Está vendo aquele morro? Não dá para ver. Mas ele está lá.
 fala De manhã a neblina senta no banco antes de mim.
@@ -75,6 +78,7 @@ placa tora b07a4c 6a4428 3a2010 d8a874
 .N.......
 N........
 morador Bastião, lenhador | 9c4a3c e0ac7e 9c4a2c
+traje curto camiseta calca bone martelo cavanhaque
 fala Daqui para baixo é serra. Segure o chapéu.
 fala O túnel é escuro, mas é curto. A maioria das coisas é assim.
 fala Lenha empilhada direito aguenta até a próxima geada.
@@ -95,6 +99,7 @@ placa fio f6f4ea 2c6a78 1c4a58
 ....O.O..
 ...bObOb.
 morador Ivone, telegrafista | 3f7f8c f0c49a b9b4ac
+traje cacheado uniforme calca bone sacola idoso cavanhaque
 fala O telégrafo está desligado faz anos. Eu ainda respondo.
 fala A garça chega às seis e vai embora com o trem. Nunca comprou passagem.
 fala Já mandei a mesma mensagem três vezes: tudo bem por aqui.
@@ -115,6 +120,7 @@ CCCWWbCCC
 .WbWWWbW.
 WWWbWWWWW
 morador Marlene, fotógrafa | 8a5f94 7a4c34 2b2320
+traje cacheado vestido saia nada camera brinco
 fala A cachoeira nunca saiu igual em duas fotos. Eu tenho quatrocentas.
 fala Fique do lado esquerdo. Confie em mim.
 fala Já fotografei onze pedidos de casamento. Dez disseram sim.
@@ -135,6 +141,7 @@ placa rebites 3a444a 7a868a e8c878 1c2226
 .YYYKYYY.
 .YYYYYYY.
 morador Horácio, guarda-chaves | 34444c d79c6c e8e2d2
+traje repartido uniforme calca quepe bandeira idoso cavanhaque
 fala Perguntam se tem cadeado. Tem. Perdi a chave em 1974.
 fala Em dia de nuvem baixa, isto aqui é uma ilha.
 fala Quando você passa no viaduto, eu paro de varrer.
@@ -155,6 +162,7 @@ CCCCCCCCC
 CCGCCGCCC
 GGGGGGGGG
 morador Janaína, montanhista | d98a48 a86c48 2b2320
+traje longo sueter bermuda bone bengala largo
 fala Subi hoje cedo. Lá de cima o seu trem parece uma lagarta educada.
 fala Regra da montanha: o topo é metade do caminho.
 fala Se vir uma lanterna lá em cima, pisque o farol. É a minha irmã.
@@ -175,6 +183,7 @@ placa trama 2f5a9c dce8f4 f4f8ff
 .W.....W.
 .W.WWW.W.
 morador Tomé, desenhista | f4efe2 e0ac7e 5a3a24
+traje cacheado jardineira calca lenco pincel
 fala Desenho esta ponte desde menino. Ela melhorou bastante.
 fala Todo trilho reto é só uma curva com paciência.
 fala O engenheiro errou uma conta em 1884. Não digo onde. A ponte está ótima.
@@ -195,6 +204,7 @@ NN.N...NN
 bb.bbb.bb
 .bbb.bbb.
 morador Dona Alzira, canoeira | 3f7f78 7a4c34 d8d3c8
+traje trancas listrada saia boina remo idoso
 fala Antes do trem, tudo subia a serra no lombo. As mulas aposentaram contentes.
 fala O rio hoje está para conversa.
 fala Se cair o chapéu na água, me avise. Eu sei onde ele vai parar.
@@ -215,6 +225,7 @@ placa azulejo fcfaf0 2c5cb0 244c98 c8d4ec
 ...YYY...
 .........
 morador Zico, do barreado | faf4e2 d79c6c 2b2320
+traje curto avental calca bone cesto baixinho
 fala O barreado ficou doze horas no fogo. Você ficou quarenta segundos na estação. Pense nisso.
 fala Vire o prato. Se cair, a casa paga. Nunca caiu.
 fala Bala de banana não estraga. Também não sobra.
@@ -235,6 +246,7 @@ R.RRRRR.R
 .R.R.R.R.
 R..R.R..R
 morador Guto, catador de caranguejo | 6b8a54 a86c48 6a4430
+traje careca listrada botas bone vara largo
 fala Aqui não tem nada, dizem. Tem mangue, tem guará e tem eu.
 fala O caranguejo anda de lado porque não tem pressa de chegar.
 fala Maré cheia às cinco. O trem passa, a água nem repara.
@@ -255,6 +267,7 @@ placa bandeira f8efd8 6a3a5c 5a2a4c 3a8a4c ffffff c83c34
 ...PPP...
 ....P....
 morador Nonna Giulia, das uvas | 6d4a7c f0c49a e8e2d2
+traje longo camisa botas palha cesto idoso brinco oculos gravata
 fala Minha avó veio da Itália e desceu aqui por engano. Que engano bonito.
 fala Come alguma coisa, você está magro. E o trem também.
 fala A parreira é mais velha do que a estação. Ela que manda.
@@ -275,6 +288,7 @@ YY..Y..YY
 .YYYYYYY.
 ...YYY...
 morador Jorge, estivador | 34557c 7a4c34 2b2320
+traje careca camiseta calca bone mala
 fala Tudo que chega aqui queria ir para longe. Menos eu.
 fala O mar é a última estação. Ou a primeira, depende do lado.
 fala Navio apita grosso, trem apita fino. De noite eles conversam.
