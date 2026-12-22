@@ -33,7 +33,7 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 
 ## Jogar
 
-![A plataforma de Curitiba no painel](ferrovia/assets/plataforma.png)
+![A plataforma de Finse, na neve da Noruega, no painel](ferrovia/assets/plataforma.png)
 
 - **Ferrovias.** São 77, com 840 paradas: 16 no Brasil, 33 na Europa e 28 nos Estados Unidos. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado. No norte, neva no inverno.
 - **Grande viagem.** No fim de uma linha, o trem entra num túnel e sai em outra ferrovia. O condutor escolhe o caminho e alterna os continentes; no atlas, `r` monta o seu roteiro e `v` faz o trem ficar na linha. Com alguém de nome a bordo ou com reserva, ele não vai embora.
