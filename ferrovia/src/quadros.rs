@@ -611,7 +611,7 @@ fn quadro(t: &mut Tela, qual: Q, x: i32, base: i32, h: i32, s: u64, cx: &Cx) {
             }
             item(t, Item::Galpao, x + 196, base - 1, h, s, q);
             t.araucaria(x + 236, base, h * 11 / 10, s);
-            t.arvore(x + 258, base, h * 3 / 4, 0xd98fb0, s);
+            item(t, Item::Ipe, x + 258, base, h, s, q);
         }
         Q::Lagoa => {
             t.arvore(x + 24, base, h * 11 / 10, folha, s);

@@ -12,10 +12,11 @@ struct Contorno {
     terra: Vec<Vec<Ponto>>,
     vizinhos: Vec<Vec<Ponto>>,
     divisas: Vec<Vec<Ponto>>,
+    lagos: Vec<Vec<Ponto>>,
 }
 
-fn contornos() -> &'static [Contorno; 3] {
-    static C: OnceLock<[Contorno; 3]> = OnceLock::new();
+fn contornos() -> &'static [Contorno; 4] {
+    static C: OnceLock<[Contorno; 4]> = OnceLock::new();
     C.get_or_init(|| {
         let mut v: Vec<Contorno> = Vec::new();
         for l in include_str!("../dados/contornos.txt").lines().filter(|l| !l.starts_with('#')) {
@@ -23,7 +24,13 @@ fn contornos() -> &'static [Contorno; 3] {
             if tipo.starts_with('@') {
                 let n: Vec<f32> = resto.split(' ').filter_map(|x| x.parse().ok()).collect();
                 let caixa = n.try_into().unwrap_or([0.0, 0.0, 1.0, 1.0]);
-                v.push(Contorno { caixa, terra: Vec::new(), vizinhos: Vec::new(), divisas: Vec::new() });
+                v.push(Contorno {
+                    caixa,
+                    terra: Vec::new(),
+                    vizinhos: Vec::new(),
+                    divisas: Vec::new(),
+                    lagos: Vec::new(),
+                });
                 continue;
             }
             let p = resto.split(' ').filter_map(|p| p.split_once(','));
@@ -32,6 +39,7 @@ fn contornos() -> &'static [Contorno; 3] {
                 match tipo {
                     "t" => c.terra.push(p),
                     "v" => c.vizinhos.push(p),
+                    "l" => c.lagos.push(p),
                     _ => c.divisas.push(p),
                 }
             }
@@ -108,10 +116,35 @@ fn traco(
     }
 }
 
+/// O Alasca fica longe demais: vai num quadro à parte, como nos mapas de escola.
+fn no_alasca(lat: f32, r: Regiao) -> bool {
+    r == Regiao::Eua && lat > 54.0
+}
+
 /// Desenha a região. `trem` é onde o trem está, se a linha dele é desta região.
 pub fn mapa(c: &mut Canvas, w: i32, h: i32, r: Regiao, acesa: &str, trem: Option<(f32, f32)>, tempo: f32) {
+    let (longe, perto): (Vec<_>, Vec<_>) = da_regiao(r).into_iter().partition(|l| no_alasca(l.estacoes[0].lat, r));
+    let la = trem.filter(|p| no_alasca(p.1, r));
+    quadro(c, (w, h), &contornos()[r as usize], &perto, acesa, trem.filter(|_| la.is_none()), tempo);
+    if longe.is_empty() {
+        return;
+    }
+    let (lw, lh) = (82, 58);
+    let y = h - lh - 32;
+    c.rect(3, y - 1, lw + 2, lh + 2, 0x6e5a40);
+    c.window(4, y, lw, lh, |c| quadro(c, (lw, lh), &contornos()[3], &longe, acesa, la, tempo));
+}
+
+fn quadro(
+    c: &mut Canvas,
+    (w, h): (i32, i32),
+    k: &Contorno,
+    linhas: &[&Linha],
+    acesa: &str,
+    trem: Option<Ponto>,
+    tempo: f32,
+) {
     const MAR: Rgb = 0x9cc4cc;
-    let k = &contornos()[r as usize];
     let pr = Projecao::nova(k.caixa, w, h);
     c.rect(0, 0, w, h, MAR);
     for y in (3..h).step_by(9) {
@@ -139,7 +172,13 @@ pub fn mapa(c: &mut Canvas, w: i32, h: i32, r: Regiao, acesa: &str, trem: Option
             traco(c, q[0], q[1], |c, x, y| c.set(x, y, 0xd2c39c));
         }
     }
-    let linhas = da_regiao(r);
+    for p in &k.lagos {
+        let p = em(p);
+        preenche(c, &p, h, MAR);
+        for i in 0..p.len() {
+            traco(c, p[i], p[(i + 1) % p.len()], |c, x, y| c.set(x, y, 0x84aeb8));
+        }
+    }
     for l in linhas.iter().filter(|l| l.id != acesa).chain(linhas.iter().filter(|l| l.id == acesa)) {
         let viva = l.id == acesa;
         let p: Vec<_> = l.estacoes.iter().map(|e| pr.em((e.lon, e.lat))).collect();

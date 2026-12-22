@@ -140,6 +140,8 @@ pub struct App {
     panel: Option<Surface>,
     strip_wanted: bool,
     game: Jogo,
+    /// Rolagem acumulada até completar um passo.
+    rolagem: f64,
     config: Config,
     theme: Watcher,
     som: Option<Som>,
@@ -574,6 +576,7 @@ pub fn run(game: Jogo, listener: UnixListener, panel: bool) -> Result<(), Box<dy
         panel: None,
         strip_wanted: true,
         game,
+        rolagem: 0.0,
         config: Config::ler(),
         theme: Watcher::new(),
         som: None,
@@ -834,11 +837,20 @@ impl PointerHandler for App {
         events: &[PointerEvent],
     ) {
         for e in events {
-            let PointerEventKind::Press { button, .. } = e.kind else {
-                continue;
-            };
             let Some(kind) = self.kind_of(&e.surface) else {
                 continue;
+            };
+            let button = match e.kind {
+                PointerEventKind::Press { button, .. } => button,
+                PointerEventKind::Axis { vertical, .. } if kind == Kind::Panel && vertical.absolute != 0.0 => {
+                    self.rolagem += vertical.absolute;
+                    while self.rolagem.abs() >= 15.0 {
+                        self.game.roda(self.rolagem > 0.0);
+                        self.rolagem -= 15.0 * self.rolagem.signum();
+                    }
+                    continue;
+                }
+                _ => continue,
             };
             let Some(s) = self.surface(kind) else {
                 continue;

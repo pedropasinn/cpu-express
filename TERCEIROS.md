@@ -70,8 +70,8 @@ Dados das ferrovias:
 - Contornos do atlas: [Natural Earth](https://www.naturalearthdata.com), domínio público.
 - Quilômetros da linha Curitiba–Paranaguá e várias coordenadas: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Quilômetros e altitudes das outras linhas brasileiras: consultados em [Estações Ferroviárias do Brasil](http://www.estacoesferroviarias.com.br), que se apoia sobretudo no Guia Geral das Estradas de Ferro. Alguns valores são estimados.
-- Linhas da Europa: quilômetros consultados nos artigos da Wikipédia sobre cada ferrovia e conferidos com dados do © OpenStreetMap contributors (ODbL). Algumas distâncias e altitudes são estimadas.
-- Linhas dos Estados Unidos: quilômetros convertidos dos horários públicos de 2016 e altitudes do modelo de terreno do USGS, domínio público.
+- Linhas da Europa: quilômetros consultados nos artigos da Wikipédia sobre cada ferrovia e conferidos com dados do © OpenStreetMap contributors (ODbL), com o roteador [BRouter](https://brouter.de). Altitudes de modelos de terreno do [Open-Meteo](https://open-meteo.com) e do [OpenTopoData](https://www.opentopodata.org). Algumas distâncias e altitudes são estimadas.
+- Linhas dos Estados Unidos: quilômetros convertidos de horários da Amtrak de 1984 a 2016 e, nas linhas extintas, de tabelas históricas reunidas em american-rails.com, streamlinerschedules.com, wx4.org e alaskarails.org. Altitudes do modelo de terreno do USGS, domínio público. Algumas distâncias e altitudes são estimadas.
 
 O jogo não tem vínculo com nenhuma ferrovia ou operadora. Os nomes identificam as linhas reais.
 

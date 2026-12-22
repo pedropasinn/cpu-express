@@ -66,6 +66,8 @@ pub struct Jogo {
     pub conversa: bool,
     /// Região aberta no atlas das linhas, dentro da aba do mapa.
     pub atlas: Option<usize>,
+    /// Primeira linha à vista na lista do atlas.
+    pub rolo: usize,
     disco: Option<Disco>,
     maquina: Machine,
     acumulado: f32,
@@ -105,6 +107,7 @@ impl Jogo {
             historia_em: None,
             conversa: false,
             atlas: None,
+            rolo: 0,
             leitor: disco.is_some().then(leitor),
             disco,
             maquina: Machine::default(),
@@ -417,6 +420,11 @@ impl Jogo {
     }
 
     pub fn desenhar_painel(&mut self, c: &mut Canvas) {
+        if let Some(r) = self.atlas {
+            let n = atlas::da_regiao(Regiao::TODAS[r]).len();
+            let c = self.cursor.1.min(n.saturating_sub(1));
+            self.rolo = self.rolo.clamp((c + 1).saturating_sub(ui::LISTA), c).min(n.saturating_sub(ui::LISTA));
+        }
         ui::desenhar(self, c);
     }
 
@@ -642,6 +650,13 @@ impl Jogo {
             _ => {}
         }
         self.salvar();
+    }
+
+    /// Roda do mouse: anda na lista do atlas.
+    pub fn roda(&mut self, baixo: bool) {
+        if self.aba == Aba::Mapa && self.atlas.is_some() {
+            self.tecla(if baixo { Key::Down } else { Key::Up });
+        }
     }
 
     pub fn clique(&mut self, x: i32, y: i32) -> Ask {

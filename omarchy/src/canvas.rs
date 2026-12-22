@@ -211,11 +211,15 @@ impl Canvas {
             Mark::Grave => &[(1, 0), (2, 1)],
             Mark::Trema => &[(1, 1), (3, 1)],
             Mark::Circ => &[(2, 0), (1, 1), (3, 1)],
+            Mark::Caron => &[(1, 0), (3, 0), (2, 1)],
+            Mark::Comma => &[(2, 8), (1, 9)],
+            Mark::Slash => &[(1, 5), (2, 4), (3, 3)],
+            Mark::Ring => &[(2, -1), (1, 0), (3, 0), (2, 1)],
             Mark::Tilde => &[(1, 0), (2, 0), (4, 0), (0, 1), (3, 1)],
             Mark::Cedilla => &[(2, 7), (1, 8)],
         };
         for (dx, dy) in dots {
-            let dy = if mark == Mark::Cedilla { *dy } else { dy + top };
+            let dy = if matches!(mark, Mark::Cedilla | Mark::Comma | Mark::Slash) { *dy } else { dy + top };
             self.rect(x + dx * k, y + dy * k, k, k, c);
         }
     }
@@ -262,6 +266,10 @@ enum Mark {
     Grave,
     Circ,
     Trema,
+    Ring,
+    Caron,
+    Comma,
+    Slash,
     Tilde,
     Cedilla,
 }
@@ -272,6 +280,11 @@ fn decompose(ch: char) -> (char, Mark) {
         ("àèìòùÀÈÌÒÙ", "aeiouAEIOU", Mark::Grave),
         ("âêîôûÂÊÎÔÛ", "aeiouAEIOU", Mark::Circ),
         ("äëïöüÄËÏÖÜ", "aeiouAEIOU", Mark::Trema),
+        ("ćńśźýĆŃŚŹÝ", "cnszyCNSZY", Mark::Acute),
+        ("čšžřěňČŠŽŘĚŇ", "cszrenCSZREN", Mark::Caron),
+        ("șțȘȚ", "stST", Mark::Comma),
+        ("łŁøØ", "lLoO", Mark::Slash),
+        ("åÅ", "aA", Mark::Ring),
         ("ãõñÃÕÑ", "aonAON", Mark::Tilde),
         ("çÇ", "cC", Mark::Cedilla),
     ];

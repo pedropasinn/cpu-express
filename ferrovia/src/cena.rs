@@ -193,7 +193,8 @@ fn lugar_do_dia(m: &Mundo, trecho: usize, perto: usize) -> Lugar {
         neve: l.neva(trecho, mes),
         plano: l.plano(trecho),
         europa: l.regiao == crate::linha::Regiao::Europa,
-        frio: l.estacoes[trecho].lat > 47.0,
+        // O Mediterrâneo é ameno; do outro lado do Atlântico, a mesma latitude neva.
+        frio: l.estacoes[trecho].lat > if l.regiao == crate::linha::Regiao::Europa { 47.0 } else { 35.5 },
         nivel: m.nivel(perto),
         clima: Weather::Clear,
         var,

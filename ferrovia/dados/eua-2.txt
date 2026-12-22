@@ -1,0 +1,2147 @@
+# Estados Unidos, segunda parte. Ordem e distâncias: horários da Amtrak de 2016 e guias ferroviários antigos (milhas convertidas em km).
+# Moradores, falas e lembranças são ficção.
+
+
+@linha lake-shore | Lake Shore | eua
+rota De Boston a Chicago, pelos Berkshires e pela beira do Erie
+nota Corre desde outubro de 1975. Em Albany, os vagões de Boston se juntam aos de Nova York.
+
+* Boston | Boston | 0 | 5 | 42.35 | -71.06 | bocage
+predio neoclassica d0c8b8 6c7470
+placa esmalte f0e4cc 7c3028 5c2420
+....K....
+...NNN...
+..NNNNN..
+N.NNNNNNN
+NNNNNNN.N
+.NNNNNNNN
+..NNNNN..
+.........
+bBbBbBbBb
+morador Imani, remadora do Charles | 2c6a94 7a4c34 2b2320
+traje trancas camiseta bermuda bone remo alto
+fala Em 1773 jogaram o chá no porto. Até hoje aqui se toma café gelado em janeiro.
+fala As ruas do centro fazem curva sem motivo. Culpam as vacas, e as vacas negam.
+fala O rio Charles tem mais remo que peixe. O peixe já aprendeu a dar passagem.
+lembranca Saquinho de chá salgado | Pescado no porto. Ninguém teve coragem de provar.
+banca 7c3028 e8d8b0
+
+* Worcester | Worcester | 71 | 149 | 42.26 | -71.80 | outono
+predio torre f0ece0 7c8a88
+placa neon 3c1c2c f08098 ffe0e4
+.WW...WW.
+WRRW.WRRW
+WRRRWRRRW
+WRRRRRRRW
+.WRRRRRW.
+..WRRRW..
+...WRW...
+....W....
+.........
+morador Zélia, do vagão-lanchonete | f4efe2 d79c6c 5a3a24
+traje coque avental saia cozinheiro xicara brinco largo
+fala Aqui se fabricava lanchonete em forma de vagão. A minha nunca saiu do lugar nem atrasou.
+fala Contaram sete colinas, como em Roma. Depois acharam outras e ninguém quis trocar a placa.
+fala O cartão rendado de namorado é moda daqui desde 1847. O carteiro suspira em fevereiro.
+lembranca Renda de cartão | Papel recortado, um coração no meio e nenhum nome atrás.
+banca c43c4c f4e8d8
+
+* Pittsfield | Pittsfield | 243 | 315 | 42.45 | -73.25 | serra
+predio moderna b4604c 5c6468
+placa tabuas 3c5c44 d8c890 fff4d0
+.........
+..WWWWW..
+.WRWWWRW.
+WWWRWRWWW
+WWWRWRWWW
+WWWRWRWWW
+.WRWWWRW.
+..WWWWW..
+.........
+morador Caleb, vidraceiro | 5c7a94 f0c49a 9c4a2c
+traje curto jardineira calca nada martelo sardas suspensorio
+fala Em 1791 proibiram jogar bola perto da casa de reunião. Sou vidraceiro: fui contra.
+fala Um escritor daqui via o monte Greylock com neve e enxergava uma baleia.
+fala Eu olho o mesmo monte e enxergo segunda-feira. Por isso ele escreveu o livro e eu não.
+lembranca Costura de bola | Fio vermelho de uma bola que encontrou a janela.
+banca 3c5c44 c8dce0
+
+* Albany | Albany | 322 | 8 | 42.64 | -73.74 | rio
+predio gare c8a88c 4c6a70
+placa azulejo f4f8fa 2c5ca0 1c4480
+.........
+.O.OYO.O.
+.OOOYOOO.
+.OOOYOOO.
+..OOOOO..
+....G....
+.G..G..G.
+.GG.G.GG.
+..GGGGG..
+morador Saskia, varredora de maio | 34589c f0c49a e9c46a
+traje coque avental saialonga lenco vassoura brinco
+fala Em maio a gente lava a rua em traje holandês, antes da festa das tulipas. A rua gosta.
+fala Aqui o trem de Boston encontra o de Nova York. Um dos dois chega contando vantagem.
+fala A estação fica do outro lado do Hudson. Albany prefere ser vista de longe.
+lembranca Cerda de vassoura | Já lavou uma rua inteira antes do desfile.
+banca d86c28 2c5ca0
+
+* Utica | Utica | 476 | 127 | 43.10 | -75.22 | bocage
+predio neoclassica d8ccb0 7c6450
+placa lisa a8582c f8e8c8 fff8e8
+..WWWKK..
+.WWWWKKK.
+WWWWWKKKK
+WWWWWKKKK
+WWWWWKKKK
+WWWWWKKKK
+WWWWWKKKK
+.WWWWKKK.
+..WWWKK..
+morador Emina, da meia-lua | 6d4a7c f0c49a 6a4430
+traje longo sueter saialonga lenco sacola oculos
+fala Os bancos do saguão são aquecidos a vapor. No inverno a gente perde o trem de propósito.
+fala A bolacha daqui é metade preta, metade branca. Briga de irmão se resolve no meio.
+fala Vim da Bósnia, a vizinha veio de Mianmar. No ponto de ônibus, o assunto é a neve.
+lembranca Meia bolacha | A metade de chocolate. A outra ficou em Utica, por justiça.
+banca a8582c f8f0dc
+
+* Rochester | Rochester | 690 | 158 | 43.16 | -77.61 | milharal
+predio tijolo a8583c 4c5458
+placa rebites f0dc98 2c2c30 28201c
+.........
+..CCC....
+.CCCCC.R.
+KKKKKKKKK
+KKKCCCKKK
+KKCbbbCKK
+KKCbWbCKK
+KKKCCCKKK
+KKKKKKKKK
+morador Desta, fotógrafa de festa | c85c78 7a4c34 2b2320
+traje black paleto calca nada camera brinco cachecol
+fala Era a Cidade da Farinha e virou a Cidade das Flores. Em inglês, só mudou o cheiro.
+fala O rio Genesee corre para o norte e despenca no meio da cidade, sem pedir licença.
+fala Revelo filme no porão. Domingo em família, aqui, sempre veio em trinta e seis poses.
+lembranca Tampa de rolo de filme | Preta, redonda. Serve de copo para passarinho.
+banca 2c2c30 e8b83c
+
+* Buffalo | Buffalo | 789 | 206 | 42.91 | -78.73 | pacifico
+predio posto b8a898 58646c
+placa neve d8e8f0 3c5c80 24446c
+.........
+..NNN....
+.NNNNNN.W
+NNNNNNNNW
+NNNNNKNNN
+.NNNNNNNN
+.N.NN.NN.
+.N..N.N..
+WWWWWWWWW
+morador Stefania, dos silos | 5a6a4c e0ac7e e9c46a
+traje rabo jardineira botas capacete chave alto
+fala O trigo vinha pelo lago e, desde 1843, subia sozinho de elevador. Eu subo pela escada.
+fala A neve do lago cai num bairro e poupa o outro. A gente descobre na hora da pá.
+fala O bisão está em toda placa e em nenhum pasto por aqui.
+lembranca Trigo teimoso | Um grão que não quis subir no elevador.
+banca 3c5c80 e8c868
+
+* Erie | Erie | 937 | 206 | 42.12 | -80.08 | pacifico
+predio sobrado c89870 5c4c48
+placa barco 24405c e0c07c fff0d0
+....W....
+...WWN...
+..WWWNWW.
+..WWWNWWW
+.WWWWNWWW
+.....N...
+NNNNNNNNN
+.NYNYNYN.
+bBbBbBbBb
+morador Winslow, costura velas | 7a6a54 7a4c34 b9b4ac
+traje careca colete calca nada tecido idoso oculos barba
+fala A península se chama Quase Ilha, em francês. Ficou no quase e deu praia.
+fala Costuro vela para um brigue de 1813. Toda encomenda vem com pressa de batalha.
+fala O lago Erie é raso e se irrita depressa. Conheço gente assim.
+lembranca Ilhós de vela | De latão. O vento passou por ele sem agradecer.
+banca 24405c f0ead8
+
+* Cleveland | Cleveland | 1090 | 180 | 41.51 | -81.70 | pacifico
+predio moderna a8a49c 4c545c
+placa ferro 30343c d8a848 f8e4b0
+Y.......Y
+YY.CCC.YY
+YYCCCCCYY
+YYCCCCCYY
+.YCKCKCY.
+..CCCCC..
+..CCCCC..
+..CKKKC..
+...CCC...
+morador Bogdan, da mina de sal | d98a48 e0ac7e 6a6a6c
+traje curto jaleco botas capacete lanterna bigode largo
+fala Trabalho debaixo do lago Erie, numa mina de sal. Lá embaixo nunca chove.
+fala Na ponte há gigantes de pedra segurando carroça e caminhão. Cuidam do trânsito sem multar.
+fala No mercado, cada avó jura que o pierogi certo é o dela. Concordo com todas e almoço.
+lembranca Sal do fundo do lago | Uma pedrinha cinza. O lago em cima não sabe que ela saiu.
+banca 5c6c78 e8e4dc
+
+* Toledo | Toledo | 1262 | 180 | 41.64 | -83.54 | milharal
+predio moderna b0c4c4 40585c
+placa esmalte 18384c 7cc8c8 e8fcf8
+.........
+.GG...GG.
+GWKG.GWKG
+GGGGGGGGG
+GGGGGGGGG
+GRRRRRRRG
+.GGGGGGG.
+GG.GGG.GG
+GGG...GGG
+morador Nahla, conserta vitrais | 3f7f78 d79c6c 2b2320
+traje chanel jaleco calca nada pincel oculos baixinho
+fala Ohio e Michigan quase fizeram guerra por esta cidade, em 1835. Eu só briguei por vaga.
+fala Isto era a beira de um pântano enorme. Secaram tudo e ficou o apelido: cidade dos sapos.
+fala A cidade do vidro sempre tem serviço para mim. E muito cuidado com bola.
+lembranca Vareta de chumbo | Segurava o azul no lugar, num vitral de igreja.
+banca 7cc8c8 3c7c50
+
+* South Bend | South Bend | 1503 | 218 | 41.68 | -86.29 | pradaria
+predio posto c8b090 6c5444
+placa cordame e8d8b0 8c4c2c 5c2c18
+...NNN...
+.NNNNNNN.
+.NN.N.NN.
+NN..N..NN
+NNNNNNNNN
+NN..N..NN
+.NN.N.NN.
+.NNNNNNN.
+...NNN...
+morador Teófilo, dos raios de roda | 8c5c3c a86c48 b9b4ac
+traje curto colete calca boina martelo bigode suspensorio
+fala O rio desce para o sul, muda de ideia e volta. A cidade nasceu nessa dúvida.
+fala Aqui se fazia carroça, depois automóvel. A roda foi a mesma teimosa.
+fala Tem um canal de corredeira no centro. O pessoal desce de bote e volta para a reunião.
+lembranca Raio de roda | De carroça. Sozinho não anda, mas aponta bem.
+banca 8c4c2c d8b878
+
+* Chicago | Chicago | 1638 | 180 | 41.88 | -87.64 | pradaria
+predio neoclassica d8c8a8 6a7078
+placa lisa 1c4060 f0d048 fff8d8
+.........
+.........
+GG.....GG
+OOYOOOYOO
+RRRYRYRRR
+RRRRYRRRR
+OOOOOOOOO
+.OOOOOOO.
+.........
+morador Ewa, da salsicha | d8303c f0c49a e8e2d2
+traje chanel listrada calca bone nada idoso baixinho
+fala Mostarda, picles, tomate, pimenta. Se pedir ketchup, eu olho para o lado e espero passar.
+fala O senhor veio de Boston? Lá a salsicha é pequena e a história é comprida.
+fala O lago é ali. No inverno ele sobe a rua em forma de vento e pede um cachorro-quente.
+lembranca Semente de papoula solta | Caiu do pão. Os outros mil ficaram com a Ewa.
+banca d8303c f0d048
+
+
+@linha cardinal | Cardinal | eua
+rota De Washington a Chicago, pelo desfiladeiro do New River
+nota Corre só três dias por semana. Tem o nome da ave que é símbolo de todos os estados do caminho.
+
+* Washington | Washington | 0 | 16 | 38.90 | -77.01 | floresta
+predio neoclassica f0ece0 8c9490
+placa petitpave 5c2c34 d8b468 fff0d0
+.........
+.........
+WWWW.WWWW
+WCCWRWCCW
+WWWWRWWWW
+WCCWRWCCW
+WWWWRWWWW
+.WWWRWWW.
+....R....
+morador Thandi, encadernadora | 8a4a5c 7a4c34 6a6a6c
+traje trancas avental saialonga nada livro oculos brinco
+fala A biblioteca do Congresso tem livro demais para uma vida. Eu conserto só as lombadas.
+fala Escreva sem medo. Aqui até lista de compras de presidente ganha capa dura.
+fala Da estação dá para ver a cúpula. Ela parece perto até a gente ir a pé, em agosto.
+lembranca Retalho de lombada | Couro vinho, com metade de um título dourado: "Como não".
+banca 5c2c34 e8dcc0
+
+* Culpeper | Culpeper | 109 | 124 | 38.47 | -77.99 | serra
+predio tijolo a4503c 5c5450
+placa tabuas e8dcc0 3c4450 2c3038
+..KKKKK..
+.KKCCCKK.
+KKCCKCCKK
+KCCKKKCCK
+KCKKWKKCK
+KCCKKKCCK
+KKCCKCCKK
+.KKCCCKK.
+..KKKKKKK
+morador Percy, limpa películas | f4f4ec f0c49a b9b4ac
+traje repartido jaleco calca nada lanterna oculos alto
+fala Aqui perto havia um cofre contra o fim do mundo. Hoje guarda filme mudo, que não reclama.
+fala Washington mediu estas ruas em 1749, bem moço. Uma saiu torta e ninguém contou a ele.
+fala Limpo filme antigo quadro a quadro. O beijo leva a tarde inteira.
+lembranca Pontinha de película | Quatro quadros de alguém abrindo uma porta.
+banca 3c4450 c8b48c
+
+* Staunton | Staunton | 248 | 425 | 38.15 | -79.07 | outono
+predio tijolo b86c50 4c5c54
+placa bandeira 4c1c2c d8a848 fce8b8
+..WWWWW..
+.WWWWWWW.
+WWWWWWWWW
+WKKWWWKKW
+WKKWWWKKW
+WWWWKWWWW
+.WWWWWWW.
+..WKWKW..
+..WKWKW..
+morador Cordell, ponto de teatro | 4c2c44 a86c48 2b2320
+traje ondulado paleto calca feltro livro cavanhaque gravata
+fala O teatro daqui copia um da Londres de Shakespeare. Deixam a luz acesa e o público corado.
+fala Sussurro a fala quando o ator esquece. Na vida eu também sei, mas ninguém pergunta.
+fala A ladeira é tanta que a minha casa tem porta da rua no porão e no sótão.
+lembranca Caveira de papel machê | Fez Hamlet por duas temporadas. Não guardou rancor.
+banca 4c1c2c e8c878
+
+* White Sulphur | W. Sulphur | 398 | 587 | 37.79 | -80.30 | rio
+predio caiada f4f0e8 4c7c58
+placa esmalte 2c6c4c f8f4e0 ffffff
+.Y.Y.Y.Y.
+..YYYYY..
+YYYYOYYYY
+.YYOOOYY.
+YYYYOYYYY
+..YYYYY..
+.Y.YGY.Y.
+.GG.G.GG.
+..GGGGG..
+morador Opaline, dos dentes-de-leão | e0bd4c f0c49a e8e2d2
+traje cacheado vestido saialonga palha flores idoso baixinho
+fala Debaixo do hotel havia um abrigo secreto. O jornal contou em 1992 e o porteiro empalideceu.
+fala A água daqui cheira a ovo e diziam que curava tudo. Pelo menos ninguém rouba o seu copo.
+fala Nossa flor é mato no jardim dos outros. Aqui ela ganha festa na primavera.
+lembranca Dente-de-leão inteiro | Num vidrinho, sem vento. Um pedido guardado para depois.
+banca 2c6c4c f0d458
+
+* Hinton | Hinton | 470 | 425 | 37.67 | -80.89 | abismo
+predio gare 9c4c38 6c4838
+placa rebites 3c3c40 c87840 fce0b8
+.........
+.CCCCCCC.
+CCCCCCCCC
+.CCCCCCC.
+....N....
+....N....
+....N....
+....N....
+....N....
+morador Lorna, da turma de trilho | e07a34 a86c48 9c4a2c
+traje rabo uniforme botas capacete chave sardas alto
+fala Dizem que John Henry venceu a máquina num túnel aqui perto. O martelo ainda pesa na prosa.
+fala O Greenbrier entra no New River logo ali. Um perde o nome, o outro ganha corpo.
+fala Chamam de Rio Novo e dizem que é dos mais velhos do mundo. Batizaram com pressa.
+lembranca Ponta de broca | De furar rocha. Está gasta; a montanha, nem tanto.
+banca c87840 5c5c60
+
+* Thurmond | Thurmond | 525 | 327 | 37.96 | -81.08 | floresta
+predio tabuas d8c088 5c5c5c
+placa tora 6c4c34 2c241c fff0d0
+.........
+..KK.KK..
+.KKKKKKK.
+KKKKKKKKK
+CCCCCCCCC
+.CCCCCCC.
+.CCCCCCC.
+..K...K..
+YYYYYYYYY
+morador Harlan, guarda do depósito | 5a6a4c e0ac7e 6a4430
+traje curto uniforme calca feltro chave barba
+fala O censo de 2020 contou cinco moradores. Se um espirra, a cidade inteira deseja saúde.
+fala A rua principal é o trilho. Olhe para os dois lados e cumprimente o maquinista.
+fala Já teve dois hotéis e dois bancos cheios de dinheiro do carvão. Sobrou o eco, educado.
+lembranca Cartão do censo | Cabe a população inteira, com apelido e tudo.
+banca 5c5c5c d8a848
+
+* Huntington | Huntington | 713 | 173 | 38.42 | -82.44 | rio
+predio moderna b07858 4c4c50
+placa cordame 1c4c5c f0e0b0 fff8e0
+......C..
+..WWW.C..
+..WbW.C..
+.WWWWWW..
+.WbWbWW..
+WWWWWWWWK
+RRRRRRRRK
+.RRRRRRRK
+bBbBbBbBb
+morador Royce, empurra barcaças | b84c34 7a4c34 2b2320
+traje curto xadrez botas gorro lanterna barba largo
+fala O fundador da ferrovia deu à cidade o próprio nome. Economizou na conversa.
+fala Do outro lado do rio é Ohio, e logo ali começa Kentucky. Meu rádio fala três sotaques.
+fala Barcaça não vira na curva: ela pensa no assunto. Eu começo a pedir antes do almoço.
+lembranca Estopa de convés | Limpou graxa de três estados e ainda cheira a rio.
+banca 1c4c5c c84c38
+
+* Maysville | Maysville | 871 | 156 | 38.65 | -83.77 | varzea
+predio sobrado a85844 e8e4d8
+placa tijolo e8dcc4 b06048 6c2c1c
+.......YY
+......YYY
+.....YYY.
+....CCY..
+...CCC...
+..NNC....
+.NNN.....
+NNN......
+NN...BBBB
+morador Imelda, retoca o muro | 5c9cc0 d79c6c 6a6a6c
+traje chanel camisa calca bone pincel idoso oculos
+fala O muro segura a enchente do Ohio. Já que estava de pé, pintamos nele a história da cidade.
+fala Retoco um bisão todo verão. Ele já me conhece e vira o melhor lado.
+fala No mural, o rio nunca sobe. Pinto a água três dedos mais baixa, por garantia.
+lembranca Casquinha de mural | Um lado é tijolo, o outro é céu de 1790.
+banca 5c9cc0 b06048
+
+* Cincinnati | Cincinnati | 970 | 152 | 39.11 | -84.54 | milharal
+predio cupula e0cca0 5c7c80
+placa trama 2c4458 f0b8a0 ffe8dc
+.WW......
+WWWW.....
+.WWWW....
+..WWpppp.
+.pppppKpp
+pppppppRR
+.ppppppp.
+.pp...pp.
+.pp...pp.
+morador Rosalind, dos cochichos | 3c6c74 7a4c34 2b2320
+traje longo uniforme saia quepe nada brinco
+fala O saguão é meia cúpula. Cochiche num canto e a parede entrega tudo do outro lado.
+fala O chili daqui vai por cima do macarrão e leva canela. Não discuta de barriga vazia.
+fala Temos porcos com asas na beira do rio. Quando duvidam de mim, eu aponto para eles.
+lembranca Pastilha de mosaico | Rosa-claro. Falta na bochecha de um operário de parede.
+banca f0b8a0 5c7c80
+
+* Indianapolis | Indianápolis | 1168 | 216 | 39.76 | -86.16 | pradaria
+predio torre 9c4c3c 505860
+placa ferro c83c34 f4ece0 ffffff
+KWWKKWWKK
+KWWKKWWKK
+KKKWWKKWW
+KKKWWKKWW
+KWWKKWWKK
+KWWKKWWKK
+N........
+N........
+N........
+morador Dwayne, da bandeirada | f4f4f0 7a4c34 b9b4ac
+traje careca camisa calca bone bandeira bigode suspensorio
+fala A primeira estação união do mundo foi aqui. Antes, cada trem chegava na sua e ninguém se via.
+fala A cidade gira em torno de uma praça redonda. Em maio, gira mais depressa.
+fala Balanço a bandeira quadriculada e o carro para. Com o trem ainda não funcionou.
+lembranca Quadradinho preto | De uma bandeira de chegada. O branco foi para o vencedor.
+banca c83c34 e8e4dc
+
+* Crawfordsville | Crawfordsv. | 1244 | 227 | 40.04 | -86.90 | milharal
+predio tabuas e4d8bc 7c4c3c
+placa montanha 5c6c60 e4d8b8 fff8e4
+W.W.W.W.W
+W.WWWWW.W
+.WWWWWWW.
+..WWWWW..
+...WWW...
+....W....
+....C....
+....W....
+...WCW...
+morador Arlene, caça-fósseis | b08c4c f0c49a 9c4a2c
+traje cacheado xadrez botas palha martelo sardas largo
+fala O riacho guarda lírios de pedra que nunca foram flor. Eram bichos do mar, elegantes.
+fala A cadeia antiga girava feito carrossel, com os presos dentro. O xerife tocava a manivela.
+fala Um general daqui escreveu Ben-Hur. Corrida de biga, hoje, só com carrinho de mercado.
+lembranca Anel de lírio de pedra | Miudinho, com furo no meio. O mar foi embora e esqueceu.
+banca 5c6c60 e0b888
+
+* Chicago | Chicago | 1484 | 180 | 41.88 | -87.64 | milharal
+predio neoclassica d8c8a8 6a7078
+placa cascata e8f0f0 3c8c94 1c5c68
+.BBBBBBB.
+BBWBBBWBB
+BBWWBWWBB
+BBBWWWBBB
+BBBBWBBBB
+BBBBWBBBB
+BBBBWBBBB
+.BBBWBBB.
+...BBB...
+morador Nkechi, limpa-janelas | 3c8c94 7a4c34 2b2320
+traje rabo jardineira botas capacete tecido alto brinco
+fala Limpo janela lá no alto. Aceno para o escritório e só a planta responde.
+fala O rio se abre em três, feito um Y. Procure o desenho nas pontes; ele está por toda parte.
+fala O vento me cumprimenta de lado. Eu amarro o chapéu e a opinião.
+lembranca Pano de quarenta andares | Limpou uma nuvem inteira de um vidro só.
+banca 3c8c94 f0f4f4
+
+
+@linha pennsylvanian | Pennsylvanian | eua
+rota De Nova York a Pittsburgh, pela curva da Ferradura
+nota O trem tem este nome desde 1980. A curva da Ferradura, perto de Altoona, abriu em 1854.
+
+* Nova York | Nova York | 0 | 11 | 40.75 | -73.99 | metropole
+predio abobada d6cfc0 7fa0b0
+placa tijolo 8cb4cc 5c3c2c 28201c
+....N....
+...NNN...
+..NNNNN..
+.NNNNNNN.
+.NNNNNNN.
+.KKKKKKK.
+.NNNNNNN.
+.K.K.K.K.
+.K.K.K.K.
+morador Eliseu, das caixas-d'água | 7a5a3c a86c48 b9b4ac
+traje curto jaleco botas couro chave idoso bigode
+fala Os prédios guardam água em barril de madeira, no telhado. Eu aperto os aros.
+fala A estação fica debaixo da terra. A cidade só aparece depois que você paga o café.
+fala Lá de cima vejo quem rega planta às três da manhã. Somos muitos.
+lembranca Aro de barril mirim | Segurou o banho de um prédio inteiro.
+banca 5c3c2c 8cb4cc
+
+* Trenton | Trenton | 93 | 9 | 40.22 | -74.75 | varzea
+predio moderna a8b0b4 4c5c6c
+placa neon 1c2430 f04c3c ffb8a0
+.........
+..RRRRR..
+.R.R.R.R.
+R.R.R.R.R
+RRRRRRRRR
+CC.CCC.CC
+CC.CCC.CC
+BBbBBBbBB
+bBBBbBBBb
+morador Bianca, torneia louça | c8b8a4 f0c49a 5a3a24
+traje coque avental calca lenco nada brinco baixinho
+fala Na ponte está escrito: Trenton faz, o mundo leva. O mundo anda devagar para devolver.
+fala Cabo de muita ponte pênsil saiu daqui. A gente dá apoio à distância.
+fala Faço pires. A xícara é vaidade: sem pires, ela mancha a toalha e a reputação.
+lembranca Pires sem rumo | O fundo tem um número a lápis e uma digital de barro.
+banca f04c3c e8e0d4
+
+* Filadélfia | Filadélfia | 146 | 11 | 39.96 | -75.18 | bocage
+predio neoclassica d4c8a8 6c6c64
+placa lisa f0d8a0 5c3420 4c2818
+.NN...NN.
+NNNN.NNNN
+NN.NNN.NN
+NN..N..NN
+NN.NNN.NN
+.NNN.NNN.
+..NN.NN..
+.NNNNNNN.
+.........
+morador Odalys, dos pretzels | e8a04c a86c48 2b2320
+traje cacheado listrada saia lenco cesto brinco largo
+fala O pretzel daqui é macio e sai do forno grudado no vizinho. Feito as casas.
+fala O sino rachou e ficou mais famoso. Penso nisso quando queimo uma fornada.
+fala No saguão, um anjo de bronze segura um ferroviário no colo. Trem nenhum fez tanto.
+lembranca Grão de sal grosso | Caiu do pretzel. Atravessou a cidade no meu bolso.
+banca 5c3420 e8a04c
+
+* Lancaster | Lancaster | 256 | 106 | 40.05 | -76.31 | milharal
+predio gare a85440 5c5048
+placa azulejo f4ecd8 a83040 8c2030
+...RRR...
+.RRRRRRR.
+RRRYYYRRR
+RRYYYYYRR
+RRRYYYRRR
+.RRRRRRR.
+G..RRR..G
+.GG.G.GG.
+..GGGGG..
+morador Naomi, das conservas | 5c4c74 f0c49a e9c46a
+traje coque vestido saialonga gorro cesto sardas
+fala O mercado abre cedo e acaba quando acaba o pão. Chegue antes do pão.
+fala A rosa vermelha veio da Lancaster inglesa. A guerra das rosas ficou por lá.
+fala Passa charrete, passa ônibus, passa trem. Só o cavalo olha para você.
+lembranca Tampa de conserva | Dentro está escrito "beterraba, 3 de agosto".
+banca a83040 7c9c4c
+
+* Harrisburg | Harrisburg | 314 | 97 | 40.26 | -76.88 | rio
+predio tijolo 9c4838 6c4c40
+placa lambrequim 2c5c54 f0d468 fff4c0
+.........
+YY......Y
+YYY....YY
+KYYYYYYYY
+YYYYYYYYY
+..YYYYYY.
+..YYYYYY.
+..Y.Y.YY.
+..Y.Y..Y.
+morador Benoît, esculpe manteiga | 6b8a54 7a4c34 2b2320
+traje black sueter calca gorro nada cachecol cavanhaque
+fala Em janeiro, na feira agrícola, tem vaca esculpida em manteiga. Trabalho de casaco.
+fala O Susquehanna é tão largo e raso que a garça atravessa a pé e chega primeiro.
+fala A estação ainda cobre os trilhos com um telhado de madeira e aço. Os pombos aprovam.
+lembranca Papel de manteiga | Dobrado em quatro. Já embrulhou a orelha de uma vaca.
+banca 2c5c54 f0d468
+
+* Lewistown | Lewistown | 412 | 151 | 40.59 | -77.58 | outono
+predio caiada d8cdb8 6c4c3c
+placa tora e0c898 4c3020 3c2418
+.NN...NN.
+.NN...NN.
+.NN...NN.
+.NNNNNNN.
+.NKNNNKN.
+.NNNNNNN.
+..NNNNN..
+..CKCKC..
+...CCC...
+morador Ambrose, arquivista da via | 7a6a8c f0c49a e8e2d2
+traje repartido sueter calca nada jornal idoso oculos gravata
+fala Esta estação é de 1849. É a mais velha que a Ferrovia da Pensilvânia deixou de pé.
+fala Antes do trem havia o canal. A mula puxava o barco e decidia o horário.
+fala Guardo planta de vagão em gaveta comprida. Quem abre pela primeira vez espirra e se cala.
+lembranca Clipe do arquivo | Prendeu um horário de 1911 até anteontem.
+banca 4c3020 c8b48c
+
+* Huntingdon | Huntingdon | 472 | 190 | 40.48 | -78.01 | floresta
+predio tijolo b06c54 5c5c5c
+placa montanha 2c5048 e8dcb8 fffce8
+....C....
+...CCC...
+...CKC...
+...CCC...
+...KCC...
+...CCK...
+...CKC...
+..GCCCG..
+GGGGGGGGG
+morador Bea, aluga canoas | c86c3c e0ac7e 6a4430
+traje rabo camiseta bermuda palha remo sardas
+fala A cidade nasceu junto a uma pedra alta e fina. A de hoje é cópia, mas fica em pé igual.
+fala O Juniata acompanha o trem por muito tempo. Nunca comprou passagem.
+fala Tem um lago comprido aqui perto, todo em curvas. Já me perdi nele com mapa e com razão.
+lembranca Seixo do Juniata | Chato e redondo. Prometeu quicar cinco vezes.
+banca 4c7468 c86c3c
+
+* Altoona | Altoona | 526 | 362 | 40.52 | -78.40 | serra
+predio moderna 9c5840 40484c
+placa ferro 344c3c d8b060 fff0c8
+..YYYYY..
+.YYYYYYY.
+YYY...YYY
+YY.....YY
+YY..G..YY
+YY.GGG.YY
+YY.GGG.YY
+YY..N..YY
+YY.....YY
+morador Gilbert, conta vagões | 34445c d79c6c 6a6a6c
+traje curto xadrez calca bone binoculo oculos largo
+fala Na curva da Ferradura, quem vai no primeiro vagão acena para quem vem no último.
+fala Abriram a curva com picareta, pá e cavalo. O morro ainda não perdoou.
+fala Na semana eu conserto trem. No domingo subo de bondinho para ver trem passar.
+lembranca Caderneta de vagões | Só números, um risco a cada cinco e uma mancha de mostarda.
+banca d8b060 344c3c
+
+* Johnstown | Johnstown | 589 | 356 | 40.33 | -78.92 | outono
+predio abobada c0a078 5c5450
+placa cordame e0e4e0 b03c30 7c2420
+.......KK
+......KK.
+...RRRR..
+...RYYR..
+...RRRR..
+..KKK....
+.KK......
+KK.......
+K.....BBB
+morador Dorota, do plano inclinado | b03c30 f0c49a e8e2d2
+traje chanel uniforme saia quepe chave idoso
+fala O bondinho sobe a ladeira e leva até automóvel. O motorista vai de olhos fechados.
+fala Três enchentes grandes já entraram sem bater. O bonde também serve de saída.
+fala Lá de cima a cidade parece maquete. Dá vontade de arrumar uma casinha com o dedo.
+lembranca Bilhete de subida | A volta não foi picotada. Alguém gostou da vista.
+banca b03c30 c8d0cc
+
+* Latrobe | Latrobe | 649 | 307 | 40.32 | -79.39 | floresta
+predio gare a45c44 4c4844
+placa esmalte 8c2c4c fff4e0 ffffff
+...R..R..
+..WWNNpp.
+.WWWNNppp
+YWWWNNppY
+YYWWNNpYY
+.YYYYYYY.
+bbbbbbbbb
+.bbbbbbb.
+...bbb...
+morador Clement, das três bolas | fff0f0 7a4c34 2b2320
+traje repartido listrada calca boina xicara gravata bigode
+fala Em 1904 um rapaz da farmácia abriu a banana ao meio e pôs três bolas. Curou muita gente.
+fala A cereja vai por último. É a única regra da casa, e eu fiscalizo.
+fala Aqui o vizinho sabe o seu nome. Se não souber, pergunta e guarda.
+lembranca Colher comprida | Alcança o fundo da taça e o prato do vizinho.
+banca f0a0a8 f8e058
+
+* Pittsburgh | Pittsburgh | 715 | 226 | 40.44 | -79.99 | floresta
+predio cupula b08c6c 6c5848
+placa rebites 2c2c30 f0b82c ffe08c
+...Y.Y...
+..YY.YY..
+.Y.Y.Y.Y.
+Y..Y.Y..Y
+YYYYYYYYY
+...Y.Y...
+...Y.Y...
+BBbBBBbBB
+bBBBbBBBb
+morador Rashid, pinta pontes | f0b82c a86c48 2b2320
+traje curto jardineira botas capacete pincel barba alto
+fala São 446 pontes. Quando acabo a última demão, a primeira já descascou.
+fala Dois rios se juntam aqui e nasce o Ohio. Eu baixo o rádio nessa hora.
+fala Tem escada que no mapa é rua. O carteiro ganha perna, o caminhão ganha dúvida.
+lembranca Gota de amarelo-ponte | Secou redonda na bota. É a cor oficial de voltar para casa.
+banca f0b82c 2c2c30
+
+
+@linha silver-meteor | Silver Meteor | eua
+rota De Washington a Miami, dos pinheiros às palmeiras
+nota Nasceu em fevereiro de 1939 como trem de aço inoxidável entre Nova York e a Flórida.
+
+* Washington | Washington | 0 | 16 | 38.90 | -77.01 | rio
+predio neoclassica f0ece0 8c9490
+placa estrela 1c2444 c8d0dc f4f8ff
+....R....
+...RWR...
+...WWW...
+...WbW...
+...WWW...
+..RWWWR..
+.RRWWWRR.
+...YOY...
+....Y....
+morador Milton, lustra foguetes | 5a6a8c 7a4c34 b9b4ac
+traje careca uniforme calca nada tecido idoso oculos alto
+fala Tem um pedaço da Lua no museu e deixam encostar o dedo. Está gasto de tanto carinho.
+fala Lustro foguete por fora. Por dentro, só quem coube.
+fala A capital é cheia de rotatória com general a cavalo. Eles também procuram a saída.
+lembranca Flanela de museu | Já encostou na poeira de um foguete. Não lave.
+banca 1c2444 c8d0dc
+
+* Richmond | Richmond | 175 | 64 | 37.62 | -77.50 | floresta
+predio moderna a8584c 4c5054
+placa ferro d8d0bc 2c2c30 28242c
+.........
+...KKK...
+..KKYKK..
+YYKKKKK..
+..KKKKKK.
+..KKKKKKK
+...KKKKKK
+....N.NKK
+...NN.N..
+morador Quentin, do caiaque | 3f8f88 e0ac7e 9c4a2c
+traje espetado colete bermuda capacete remo sardas
+fala O rio James tem corredeira no centro. O pessoal desce de caiaque antes da reunião.
+fala Há um cruzamento com três trilhos, um por cima do outro. O do meio nunca sabe se chove.
+fala O poeta do corvo cresceu aqui. Os corvos cobram direitos autorais em milho.
+lembranca Pena de corvo | Ninguém perguntou nada a ela. Melhor assim.
+banca 2c2c30 b8a878
+
+* Rocky Mount | Rocky Mount | 378 | 35 | 35.94 | -77.80 | bocage
+predio gare a4543c 5c5c60
+placa tabuas e8d4b0 5c3c2c 3c2418
+.NNNNNNN.
+NNNNNNNNN
+..WWWWW..
+..WCWCW..
+..WWWWW..
+..WCWCW..
+..WWWWW..
+NNNNNNNNN
+.NNNNNNN.
+morador Geneva, do molho de vinagre | c4573f 7a4c34 6a6a6c
+traje black avental saia nada nada largo brinco
+fala O churrasco daqui leva vinagre e pimenta. Quem pede molho doce recebe orientação.
+fala O rio Tar cai nas pedras e tocava a fiação. Hoje, lá dentro, se faz cerveja.
+fala O monte rochoso do nome é um punhado de pedra na beira do rio. Não procure neve.
+lembranca Rolha de vinagre | Um cheiro só e você volta para a mesa da Geneva.
+banca c4573f f0e4cc
+
+* Fayetteville | Fayetteville | 523 | 31 | 35.06 | -78.88 | floresta
+predio chale b4604c 5c6c64
+placa petitpave 3c5c44 f0c0cc fff0f4
+...WWW...
+...WpW...
+...WWW...
+WWWWGWWWW
+WpWGYGWpW
+WWWWGWWWW
+...WWW...
+...WpW...
+...WWW...
+morador Soon-ja, dos cornisos | e08898 e0ac7e 6a6a6c
+traje chanel jardineira calca palha flores idoso baixinho
+fala Muita cidade se chama Lafayette. Esta foi a primeira, e ele veio conferir em 1825.
+fala A estação imita casa holandesa. Só falta o frio.
+fala Em abril o corniso floresce de uma vez. Parece que a rua inteira pendurou lençol.
+lembranca Flor de corniso | Quatro pétalas, cada uma com uma mordidinha na ponta.
+banca f0c0cc 3c5c44
+
+* Florence | Florence | 657 | 43 | 34.20 | -79.76 | pantano
+predio tijolo b0644c 54585c
+placa lisa f0c840 28282c 28201c
+WW.....WW
+WWW...WWW
+.WWW.WWW.
+..WWWWW..
+...WWW...
+..WWWWW..
+.WWWKWWW.
+WWW.K.WWW
+WW..K..WW
+morador Cyrus, agulheiro de folga | 34445c 7a4c34 e8e2d2
+traje careca camisa calca quepe lanterna idoso suspensorio barba
+fala O dono da ferrovia deu o nome da filha ao entroncamento. A moça virou baldeação.
+fala Três linhas se cruzavam aqui. A cidade veio depois, vender sanduíche a quem esperava.
+fala De noite para um trem que leva os carros junto com os donos. Os carros dormem melhor.
+lembranca Trava de agulha | Decidia entre o norte e o mar. Hoje só segura a porta.
+banca 28282c f0c840
+
+* Charleston | Charleston | 809 | 9 | 32.87 | -80.00 | varzea
+predio sobrado d8c8b0 5c7070
+placa bandeira f8f0e0 4c8c94 2c5c64
+.K.......
+KKK..N...
+ppp.NNN..
+ppp.YYYKK
+pbp.YbYKK
+ppp.YYYbb
+pbp.YbYbW
+pNp.YNYbb
+CCCCCCCCC
+morador Ernestine, trança capim | e8c878 7a4c34 e8e2d2
+traje trancas vestido saialonga palha cesto idoso brinco
+fala Minha avó trançava este cesto, e a avó dela também. O desenho veio da África na memória.
+fala Dizem que cada casa da rua da baía ganhou uma cor para o marinheiro achar a sua.
+fala Maré alta entra na rua sem cerimônia. A gente tira o sapato e continua a conversa.
+lembranca Argola de capim-doce | O começo de um cesto. O resto é com você.
+banca 4c8c94 d8b468
+
+* Savannah | Savannah | 972 | 5 | 32.08 | -81.15 | pantano
+predio posto b8a490 5c5c54
+placa lambrequim 2c4c44 c8b478 f8f0d0
+..GGGGG..
+.GGGGGGG.
+GGGGGGGGG
+GCGGNGGCG
+C.C.N.C.C
+C.C.N.C.C
+..C.N...C
+...NNN...
+.GGGGGGG.
+morador Beaumont, varre praças | 6b8a54 d79c6c b9b4ac
+traje ondulado camisa calca palha vassoura cavanhaque alto
+fala São 22 praças. Quem marca encontro "na praça" janta sozinho.
+fala A barba-de-velho não é musgo nem barba: é parente do abacaxi. Prefere não comentar.
+fala A rua do rio tem calçamento de lastro de navio. Salto alto, ali, é esporte.
+lembranca Fiapo de barba-de-velho | Cinza e leve. Pendure numa árvore e espere cem anos.
+banca 2c4c44 c8b478
+
+* Jacksonville | Jacksonville | 1210 | 6 | 30.37 | -81.72 | rio
+predio moderna c8a888 6c5c50
+placa barco 1c3c64 78b8e0 e8f8ff
+..b...b..
+..b...b..
+..bbbbb..
+..b...b..
+.bb...bb.
+bbbbbbbbb
+bbbbbbbbb
+..C...C..
+BBCBBBCBB
+morador Amos, pescador de tainha | 4c7a94 a86c48 6a6a6c
+traje curto camiseta bermuda bone peixe barba largo
+fala O rio St. Johns corre para o norte, com toda a calma. Quem tem pressa é a maré.
+fala A tainha pula sem motivo nenhum. É o único peixe daqui com senso de humor.
+fala A cidade é tão espalhada que gente do norte e gente do sul se escrevem cartas.
+lembranca Boia de tarrafa | Já viu o rio de cima e de baixo. Prefere não escolher.
+banca 1c3c64 e8b878
+
+* Palatka | Palatka | 1304 | 7 | 29.65 | -81.64 | pantano
+predio tijolo a85c48 8c4c3c
+placa tora f0e4c0 5c3c24 2c1c10
+....G....
+..GGGGG..
+...GGG...
+.GGGGGGG.
+..GGGGG..
+....N....
+...NNN...
+bbNNNNNbb
+bBbBbBbBb
+morador Verna, dos siris | 5c7a94 e0ac7e 9c4a2c
+traje rabo jardineira botas gorro cesto sardas baixinho
+fala Festa da azaleia em março, festa do siri em maio. Em abril a gente lava a louça.
+fala O cipreste do pântano dá tábua que não apodrece. A serraria fechou, as tábuas nem ligam.
+fala Temos um barranco cheio de flor dentro da cidade. Na Flórida, ladeira é atração.
+lembranca Tábua de cipreste | Um palmo. Passou anos na água e saiu elegante.
+banca c85c78 5c7c94
+
+* Orlando | Orlando | 1447 | 32 | 28.53 | -81.38 | pradaria
+predio missao f8f0e0 b8603c
+placa cascata 1c4c6c f8f8f0 ffffff
+..WWW....
+.WWKWW...
+OO..WW...
+....WW...
+...WW...W
+..WWWWWWW
+.WWWWWWWW
+..WWWWWW.
+BBBBBBBBB
+morador Nilda, dos pedalinhos | f08c4c d79c6c 5a3a24
+traje ondulado camiseta bermuda bone bandeira oculos
+fala Alugo pedalinho em forma de cisne. Os cisnes de verdade acham de mau gosto.
+fala Antes era tudo laranjal. Na noite fria ainda tem quem cubra a laranjeira do quintal.
+fala A chuva do verão chega de tarde com hora marcada. Dá para acertar o relógio, molhado.
+lembranca Bico de pedalinho | Laranja, de fibra. O cisne segue trabalhando sem ele.
+banca f08c4c 3c8cb0
+
+* West Palm Beach | W. Palm B. | 1769 | 7 | 26.71 | -80.06 | metropole
+predio castelo f0c8a8 b05c3c
+placa trama 1c4c44 f8b84c fff0c4
+......N..
+.....N.GG
+...OONGG.
+..OOOOO..
+.ROOOOOO.
+RROOOOOOO
+RRROOOOOO
+.RRROOOO.
+..RRRRO..
+morador Marvette, das mangas | f8b84c 7a4c34 2b2320
+traje black vestido saia lenco sacola brinco alto
+fala Cada quintal tem uma manga de nome diferente. A do vizinho cai sempre do lado de cá.
+fala A estação é de 1925 e tem enfeite de palácio espanhol. Ainda se arruma para sair.
+fala Em junho ninguém compra manga. A gente deixa na porta dos outros e corre.
+lembranca Pente de manga | Um caroço bem escovado. Virou peruca de boneca.
+banca f8b84c 2c6c58
+
+* Miami | Miami | 1873 | 1 | 25.85 | -80.26 | metropole
+predio moderna e8e8e4 3c8c9c
+placa neon 1c1c3c f05ca0 a0f8f0
+..WWWWW..
+..WKWWW..
+..WWWWW..
+..WWWKW..
+..CCCCC..
+..WKWKW..
+..WWWWW..
+..WKWKW..
+..WWWWW..
+morador Evelio, do dominó | f8f8f0 d79c6c e8e2d2
+traje repartido camisa calca palha xicara idoso oculos bigode
+fala No parque a gente joga dominó em silêncio. Quem grita é a pedra na mesa.
+fala O café vem num copo só, para dividir em copinhos. Quem toma sozinho não dorme até terça.
+fala Uma mulher com um laranjal convenceu o trem a vir até aqui. Está na estátua, sem sorrir.
+lembranca Dominó sem dupla | Um duplo-três. A mesa ainda está esperando.
+banca f05ca0 3cc8c0
+
+
+@linha downeaster | Downeaster | eua
+rota De Boston ao litoral do Maine, em fim de semana comprido
+nota Corre desde dezembro de 2001. Chega a Freeport e Brunswick desde novembro de 2012.
+
+* Boston | Boston | 0 | 3 | 42.37 | -71.06 | metropole
+predio moderna c8c0b0 58646c
+placa rebites 1c2438 e0a848 ffe8b0
+.CC...CC.
+C..C.C..C
+CCCC.CCCC
+CYYC.CYYC
+CYOC.COYC
+CYOC.COYC
+CYYC.CYYC
+CCCC.CCCC
+.........
+morador Maeve, sineira de igreja | 47706c f0c49a 9c4a2c
+traje cacheado sueter saialonga boina nada sardas cachecol
+fala Uma lanterna na torre era por terra, duas era pelo mar. Acenderam duas.
+fala Boston tem duas estações grandes e nenhum trilho entre elas. A ligação é por sua conta.
+fala Em 1919 um tanque de melaço estourou aqui perto. No calor, o bairro jura que ainda cheira.
+lembranca Fio de corda de sino | Oito sinos, uma corda cada. Este fio tocava o mais grave.
+banca 1c2438 e0a848
+
+* Haverhill | Haverhill | 55 | 15 | 42.77 | -71.09 | outono
+predio tijolo a45844 5c5454
+placa esmalte e8c8d0 6c2c44 5c2038
+.........
+RR.......
+RRRR.....
+RRRRRR...
+RR.RRRRR.
+RR...RRRR
+RR....RRR
+KK...KKKK
+.........
+morador Dulce, modelista de salto | 8a3c5c d79c6c 2b2320
+traje chanel avental saia nada tecido oculos brinco
+fala Em 1913, de cada dez sapatos do país, um saía daqui. O outro pé também.
+fala Chamavam a cidade de Rainha do Chinelo. Coroa em cima, calo embaixo.
+fala O Merrimack passa largo e calmo. É descanso: rio acima ele tocava tear.
+lembranca Palmilha número 36 | Com o nome da costureira do lado que ninguém vê.
+banca 6c2c44 e8c8a0
+
+* Exeter | Exeter | 82 | 18 | 42.98 | -70.96 | floresta
+predio tabuas e0d4b8 6c4c40
+placa cascata 2c5870 d0dce0 ffffff
+..C......
+.CCC.....
+CCCCCC..C
+CKCCCCCCC
+WWWWWWCCC
+.WWWWW..C
+...C.....
+W..W..W.W
+bWbbWbbWb
+morador Tobias, conta arenques | 5a6a4c f0c49a 6a4430
+traje espetado casaco botas gorro livro alto oculos
+fala Exeter foi capital do estado por catorze anos. Ainda arruma a cama para visita.
+fala Na queda d'água o rio vira maré. Metade da cidade é doce, metade é salgada.
+fala Na primavera conto os arenques que sobem o rio. Eles não contam comigo.
+lembranca Lápis à prova d'água | Escreveu 312 e um ponto de interrogação.
+banca 2c5870 d0dce0
+
+* Durham | Durham | 100 | 22 | 43.14 | -70.94 | bocage
+predio gare b87058 5c6058
+placa tijolo 34589c f0f4f8 ffffff
+...pppp..
+..pppppp.
+..pppppp.
+.WWWWWWWW
+..OOOOOO.
+..ONONOO.
+...OONO..
+...ONOO..
+....OO...
+morador Ravi, estudante de ostras | f0f4f8 a86c48 2b2320
+traje cacheado camiseta botas nada binoculo oculos barba
+fala A estação serve sorvete. Se o trem atrasa, ninguém reclama: muda de sabor.
+fala Este prédio veio desmontado de Massachusetts. Montaram tão bem que ele esqueceu.
+fala Crio ostras no rio das Ostras. Elas filtram a água e eu filtro os dados.
+lembranca Concha de ostra jovem | Um lado é pedra, o outro é lua.
+banca f0b8c8 34589c
+
+* Dover | Dover | 109 | 22 | 43.20 | -70.88 | outono
+predio moderna b0583c 48504c
+placa trama 7c2434 f0d8c8 fff0e8
+W.W...W.W
+.Y.....Y.
+W.W.R.W.W
+...RWR...
+..RWYWR..
+...RWR...
+W.W.R.W.W
+.Y.....Y.
+W.W...W.W
+morador Wulan, estampa chita | c85c78 d79c6c 2b2320
+traje coque avental saialonga nada tecido brinco baixinho
+fala O Cochecho passa por baixo da fábrica e ainda faz barulho de tear.
+fala Daqui saía chita estampada para o país inteiro. Minha cortina conta vantagem até hoje.
+fala Nome de porto inglês com penhasco branco. O nosso penhasco é de tijolo e tem janela.
+lembranca Bloco de estampa | Uma florzinha entalhada na madeira. Falta só a parede da sala.
+banca c85c78 f0d8c8
+
+* Wells | Wells | 135 | 41 | 43.32 | -70.61 | varzea
+predio tabuas b8c0b8 5c6c68
+placa tabuas 6c98a0 f0e4c0 14282c
+.........
+...NNN...
+..NNKNN..
+OONNNNN..
+...WKWNN.
+...WWWNNN
+....WWN..
+....O.O..
+YYYYOYOYY
+morador Constance, guarda ninhos | 8c9c7c f0c49a b9b4ac
+traje longo casaco calca palha binoculo oculos idoso
+fala A batuíra faz ninho na areia, sem mobília. Eu ponho a cordinha em volta e peço licença.
+fala Na estrada tem mais antiquário do que sinal. Toda cadeira já foi de um capitão.
+fala O brejo salgado troca de cor toda semana. Em outubro fica vermelho, de vergonha.
+lembranca Plaquinha de ninho | "Silêncio, casca fina." Pintada à mão.
+banca 5c7c84 e8d4a8
+
+* Saco | Saco | 161 | 19 | 43.50 | -70.45 | pacifico
+predio enxaimel c8a878 4c6c50
+placa lisa 2c5c84 f8f8f4 ffffff
+....W....
+....W....
+....W....
+....C....
+...WCWW..
+.WW.C..W.
+W...C....
+....C....
+GGGGGGGGG
+morador Philippe, eletricista | e0a03c e0ac7e 2b2320
+traje repartido uniforme botas capacete chave bigode suspensorio
+fala O telhado da estação foi feito de garrafa reciclada. Quando chove, quase faz espuma.
+fala Tivemos um cata-vento para dar luz à estação. O vento veio ver e não quis o emprego.
+fala A fábrica de tecido ficava numa ilha no meio do rio. O apito acordava as duas margens.
+lembranca Tampinha de telhado | Era refrigerante, virou abrigo. Sobe na vida quem pode.
+banca 5ca0c8 4c6c50
+
+* Old Orchard Beach | Old Orchard | 167 | 4 | 43.51 | -70.38 | pantano
+predio palafita d8e0e0 3c7c94
+placa neon 2c2458 f8c84c fff0a8
+..RRYRR..
+.R..C..R.
+R.C.C.C.R
+Y..CCC..Y
+YCCCWCCCY
+Y..CCC..Y
+R.C.C.C.R
+.R.CCC.R.
+..RCRCR..
+morador Noëlle, da roda-gigante | f05c4c f0c49a e9c46a
+traje rabo listrada bermuda quepe nada sardas brinco
+fala No verão a gente fala francês de Quebec e inglês de batata frita.
+fala Paro a roda lá em cima um minutinho. É para a pessoa conferir se o mar continua.
+fala O trem só para aqui na temporada. No inverno, o cais conversa com as gaivotas.
+lembranca Ficha da roda | Vale uma volta. Lá do alto, a volta parece ida.
+banca f8c84c f05c4c
+
+* Portland, Maine | Portland | 187 | 6 | 43.65 | -70.29 | bocage
+predio posto a86c58 4c5c68
+placa cordame f0ece0 2c4c6c 1c3854
+RR.....RR
+RRR.R.RRR
+RR..R..RR
+.R.RRR.R.
+..RRRRR..
+.R.RRR.R.
+..RRRRR..
+.R.RRR.R.
+..RR.RR..
+morador Ebba, das armadilhas | f0c44c e0ac7e e9c46a
+traje curto jardineira botas gorro nada largo cachecol
+fala O lema da cidade é "ressurgirei", em latim. Depois de tanto incêndio, virou manual.
+fala Lagosta pequena volta para o mar. Ela não agradece, mas reaparece maior.
+fala Da torre de madeira avisavam os navios com bandeira. Hoje eu aviso o almoço, no grito.
+lembranca Medidor de lagosta | De latão. Diz quem fica no mar e quem vem jantar.
+banca 2c4c6c d8402c
+
+* Freeport | Freeport | 219 | 38 | 43.86 | -70.10 | floresta
+predio madeira 9c7450 3c5848
+placa montanha 34506c e8d4a0 fff8e0
+....G....
+...GGG...
+....G....
+..GGGGG..
+...GGG...
+.GGGGGGG.
+....N.YYY
+YYY.NYYYY
+YYYYYYYYY
+morador Solange, guia do deserto | d8a85c 7a4c34 2b2320
+traje trancas camisa bermuda palha bengala
+fala Temos um deserto no meio da mata. É pó de geleira, com camelo só na lembrancinha.
+fala O pinheiro cresce com areia até o pescoço. Para ele, é um inverno que esquenta.
+fala Tem loja aqui que não fecha nunca. Já vi gente comprar barraca às três, de pijama.
+lembranca Areia fora do lugar | Fina feito farinha. A geleira esqueceu e não voltou.
+banca d8a85c 3c5848
+
+* Brunswick | Brunswick | 233 | 21 | 43.91 | -69.97 | floresta
+predio sobrado a86450 4c5450
+placa neve 2c4c7c d8e8f4 ffffff
+.........
+WW...WW..
+WWWWWWW..
+WWWWWWWW.
+WKWWWKWWW
+WWWWWWWWW
+.WWKKWWWW
+.WWWWWWWW
+bbbbbbbbb
+morador Nils, do museu polar | a83c3c f0c49a e8e2d2
+traje ondulado sueter calca nada chave idoso barba cachecol
+fala O urso-polar é o bicho da faculdade. Daqui saiu muito explorador com frio de sobra.
+fala A ponte de pedestres balança. O operário atravessava abraçado com a marmita.
+fala Fim da linha. Daqui em diante a costa vira dedos, e em cada dedo mora um pescador.
+lembranca Botão de parca | De osso. Já fechou um casaco contra um vento sem nome.
+banca 2c4c7c e8f0f4
+
+
+@linha adirondack | Adirondack | eua
+rota Pelo Hudson acima e pelo lago Champlain até a fronteira
+nota Corre desde agosto de 1974 e segue até Montreal. Aqui, a viagem para na última estação do país.
+
+* Nova York | Nova York | 0 | 11 | 40.75 | -73.99 | metropole
+predio abobada d6cfc0 7fa0b0
+placa trama f0d8a0 3c5c48 24382c
+.........
+NN.......
+NKNN.....
+NNNN....N
+...NN..N.
+...NNNNN.
+...RNNNN.
+...NN.NN.
+...N...N.
+morador Yusra, passeia cachorros | f0a85c d79c6c 5a3a24
+traje ondulado sueter calca gorro sacola oculos cachecol
+fala Passeio com sete cachorros e sei o nome de todos. O dos donos, eu chuto.
+fala Quem mora no quinto andar sem elevador dá presente leve.
+fala Sente à esquerda. O rio Hudson aparece logo e não larga mais da janela.
+lembranca Bolinha sem dono | Verde, mastigada. Caiu do bolso no Central Park.
+banca f0a85c 3c5c48
+
+* Yonkers | Yonkers | 23 | 4 | 40.94 | -73.90 | rio
+predio gare c8785c 5c6c6c
+placa ferro 5c2c24 d8b87c fff0cc
+....Y....
+...YYY...
+..YYYYY..
+.........
+YYYYYYYYY
+.........
+..YYYYY..
+...YYY...
+....Y....
+morador Radmila, ascensorista | 9c3a44 f0c49a 6a4430
+traje coque uniforme saia quepe chave brinco
+fala O elevador que não despenca foi inventado aqui. Desde então eu subo com fé e sanduíche.
+fala Taparam o rio com a praça e depois destaparam. Ele saiu piscando.
+fala Nossa estação é uma Grand Central pequena. Cabe a mesma saudade.
+lembranca Botão do terceiro andar | De osso, com um 3 quase apagado. Ainda sobe um pouco.
+banca 5c2c24 d8b87c
+
+* Poughkeepsie | Poughkeepsie | 116 | 12 | 41.71 | -73.94 | outono
+predio neoclassica b87c5c 5c6460
+placa lisa 24304c e8c868 fff0c0
+....C....
+....Y....
+Y...Y...Y
+W.Y.Y.Y.W
+Y.W.Y.W.Y
+YYYYYYYYY
+.YYYYYYY.
+...YYY...
+....Y....
+morador Tendai, troca lâmpadas | 5c7a94 7a4c34 b9b4ac
+traje curto jaleco calca nada lanterna alto bigode
+fala No saguão há três lustres de 1918. Troco as lâmpadas e peço notícia lá de cima.
+fala A ponte do trem pegou fogo em 1974. Hoje só passa gente, devagar, de boca aberta.
+fala O nome fala de uma casa de junco à beira d'água. Soletrar é o esporte local.
+lembranca Pingente de lustre | Vidro facetado. Põe um arco-íris em qualquer guardanapo.
+banca 24304c e8c868
+
+* Hudson | Hudson | 182 | 3 | 42.25 | -73.80 | varzea
+predio tijolo a85c48 5c5c58
+placa petitpave d8e4e4 2c5060 1c4050
+....b.b..
+.....b...
+.........
+..BBBBB..
+.BBBBBBB.
+BBKBBBBBB
+BBBBBBBBB
+WWWWBB..B
+.WWW..BBB
+morador Basil, cadeiras sem par | 7a5a3c a86c48 6a6a6c
+traje ondulado colete calca boina martelo cavanhaque gravata
+fala Baleeiros de Nantucket mudaram para cá, longe do mar. A baleia ficou nas placas.
+fala O farol mora sozinho no meio do rio, numa casa de tijolo. Nunca reclamou de vizinho.
+fala Vendo cadeira antiga. Sente com respeito: ela já aguentou gente importante e gente pesada.
+lembranca Palhinha de assento | Trançada. Lembra com clareza de quem se sentou.
+banca 2c5060 b87c48
+
+* Albany | Albany | 227 | 8 | 42.64 | -73.74 | floresta
+predio torre c8a88c 4c6a70
+placa cascata e8dcc0 3c5c54 28443c
+.........
+.NN......
+NNNNN....
+NKNNNNN..
+NNNNNNNN.
+NWNNNNNN.
+..NNNNNKK
+..N.NNKKK
+.......KK
+morador Ruthanne, lanterninha | 4c2c5c 7a4c34 2b2320
+traje chanel paleto saia nada lanterna gravata baixinho
+fala Trabalho num teatro em forma de ovo, de concreto. Toda noite alguém pergunta da galinha.
+fala Isto já se chamou Vila dos Castores. Eles seguraram a água e não pediram cargo.
+fala Aqui o trem troca de locomotiva. Aproveite e troque de assunto.
+lembranca Canhoto do Ovo | Fila C, lugar 12. A cantora também olhou para o teto.
+banca 4c2c5c e8dcc0
+
+* Schenectady | Schenectady | 256 | 76 | 42.81 | -73.94 | bocage
+predio moderna c8b888 5c5c4c
+placa estrela 2c3034 f8d84c fff4b8
+...YYY...
+..YYYYY..
+.YYYWYYY.
+.YYWYWYY.
+.YYWYWYY.
+..YYWYY..
+...CCC...
+...CCC...
+....C....
+morador Parvati, enrola bobinas | d87c3c a86c48 6a6a6c
+traje trancas uniforme calca nada chave idoso oculos
+fala O lema dizia que a cidade ilumina e puxa o mundo: lâmpada e locomotiva.
+fala O nome vem do mohawk, "além dos pinheiros". Os pinheiros acham que além somos nós.
+fala Enrolo fio de cobre o dia todo. São muitas voltas para chegar a um choque.
+lembranca Resto de fio de cobre | Dá para um anel ou para um rádio muito modesto.
+banca f8d84c b8683c
+
+* Saratoga Springs | Saratoga | 286 | 99 | 43.08 | -73.81 | outono
+predio chale a87c60 5c4c44
+placa bandeira e8d8b0 7c2434 5c1828
+...N.....
+..NNNK...
+.NNNNNK..
+.NWNKNNK.
+NNNNNNNK.
+NNNNNNNNK
+KN..NNNNK
+....NNNNN
+...NNNNNN
+morador Auberon, prova água | f0e0b8 f0c49a e8e2d2
+traje repartido paleto calca palha xicara idoso bigode gravata
+fala Cada fonte tem um gosto: esta é salgada, aquela tem ferro, a terceira pede desculpas.
+fala Dizem que a batata fininha nasceu aqui, da birra de um cozinheiro. Birra crocante.
+fala Em agosto os cavalos têm hora marcada, manta e massagem. Eu tenho um banco.
+lembranca Copinho da fonte | De papel, ainda borbulha um pouco na memória.
+banca 7c2434 c8dcd8
+
+* Whitehall | Whitehall | 352 | 43 | 43.56 | -73.40 | pantano
+predio posto 9c8470 4c5c50
+placa tora 5c4430 c8b48c fff4dc
+.W.W.W.W.
+.W.W.W.WW
+.WWWWWWWW
+.WWWWWWW.
+..WWWWWW.
+...WWWW..
+...WWWW..
+..WWWWW..
+...WWW...
+morador Merle, procura pegadas | 8c4c34 e0ac7e 6a4430
+traje longo xadrez botas couro lanterna barba largo
+fala A marinha do país diz que nasceu aqui, longe do mar. Foi no lago, com madeira verde.
+fala Procurei o pé-grande muitas noites. Achei um pé médio, e era o meu.
+fala Aqui o canal vira lago. A eclusa fecha a porta e o barco sobe sem escada.
+lembranca Gesso de pegada média | Merle calça 41. A prova não convenceu o jornal.
+banca 5c4430 8ca46c
+
+* Ticonderoga | Ticonderoga | 388 | 35 | 43.85 | -73.39 | lagoalpino
+predio tabuas d8d0b8 5c6c60
+placa tabuas 2c5c50 f0c840 fff4c8
+.......RR
+......RRR
+.....CCR.
+....YYC..
+...YYY...
+..YYY....
+.WYY.....
+.WW......
+K........
+morador Rosamund, aponta lápis | f0c840 f0c49a b9b4ac
+traje coque sueter saialonga nada livro idoso oculos
+fala O grafite dos lápis saía destes morros. Corrigi muita prova com um pedaço da paisagem.
+fala De um lado fica o lago George, do outro o Champlain. O nome quer dizer mais ou menos isso.
+fala O forte trocou de bandeira várias vezes. A vista ninguém conseguiu levar.
+lembranca Toco de lápis número 2 | Três centímetros de conta certa. A borracha acabou antes.
+banca f0c840 2c5c50
+
+* Westport | Westport | 433 | 84 | 44.19 | -73.45 | abismo
+predio chale c8b89c 8c4c3c
+placa lambrequim e8e0c8 4c7c5c 2c5038
+.G.GGG.G.
+.G.GGG.G.
+.G.GGG.G.
+.G.GGG.G.
+.GGGGGGG.
+GGGGGGGGG
+G.GGGGG.G
+G.G...GGG
+G.G.....G
+morador Auguste, ator de plataforma | 5c2c5c d79c6c 2b2320
+traje longo casaco calca feltro bengala cachecol cavanhaque
+fala No verão a estação é teatro. Quando o trem apita, o ator espera a deixa dele.
+fala A cadeira de ripas com braço largo nasceu aqui. O braço largo é para o copo.
+fala Faço rei às oito e bilheteiro às nove. A coroa é a mesma, virada.
+lembranca Parafuso de cadeira | De jardim, com vista para o lago. Range em francês.
+banca 5c2c5c e0c078
+
+* Plattsburgh | Plattsburgh | 497 | 37 | 44.70 | -73.45 | pradaria
+predio castelo a86c50 5c5450
+placa barco b8dce4 2c5c50 1c4438
+.........
+.GGG.....
+GGKGG....
+GGGGG....
+...GG..G.
+...GG.GGG
+.G.GGGGGG
+GGGGGGGGG
+BbBbBbBbB
+morador Noor, da carrocinha | c4573f a86c48 2b2320
+traje longo avental calca lenco nada baixinho brinco
+fala Aqui, cachorro-quente com molho de carne se chama michigan. Em Michigan ninguém sabe.
+fala O monstro do lago tem nome e apelido. É tímido e sai mal em foto.
+fala A balsa atravessa para Vermont até no gelo. Faz barulho de copo sendo mexido.
+lembranca Foto do monstro | Uma onda, uma sombra, um polegar. O polegar é da Noor.
+banca c4573f b8dce4
+
+* Rouses Point | Rouses Point | 534 | 38 | 44.99 | -73.37 | pradaria
+predio gare a4503c 4c4c54
+placa rebites 3c5c7c e0dcd0 ffffff
+C.C.C.C.C
+CCCCCCCCC
+CCKCCCKCC
+CCCCCCCCC
+CCCKKKCCC
+CCCKKKCCC
+CCCKKKCCC
+bbbNNNbbb
+bBbNNNbBb
+morador Solomon, da alfândega | 34445c 7a4c34 6a6a6c
+traje curto uniforme calca quepe mala alto oculos
+fala Fizeram um forte contra o Canadá e viram que estava no Canadá. O apelido é Forte Engano.
+fala Aqui a fronteira lê o passaporte. Ela lê devagar, mexendo os lábios.
+fala Depois da ponte é Vermont, para cima é Quebec. Minha bússola pede café.
+lembranca Etiqueta "nada consta" | Colada em nada. Declarada e carimbada.
+banca 3c5c7c d8c8a0
+
+
+@linha golfo | Costa do Golfo | eua
+rota De Nova Orleans a Jacksonville, pela beira do Golfo
+nota O Sunset Limited fez este trecho de 1993 a 2005. O trem até Mobile voltou em agosto de 2025.
+
+* Nova Orleans | Nova Orleans | 0 | 1 | 29.95 | -90.08 | pantano
+predio moderna d9d2c0 8a9a9c
+placa esmalte 2c7c8c f8f0d8 ffffff
+...WWW...
+..WWKWW..
+..WWWWOO.
+..NN..OOO
+.WWW...OO
+WWWWWW...
+WWWWWWW..
+.WWWWWCC.
+...O.O...
+morador Philomène, dos pralinês | e08898 7a4c34 e8e2d2
+traje coque vestido saialonga lenco cesto idoso largo
+fala Praliné se mexe sem parar, até a noz concordar com o açúcar.
+fala Enterro aqui tem banda. Na ida ela chora, na volta ela dança.
+fala A cidade fica mais baixa que o rio. Quando passa navio, a gente olha para cima.
+lembranca Papel de praliné | Encerado e ainda doce. Guarda a forma da noz.
+banca e08898 a8683c
+
+* Bay St. Louis | Bay St. Louis | 84 | 8 | 30.31 | -89.33 | pacifico
+predio missao f0dcb4 b0583c
+placa tabuas b8d8d8 5c7c84 1c3c44
+...YYY...
+.........
+W..NNN..W
+WW.NNN.WW
+WWWNNNWWW
+.WWNNNWW.
+..NNNNN..
+..NNNNN..
+.NNNNNNN.
+morador Thibaut, talha troncos | 5c7a94 d79c6c 6a4430
+traje longo camiseta bermuda bone martelo barba alto
+fala Tirei um anjo de um carvalho que a tempestade matou. Ele já estava lá, com frio.
+fala A estação foi cenário de cinema em 1966. Até hoje ela vira o melhor perfil.
+fala A ponte tem calçada e arte no caminho. Vou a pé até o meio e esqueço o resto.
+lembranca Lasca de carvalho | Da asa esquerda. O anjo diz que voa do mesmo jeito.
+banca f0dcb4 4c8c94
+
+* Biloxi | Biloxi | 129 | 7 | 30.40 | -88.89 | pantano
+predio palafita e8e0d0 4c7c8c
+placa azulejo 2c5c8c f8f8f8 ffffff
+...KKK...
+Y..KYK..Y
+.Y.KKK.Y.
+...WWW...
+...WKW...
+...WWW...
+..WWWWW..
+..WWKWW..
+GGGGGGGGG
+morador Tuyet, capitã de camaroeiro | f07c5c e0ac7e 2b2320
+traje rabo jardineira botas bone cesto baixinho sardas
+fala O farol ficou no meio da avenida. Os carros desviam, e os navios também.
+fala Vieram franceses, croatas, vietnamitas. Todos aprenderam que camarão não espera.
+fala Uma vez por ano benzem os barcos. O meu abaixa a proa, com todo o respeito.
+lembranca Antena de camarão | Comprida e fina. Ainda capta a rádio do cais.
+banca f07c5c 2c5c8c
+
+* Pascagoula | Pascagoula | 161 | 4 | 30.37 | -88.56 | floresta
+predio sobrado c87c58 6c4c40
+placa barco 28344c 8cc4c8 e8f8f8
+....WWWWW
+....WWWWW
+....W...W
+....W...W
+....W...W
+..WWW.WWW
+..WWW.WWW
+.........
+bBBbBBbBB
+morador Corinne, solda cascos | 5c6c7c a86c48 9c4a2c
+traje curto uniforme botas capacete nada alto brinco
+fala O rio canta nas noites de verão. Parece enxame ou reza, depende de quem escuta.
+fala Solda de navio é costura. A diferença é que ninguém pede bainha.
+fala O navio sai grande daqui. Volta e meia um manda cartão-postal.
+lembranca Pingo de solda | Parece prata e não é. Segurou o mar do lado de fora.
+banca 28344c 8cc4c8
+
+* Mobile | Mobile | 225 | 1 | 30.69 | -88.04 | pantano
+predio caiada e0dcd4 5c6c7c
+placa bandeira 4c2464 f0c84c ffe8a0
+Y.......Y
+YY.....YY
+YYYYYYYYY
+YWWWYWWWY
+YWKWYWKWY
+YYYYYYYYY
+.YYYYYYY.
+..YY.YY..
+.........
+morador Théodora, borda estandartes | 6c3c8c 7a4c34 2b2320
+traje black vestido saialonga nada tecido oculos brinco
+fala O Carnaval daqui é mais velho que o de Nova Orleans. Diga isso baixinho na outra ponta.
+fala Em noite de jubileu, peixe e siri vêm sozinhos à praia. O vizinho avisa com um balde.
+fala Do carro alegórico jogam bolinho recheado. Já aparei um com o chapéu da minha tia.
+lembranca Franja de estandarte | Dourada. Solta brilho em casa até a Páscoa.
+banca 4c2464 f0c84c
+
+* Pensacola | Pensacola | 393 | 8 | 30.42 | -87.20 | pacifico
+predio moderna f0ece0 3c6c9c
+placa lisa f4f0e4 b83434 8c2424
+N........
+NRRRR....
+NYYYYYY..
+N...BBBB.
+N...WWWWW
+N..RRRR..
+N.BBBBB..
+NCCCC....
+N........
+morador Imogen, professora de mastro | b83434 e0ac7e b9b4ac
+traje chanel camisa saia nada bandeira oculos alto
+fala Cinco governos já hastearam bandeira aqui. O mastro ficou com prática.
+fala A areia é quartzo, branca feito açúcar. Range quando a gente anda.
+fala De manhã os aviões azuis ensaiam juntinhos. As gaivotas dão nota.
+lembranca Laço de adriça | Um pedacinho da corda da bandeira. Sobe sozinho na mão.
+banca b83434 f0ece0
+
+* Crestview | Crestview | 473 | 70 | 30.76 | -86.57 | floresta
+predio mirante c8b48c 5c6c54
+placa montanha e8c878 4c5c3c 2c3c24
+...KKK...
+..KKKKK..
+..KbKbK..
+..KKKKK..
+...N.N...
+...NNN...
+G.N.N.N.G
+GGN.N.NGG
+GGGGGGGGG
+morador Nadine, vigia de incêndio | 8c9c5c d79c6c 6a4430
+traje rabo uniforme calca feltro binoculo sardas
+fala Moro no alto. Na Flórida, isso quer dizer setenta metros e muito orgulho.
+fala Da torre vejo pinheiro até acabar o dia. Fumaça, quase sempre é churrasco.
+fala O trem de gente não para mais aqui desde 2005. Eu aceno para a carga, por costume.
+lembranca Pinha sem fogo | Fechada. Vigiada por Nadine durante um verão inteiro.
+banca 4c5c3c e8c878
+
+* Chipley | Chipley | 579 | 32 | 30.78 | -85.54 | varzea
+predio tabuas e8d8b0 7c5c44
+placa petitpave d8e8c0 3c7c44 24502c
+.........
+.........
+GGGGGGGGG
+GWRRRRRWG
+GWRKRKRWG
+.GWRRRWG.
+.GGWKWGG.
+..GGGGG..
+...GGG...
+morador Hollis, da melancia | 6b8a54 7a4c34 e8e2d2
+traje careca jardineira calca palha sacola idoso largo
+fala Perto daqui uma cachoeira cai dentro de um buraco. Ninguém sabe onde a água vai dar.
+fala A cidade se chamava Laranja. Trocaram pelo nome de um homem de ferrovia, sem suco.
+fala Em junho tem festa da melancia. Concurso de semente: eu cuspo longe, com técnica.
+lembranca Casca em meia-lua | Verde por fora. Já foi sorriso de criança.
+banca 3c7c44 e0485c
+
+* Tallahassee | Tallahassee | 721 | 24 | 30.43 | -84.29 | bocage
+predio tijolo c09070 6c5c50
+placa trama 34583c e0d0a0 fff8dc
+.GGGGGGG.
+GGGGGGGGG
+GGGYYYGGG
+GGYYYYYGG
+GNYYYYYNG
+GNYYYYYNG
+.NYYCYYN.
+.NYCCCYN.
+.NCCCCCN.
+morador Eugenia, guarda de sombra | 34684c a86c48 b9b4ac
+traje trancas colete calca quepe bandeira oculos brinco
+fala Os carvalhos se dão as mãos por cima da estrada. O sol paga pedágio.
+fala É a capital, e tem ladeira. O turista acha que errou de estado.
+fala A estação é de 1858 e foi armazém de carga. Trabalhou mais que muito deputado.
+lembranca Bolota de estrada | Caiu no teto de um senador. Ele olhou para os dois lados.
+banca 34583c e0d0a0
+
+* Madison | Madison | 810 | 38 | 30.46 | -83.41 | rio
+predio posto d8d4c4 5c7484
+placa cascata f0e8d0 2c7ca0 1c4c68
+.G.G.G.G.
+GGGGGGGGG
+GbbbbbbbG
+bbbBBBbbb
+bbBBBBBbb
+bbBBWBBbb
+bbbBBBbbb
+GbbbbbbbG
+.GGGGGGG.
+morador Joel, mergulha em nascente | 2c4c5c f0c49a 2b2320
+traje espetado colete bermuda nada lanterna oculos barba
+fala A nascente é azul e tem a mesma temperatura o ano todo. No verão isso é educação.
+fala A cidade tem um monumento às quatro liberdades. A quinta é dormir depois do almoço.
+fala Adiante o trem cruza o Suwannee, que é cor de chá. Eu mergulho e volto adoçado.
+lembranca Bolha em garrafa | Ar da nascente. Abra só em caso de muito calor.
+banca 2c7ca0 e8dcb0
+
+* Lake City | Lake City | 892 | 58 | 30.20 | -82.65 | floresta
+predio enxaimel d8c49c 5c6450
+placa ferro e0c474 34482c 24341c
+.........
+......G..
+.....GKG.
+GG..GGGGG
+.GGGGGGGG
+..GGGWWWW
+..GGGGGGG
+..G.G.G..
+bBbBbBbBb
+morador Merritt, mede jacaré | 7a6a4c 7a4c34 2b2320
+traje curto camisa botas couro vara cavanhaque alto
+fala A cidade se chamava Jacaré. Em 1859 virou Cidade do Lago, e o jacaré ficou com o lago.
+fala Meço jacaré a olho, de longe. Nunca mandaram conferir.
+fala Todo mundo passa por aqui e pergunta onde é a praia. Longe, dos dois lados.
+lembranca Trena sem ponta | Falta o primeiro palmo. O jacaré sabe onde está.
+banca 34482c e0c474
+
+* Jacksonville | Jacksonville | 987 | 3 | 30.33 | -81.67 | floresta
+predio neoclassica e8dcc4 7c7c74
+placa tijolo 2c5c3c f8f0d8 ffffff
+.........
+C.WWWWW.C
+.CWWWWWC.
+KKWKWKWKK
+..WWWWW..
+..KWWWW..
+..ppppp..
+..pKpKp..
+bbbbbbbbb
+morador Eudora, das malas | 9c3a44 7a4c34 b9b4ac
+traje chanel uniforme calca quepe mala idoso
+fala A estação velha tem colunas de templo. Hoje recebe congresso de dentista.
+fala Já houve dia de 142 trens aqui. Meus pés lembram de todos.
+fala Isto se chamava Vau das Vacas. Elas cruzavam o rio sem bilhete e sem pressa.
+lembranca Alça de mala | De couro. A mala seguiu viagem e não escreveu.
+banca 9c3a44 e8dcc4
+
+
+@linha dixie | Rota Dixie | eua
+rota De Chicago a Atlanta, por Nashville e Chattanooga
+nota Rota histórica do Dixie Flagler e do Georgian. O Georgian ligou Chicago a Atlanta de 1946 a 1968.
+
+* Chicago | Chicago | 0 | 180 | 41.87 | -87.63 | metropole
+predio torre b05c48 6c4c40
+placa tijolo d8c498 7c3428 4c1c14
+....C....
+...CCC...
+..CCCCC..
+..NWWWN..
+..NWKWN..
+..NWKKN..
+..NWWWN..
+..NNNNN..
+.NNNNNNN.
+morador Sylvana, tipógrafa | 4c5c6c e0ac7e 6a6a6c
+traje chanel avental calca nada jornal oculos alto
+fala A estação Dearborn ainda tem a torre do relógio. Os trens foram embora, a hora ficou.
+fala Esta era a rua das gráficas. O vizinho sabia das notícias pelo cheiro da tinta.
+fala Leio tudo de trás para a frente, por ofício. Final feliz, para mim, é susto.
+lembranca Rodela de tinta | Um círculo preto num papel de prova. Parece um túnel.
+banca 7c3428 e8d0a0
+
+* Danville | Danville | 198 | 180 | 40.13 | -87.63 | milharal
+predio moderna b87458 5c5c54
+placa lisa ece4d0 b8402c 7c2418
+..CCCCC..
+.C.....C.
+.RRRRRRR.
+CRRRRRRRC
+CCRCRRCCC
+CCRCRCCCC
+CCRCCCCCC
+CCCCCCCCC
+.CCCCCCC.
+morador Philippa, pinta paredes | e8e0d0 7a4c34 9c4a2c
+traje cacheado jardineira calca bone pincel sardas
+fala Vieram 160 pintores e fizeram 18 murais em quatro dias. Acabou o azul na loja.
+fala O rio Vermilion não é vermelho. Já me ofereci para resolver.
+fala Vieram atrás de sal e acharam carvão. Aqui se cava uma coisa e se sobe com outra.
+lembranca Cerda azul | Ficou presa num céu de parede. Saiu com jeitinho.
+banca b8402c ece4d0
+
+* Terre Haute | Terre Haute | 286 | 150 | 39.47 | -87.40 | pradaria
+predio castelo b8846c 6c4c44
+placa rebites e8dcc4 3c6c54 24483c
+...CCC...
+...GGG...
+...GWG...
+..GGWGG..
+..GWGGG..
+...GWG...
+..GGWGG..
+..GWGGG..
+..GGGGG..
+morador Viola, sopra gargalos | 3c6c54 a86c48 2b2320
+traje longo listrada saia boina nada brinco baixinho
+fala Uma garrafa famosa foi desenhada aqui em 1915. Copiaram a cintura de um cacau, por engano.
+fala O nome é francês e quer dizer terra alta. Suba num caixote e confira.
+fala Duas estradas grandes se cruzam no centro. Já vi gente pedir informação e casar.
+lembranca Rolha de vidro | Verde-clara. Tampou um dó sustenido.
+banca 3c6c54 d8b878
+
+* Vincennes | Vincennes | 378 | 130 | 38.69 | -87.52 | varzea
+predio sobrado d8c8a4 6c5c4c
+placa petitpave 34507c f0ece0 ffffff
+...CCC...
+.CCCCCCC.
+WWWWWWWWW
+.W.W.W.W.
+.W.W.W.W.
+.W.W.W.W.
+.W.W.W.W.
+WWWWWWWWW
+CCCCCCCCC
+morador Étienne, balseiro do Wabash | 5c7a94 d79c6c 6a4430
+traje ondulado listrada botas gorro vara bigode
+fala Somos a cidade mais velha de Indiana, de 1732. As outras nos chamam de senhora.
+fala Os franceses vieram por causa do couro de bisão. Ficou a igreja e um jeito de dizer bonjour.
+fala Um palhaço famoso nasceu aqui. O Wabash ainda passa rindo baixinho.
+lembranca Prego de balsa | Quadrado, feito à mão. Atravessou o rio mais que o rio.
+banca 34507c e8c878
+
+* Evansville | Evansville | 462 | 116 | 37.98 | -87.58 | bocage
+predio castelo c8b898 7c5444
+placa cordame dcd8b0 4c7c44 24401c
+BB.....BB
+BB.....BB
+BB..R..BB
+BB.RRR.BB
+BB.WNW.BB
+BBB...BBB
+.BBBBBBB.
+..BBBBB..
+.........
+morador Magdalena, da quermesse | d8604c f0c49a e9c46a
+traje rabo avental saia nada bandeira largo sardas
+fala O Ohio faz uma ferradura aqui, e a cidade senta dentro dela.
+fala Na festa de outubro, cada escola e cada igreja tem barraca. O estômago trabalha em turnos.
+fala Na guerra fizemos navio grande, longe do mar. O rio levou com cuidado.
+lembranca Espeto da barraca nove | Limpo. Segurou almoço, sobremesa e uma aposta.
+banca d8604c f0e8c8
+
+* Hopkinsville | Hopkinsville | 602 | 167 | 36.86 | -87.49 | floresta
+predio tabuas e0d4b0 5c5c64
+placa neon 2c2444 6ce88c c0ffc8
+.G.....G.
+..G...G..
+..GGGGG..
+.GGGGGGG.
+GGKKGKKGG
+GGKKGKKGG
+.GGGGGGG.
+..GKKKG..
+...GGG...
+morador Mortimer, vigia de duendes | 7a6a4c f0c49a e8e2d2
+traje espetado casaco botas couro lanterna idoso barba alto
+fala Em 1955 uma família jurou que duendes rondaram a casa. Hoje eles têm festa e estacionamento.
+fala Em 2017 o sol sumiu aqui por mais de dois minutos. As galinhas pediram explicação.
+fala A estação tem sala só para senhoras. O tabaco esperava do lado de fora, de chapéu.
+lembranca Antena de duende | De arame e bolinha verde. A autenticidade é por conta da casa.
+banca 6ca86c d8c090
+
+* Nashville | Nashville | 718 | 140 | 36.16 | -86.78 | bocage
+predio torre a8a498 5c5c64
+placa estrela 5c2c4c f0d088 fff0d0
+....W....
+...WWW...
+..WWCWW..
+WWWWWWWWW
+.W.W.W.W.
+.W.W.W.W.
+.W.W.W.W.
+WWWWWWWWW
+WWWWWWWWW
+morador Cordelia, do frango ardido | d8402c 7a4c34 2b2320
+traje black avental calca cozinheiro nada brinco largo
+fala O frango vem em vários ardores. O último se pede com um copo de leite e testemunha.
+fala Temos um Partenon inteiro no parque. O de Atenas está mais gasto.
+fala A estação virou hotel. O Mercúrio da torre caiu duas vezes no vendaval, e voltou.
+lembranca Fatia de pepino em prata | Papel-alumínio dobrado. Apagou um incêndio pequeno.
+banca d8402c f0d088
+
+* Tullahoma | Tullahoma | 830 | 326 | 35.36 | -86.21 | serra
+predio madeira a8784c 5c4c3c
+placa esmalte 24507c f8f8f0 ffffff
+.........
+YYYYYYY..
+..N..N...
+..N..N..Y
+KYYYYYYYY
+KYYYYYYY.
+..YYYYYY.
+YYYYYYY..
+..K......
+morador Eleanor, do túnel de vento | f0f4f4 e0ac7e b9b4ac
+traje espetado jaleco calca nada relogio oculos alto
+fala Aqui perto há um túnel de vento enorme. Meu penteado é resultado de pesquisa.
+fala A cidade começou em 1852 como acampamento de ferroviário. Ninguém desmontou.
+fala Uns dizem que o nome é "pedra vermelha", em choctaw. Outros, que era um cavalo.
+lembranca Fitinha de ensaio | Lã vermelha. Mostrava o vento para quem não acredita.
+banca 7cb8dc e8b83c
+
+* Chattanooga | Chattanooga | 962 | 205 | 35.05 | -85.31 | outono
+predio abobada b06448 5c5450
+placa montanha 344c4c e8a848 fff0cc
+Y........
+.YY......
+.C.YY....
+.C..YRRR.
+.C..RRbRR
+CC..RRbbR
+RRRRRRRRR
+RKKRRRKKR
+.KK...KK.
+morador Selma, guincheira | e8a848 a86c48 2b2320
+traje rabo uniforme botas bone chave largo sardas
+fala O guincho nasceu aqui. A cidade sempre teve jeito para tirar os outros do buraco.
+fala O bondinho sobe a montanha quase em pé. O passageiro desce falando fino.
+fala O rio Tennessee dá uma volta grande antes de ir embora. Visto do alto, dá para entender.
+lembranca Gancho pequenino | Puxou um triciclo de uma vala. O dono tinha quatro anos.
+banca e8a848 344c4c
+
+* Dalton | Dalton | 1022 | 231 | 34.77 | -84.97 | floresta
+predio neoclassica a85c48 5c544c
+placa trama e8dcf0 3c4c8c 2c2c6c
+B.G.B.G.B
+.GBGBGBG.
+GBYBGBYBG
+.GBGBGBG.
+B.GBBBG.B
+...BBB...
+...BBYO..
+...BBB...
+...BBBB..
+morador Luz, tufa tapetes | 3c8c8c d79c6c 2b2320
+traje trancas camiseta calca nada tecido baixinho brinco
+fala Penduravam colcha de pavão na beira da estrada. Era o varal mais bonito do sul.
+fala Aqui se faz tapete para o mundo. Todo mundo na cidade olha para o chão, por orgulho.
+fala Em 1862 telegrafaram daqui que vinha uma locomotiva roubada. O rapaz tinha 17 anos.
+lembranca Pompom de colcha | Azul de pavão. Fugiu do rabo e ficou para contar.
+banca 3c4c8c e8dcf0
+
+* Marietta | Marietta | 1144 | 341 | 33.95 | -84.55 | metropole
+predio tijolo b46c54 5c645c
+placa bandeira 2c4c6c f0c84c fff4d0
+..RR.....
+.RRRR....
+.WWWW....
+YWKWW...W
+YWWWW..WW
+.RWWWWWWW
+..WWWWWWW
+...WWWWW.
+....Y.Y..
+morador Booker, conserta relógios | 5c4c3c 7a4c34 e8e2d2
+traje repartido colete calca nada relogio idoso oculos gravata
+fala Aqui se ensina caminho assim: no frango gigante, vire à direita. Até piloto usa.
+fala Em 1862 uns espiões dormiram no hotel e, de manhã, roubaram o trem. Com bilhete pago.
+fala A praça tem coreto, banco e sombra. A pressa costuma seguir até Atlanta.
+lembranca Corda de despertador | Enroladinha. Solta, acorda uma rua.
+banca c83c2c e8d8a8
+
+* Atlanta | Atlanta | 1183 | 314 | 33.76 | -84.39 | metropole
+predio moderna e0d4bc 6c6c68
+placa ferro 2c2434 f08c3c ffd8a0
+O...R...O
+OO.RRR.OO
+OOORKROOO
+.OOORROO.
+..OOROO..
+...OOO...
+..YOOOY..
+.YOYOYOY.
+Y.Y.Y.Y.Y
+morador Delroy, vende mapas | f08c3c 7a4c34 6a4430
+traje longo camisa bermuda feltro jornal barba oculos
+fala Tanta rua aqui se chama Pessegueiro que eu vendo o mapa e um abraço.
+fala A estação foi demolida em 1972. Ainda marco encontro ali, perto do viaduto.
+fala A cidade queimou e voltou. Por isso a fênix no brasão, que também não acha estacionamento.
+lembranca Mapa dos pessegueiros | Setenta ruas com o mesmo nome e um X em nenhuma delas.
+banca f08c3c 2c2434
+
+
+@linha wolverine | Wolverine | eua
+rota De Chicago a Pontiac, pelas frutas e fábricas do Michigan
+nota São três viagens por dia em cada sentido. Num bom trecho do Michigan, o trem passa de 170 km/h.
+
+* Chicago | Chicago | 0 | 180 | 41.88 | -87.64 | pacifico
+predio neoclassica d8c8a8 6a7078
+placa montanha e8dcc0 8c3c30 5c2018
+.CC...CC.
+..CC.CC..
+...C.C...
+CC.....CC
+CCC...CCC
+NNN...NNN
+NNN.W.NNN
+bBbWWWbBb
+BbBNNNBbB
+morador Rolando, levanta pontes | 34507c d79c6c 2b2320
+traje curto casaco calca quepe binoculo bigode largo
+fala Levanto a ponte para o veleiro. A fila de carros olha feio para um mastro só.
+fala Em março pintam o rio de verde por um dia. Os patos fingem que é primavera.
+fala A ponte abre feito boca. Em tantos anos, nunca disse nada de mal de ninguém.
+lembranca Graxa de contrapeso | Num potinho. Levanta uma rua com dois dedos.
+banca 8c3c30 b8d0d8
+
+* New Buffalo | New Buffalo | 100 | 183 | 41.80 | -86.75 | outono
+predio palafita d8d0b4 5c7c8c
+placa barco 2c6c8c f0dca8 ffffff
+...RRR...
+.RRWWWRR.
+RRRWWWRRR
+RRRWWWRRR
+R..R.R..R
+....N....
+....N....
+YYYYNYYYY
+YYYYYYYYY
+morador Joanna, salva-vidas de lago | e04c3c f0c49a e9c46a
+traje rabo camiseta bermuda bone binoculo sardas alto
+fala Um capitão naufragou aqui em 1834, olhou em volta e comprou o terreno.
+fala A duna anda. Todo ano ela chega um pouco mais perto da sorveteria.
+fala É lago, mas tem onda e horizonte. Só não serve para temperar a salada.
+lembranca Cordão de apito | Laranja, com um nó de areia. Impõe respeito até a boia.
+banca e04c3c f0dca8
+
+* Niles | Niles | 143 | 211 | 41.84 | -86.25 | bocage
+predio castelo a87c60 6c4c40
+placa neve 7c2430 f0e8d8 ffffff
+..GGGGG..
+.GGRGYGG.
+GGY...RGG
+GR.....GG
+GG.....YG
+GY.....GG
+.GGRRRGG.
+..RRRRR..
+..R...R..
+morador Barnaby, pendura luzes | 3c6c4c e0ac7e b9b4ac
+traje careca sueter calca gorro nada cachecol idoso baixinho
+fala Enfeitaram a estação de Natal para um filme e ela gostou. Todo dezembro pede de novo.
+fala Já fomos da França, da Inglaterra, da Espanha e daqui mesmo. O carteiro ainda confere.
+fala A estação é de 1892, de pedra. A pedra guarda o frio para a gente gastar em agosto.
+lembranca Luzinha cor de âmbar | A única que não pisca. Barnaby respeita.
+banca 3c6c4c c83c3c
+
+* Dowagiac | Dowagiac | 164 | 233 | 41.98 | -86.11 | milharal
+predio enxaimel b87860 5c5048
+placa tora 3c5c5c e0c890 fff4d8
+.......C.
+.RRRRR.CC
+RRRRRRRC.
+RWKWRRRR.
+RRRRRRRRC
+WWWWWWW.C
+..C..C..C
+.CC.CC.CC
+.........
+morador Leland, talha iscas | 5a6a4c a86c48 6a6a6c
+traje ondulado xadrez calca couro vara bigode oculos
+fala O nome é potawatomi: pescar perto de casa. É também o meu plano de domingo.
+fala Contam que um homem jogou um toco no lago e o peixe mordeu. Nasceu a isca de madeira.
+fala Daqui saía fogão para o país inteiro. O inverno agradecia por carta.
+lembranca Isca que não engana | Pintada de peixe assustado. Os outros peixes se solidarizam.
+banca 3c5c5c d8604c
+
+* Kalamazoo | Kalamazoo | 222 | 237 | 42.30 | -85.58 | pradaria
+predio gare b46450 6c4c44
+placa lambrequim f8f0dc 4c8c4c 2c5c34
+G.G...G.G
+GGGG.GGGG
+.GGGGGGG.
+..GG.GG..
+..GW.WG..
+..GWGWG..
+..GWGWG..
+..GWGWG..
+...GGG...
+morador Cornelius, do aipo | 7c9c5c f0c49a e8e2d2
+traje curto camisa botas boina cesto idoso suspensorio largo
+fala Vendia-se aipo na janela do trem. Punham no jarro, feito flor, e comiam o buquê.
+fala O nome da cidade dá canção. Não rima com quase nada, mas ninguém desiste.
+fala Em 1959 fecharam uma rua aos carros e puseram banco. Vim sentar e fui ficando.
+lembranca Talo que estala | Ouve-se a três assentos. O silêncio depois é crocante.
+banca 4c8c4c f0f0d0
+
+* Battle Creek | Battle Creek | 257 | 250 | 42.32 | -85.19 | bocage
+predio moderna c8906c 4c6470
+placa esmalte f4e4b8 2c6ca4 1c4878
+......C..
+.....CCC.
+......C..
+.YOYWYCY.
+YOYWYOYOY
+RRRRRRRRR
+RWRWRWRWR
+.RRRRRRR.
+..RRRRR..
+morador Thea, prova cereal | f8f4e4 7a4c34 2b2320
+traje chanel jaleco saia nada xicara oculos baixinho
+fala Julgo cereal pelo barulho. Se ficou quieto, reprovo.
+fala Quando torram milho, a cidade inteira cheira a café da manhã. Até de noite.
+fala A batalha do nome foi briga de pouca gente na beira do riacho. O riacho não tomou partido.
+lembranca Floco aprovado | Um só, com carimbo invisível. Fez crec na hora certa.
+banca 2c6ca4 f0c060
+
+* Albion | Albion | 296 | 288 | 42.25 | -84.76 | floresta
+predio tijolo a05844 4c5048
+placa ferro d88040 2c2c34 201c20
+.........
+KKKKKKKKK
+KKKKKKKK.
+.KKKKKK..
+...KKK...
+...KKK...
+..KKKKK..
+.KKKKKKK.
+.........
+morador Vytautas, molda ferro | 5c5450 f0c49a 6a6a6c
+traje careca avental botas capacete martelo barba largo
+fala Dois braços do rio se juntam aqui. Fizeram uma festa para isso, com comida de todo canto.
+fala O ferro daqui dobrava sem quebrar. Tentamos ensinar isso às pessoas.
+fala A fundição chamava gente de longe. No almoço se abria uma marmita de cada país.
+lembranca Argola maleável | Dobrou, desdobrou e perdoou.
+banca d88040 5c5450
+
+* Ann Arbor | Ann Arbor | 391 | 237 | 42.29 | -83.74 | outono
+predio chale a89880 5c6c5c
+placa tabuas d8dcb0 4c6c44 2c4424
+...NNN...
+..NRRRN..
+.NRRRRRN.
+.NRYYYRN.
+.NRYYYRN.
+.NRRRRRN.
+.NRRRYRN.
+.NRRRRRN.
+CCCCCCCCC
+morador Soraya, das portinhas | 8c5ca4 d79c6c 2b2320
+traje cacheado sueter saia nada pincel oculos sardas
+fala Há portinhas de fada no rodapé das lojas. Bata de leve: costumam estar almoçando.
+fala Os dois fundadores eram casados com Anns. O carvalho entrou no nome para desempatar.
+fala Livro usado aqui troca de estante, de estudante e de margem. A anotação vai junto.
+lembranca Maçaneta de fada | Uma miçanga dourada. Gira, mas é preciso acreditar um pouco.
+banca 8c5ca4 f0e0b0
+
+* Dearborn | Dearborn | 436 | 185 | 42.31 | -83.23 | metropole
+predio neoclassica b87860 5c6468
+placa rebites e0d8c8 34485c 24344c
+C..CC....
+.CC..CC..
+.R.R.R...
+.R.R.R...
+.R.R.R...
+NN.NN.NN.
+NNNNNNNNN
+NbNbNbNbN
+NNNNNNNNN
+morador Hala, da massa folhada | 3c7c74 e0ac7e 2b2320
+traje longo avental saialonga lenco cesto brinco
+fala Tem uma avenida inteira que cheira a pão e cardamomo. O trem devia abrir a janela.
+fala Meu avô montava carro e eu monto baclava. As mãos são as mesmas, a graxa é outra.
+fala No museu há um ônibus velho. Uma mulher ficou sentada nele e o país se mexeu.
+lembranca Vagem de cardamomo | Verde e fechada. Uma só perfuma o vagão até Detroit.
+banca 3c7c74 e8c078
+
+* Detroit | Detroit | 452 | 195 | 42.37 | -83.07 | outono
+predio posto b0a090 4c5464
+placa neon 6c3c9c f0d860 fff4c0
+..KKKKK..
+.KKCCCKK.
+KKCKKKCKK
+KCKRRRKCK
+KCKRWRKCK
+KCKRRRKCK
+KKCKKKCKK
+.KKCCCKK.
+..KKKKK..
+morador Jerome, dos discos | c8a040 7a4c34 2b2320
+traje black paleto calca feltro sacola cavanhaque alto
+fala Daqui a gente olha para o sul e vê o Canadá. O mapa confirma, contrariado.
+fala Uma casinha com estúdio na garagem ensinou o mundo a bater o pé. O vizinho não dormia.
+fala Debaixo da cidade tem salão de sal. No inverno a gente joga um pouco na rua e devolve.
+lembranca Compacto sem lado B | O lado A está gasto. O B, ninguém teve tempo de ouvir.
+banca 6c3c9c f0d860
+
+* Pontiac | Pontiac | 489 | 285 | 42.63 | -83.29 | outono
+predio moderna a4543c 4c5c6c
+placa cordame e8d0a8 5c2c24 40201c
+.KKKKK...
+KKKKKKK..
+K.....K..
+K.RRR.K..
+KRRRRRRK.
+.KKKKKKKK
+.NN...NN.
+N..N.N..N
+.NN...NN.
+morador Lucius, estofa carruagens | 6c3c34 a86c48 b9b4ac
+traje repartido colete calca nada tecido idoso suspensorio barba
+fala A gente fazia carruagem. Um dia o cavalo sumiu, e ninguém parou de estofar.
+fala A cidade tem o nome de um chefe odawa que resistiu. Nome assim não enferruja.
+fala Fim da linha. O trem volta de costas, para não fazer desfeita.
+lembranca Tacha de estofador | Latão. Segurou o conforto de quatro gerações.
+banca 5c2c24 e0b468

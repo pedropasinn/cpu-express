@@ -35,9 +35,9 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 
 ![A plataforma de Curitiba no painel](ferrovia/assets/plataforma.png)
 
-- **Ferrovias.** São 34, com 364 paradas: 16 no Brasil, 10 na Europa e 8 nos Estados Unidos. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado. No norte, neva no inverno.
+- **Ferrovias.** São 77, com 840 paradas: 16 no Brasil, 33 na Europa e 28 nos Estados Unidos. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado. No norte, neva no inverno.
 - **Paradas.** Cada uma tem placa, prédio, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
-- **Moradores.** São 364 pessoas, cada uma vestida para o seu ofício, com ferramenta, chapéu e jeito próprios.
+- **Moradores.** São 840 pessoas, cada uma vestida para o seu ofício, com ferramenta, chapéu e jeito próprios.
 - **Trem.** A posição de cada vagão conta. O correio quer a locomotiva, o tanque quer a cauda, o dormitório quer distância do barulho.
 - **Pessoas.** Cinco personagens, com quatro viagens cada, na linha de Curitiba a Paranaguá. Reserve um lugar e o condutor embarca a pessoa quando passar por ela. No fim da história, ela deixa uma locomotiva.
 - **Cartão-postal.** O jogo guarda sozinho a vista mais bonita de cada dia.

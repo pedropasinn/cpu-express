@@ -1,0 +1,2446 @@
+# Mais ferrovias da Europa. Moradores, falas e lembranças são ficção do jogo.
+
+@linha londres-edimburgo | Londres a Edimburgo | europa
+rota Do Tâmisa à Escócia pela costa leste
+nota A ponte Royal Border, de 1850, cruza o rio Tweed em Berwick com 28 arcos de pedra.
+
+* Londres | Londres | 0 | 16 | 51.531 | -0.123 | metropole
+predio abobada d8b878 5a6470
+placa esmalte f4f0e4 b8323a 24386c
+.RRRRRRR.
+.RbbRbbR.
+.RbbRbbR.
+.RRRRRRR.
+.RWWWWWR.
+.RbbRbbR.
+.RRRRRRR.
+.YRRRRRY.
+..KK.KK..
+morador Winston, motorista de ônibus | 34507c 5a3826 6a6a6c
+traje curto paleto calca quepe jornal idoso gravata bigode
+fala No andar de cima do ônibus, o banco da frente é meu nos dias de folga.
+fala A estação tem dois arcos na fachada: um para chegar, outro para sair. Ninguém obedece.
+fala Aqui a fila é uma instituição. Já entrei numa sem saber de quê e gostei do final.
+lembranca Bilhete do andar de cima | Dobrado em quatro. Winston carimbou a melhor janela.
+banca b8323a f0d890
+
+* Peterborough | Peterborough | 123 | 10 | 52.575 | -0.250 | planicie
+predio tijolo c88a5c 5a5450
+placa trama 5a4632 d8bc84 fff0cc
+....Y....
+.Y.YYY.Y.
+YYYYYYYYY
+YWWYWWYWW
+YWKYWKYWK
+YKKYKKYKK
+YKKYKKYKK
+YKKYKKYKK
+YYYYYYYYY
+morador Beryl, guia da catedral | 6a4a7c f0c49a e8e2d2
+traje chanel sueter saialonga nada livro idoso oculos baixinho
+fala A catedral tem três arcos enormes na frente. A porta de verdade é bem menorzinha.
+fala Depois daqui a terra fica chata até o mar. Os holandeses vieram ajudar a secar.
+fala O teto de madeira é pintado há séculos. Trago um espelho, para ninguém torcer o pescoço.
+lembranca Espelho de ver teto | Do tamanho da mão. Mostra o alto a quem está cansado.
+banca 7c5a86 d8bc84
+
+* Grantham | Grantham | 169 | 64 | 52.906 | -0.642 | bocage
+predio posto b86a4c 48525c
+placa lisa 22283a 8a94b0 ffffff
+.........
+....W....
+...WbW..R
+...WbW.OO
+WWWbbbYYY
+..WbbbWGG
+..WbbbW.B
+.WWWWWWWP
+.........
+morador Nigel, professor de física | 7a6a4c e0ac7e 9c4a2c
+traje repartido colete calca nada relogio oculos gravata alto
+fala Um menino da região estudou aqui e reparou numa maçã. Eu reparo nos meninos.
+fala Ponho um prisma na janela às dez. Às dez e cinco ninguém mais olha para o quadro.
+fala A torre da igreja aparece no trem antes da cidade. É a nossa única pressa.
+lembranca Prisma de vidro | Uma quina lascada. O arco-íris sai com um dente a menos.
+banca 3c4a7c e0504c
+
+* Doncaster | Doncaster | 251 | 12 | 53.523 | -1.139 | planicie
+predio moderna d4d0c4 34587c
+placa rebites 1f4c40 c8a850 f8ecc8
+.CC......
+..CC.....
+...K.....
+.K.K.GGGG
+GGGGGGbbG
+GGGGGGbbG
+YYYYYYYYY
+.KK.KK.KK
+.KK.KK.KK
+morador Maureen, caldeireira | 4a5a6c f0c49a 6a6a6c
+traje rabo uniforme calca lenco martelo largo suspensorio
+fala Daqui saíram locomotivas famosas. Eu apertei a porca que ninguém fotografa.
+fala Em setembro tem corrida de cavalo. A cidade põe chapéu e finge que entende.
+fala Caldeira boa canta. Caldeira ruim também, só que mais alto.
+lembranca Porca não fotografada | Maureen garante que era a mais importante.
+banca 1f4c40 b85c3c
+
+* York | York | 303 | 15 | 53.958 | -1.093 | bocage
+predio gare e0c890 4c5c6c
+placa bandeira 6c2438 e8d8b0 ffffff
+...WWW...
+..WWWWW..
+.WGWWWGW.
+WWWWYWWWW
+WWWYYYWWW
+WWWWYWWWW
+.WWWWWWW.
+.WWGWGWW.
+..WW.WW..
+morador Tilly, escavadora viking | c89048 f0c49a c8683a
+traje trancas jardineira botas bone pincel sardas
+fala Cavei meio metro e achei um pente viking. O dono deve estar descabelado até hoje.
+fala Aqui rua se chama gate, portão se chama bar, e bar se chama pub. Leve um mapa.
+fala A plataforma é em curva, e o telhado foi atrás. Foi muito gentil da parte dele.
+lembranca Pente de osso | Faltam três dentes. É cópia, mas penteia com sotaque.
+banca 6c2438 e8c878
+
+* Darlington | Darlington | 374 | 49 | 54.521 | -1.547 | bocage
+predio torre b05c44 5c6268
+placa ferro 2c2c30 b89858 f8e4b0
+.......N.
+.......N.
+.YYYYYYN.
+YOOOOOOO.
+YOOOOOOO.
+YOOOOOOO.
+.WW...WW.
+W..W.W..W
+.WW...WW.
+morador Alfie, vigia do museu | 3c4c5c e0ac7e e8e2d2
+traje careca uniforme calca boina chave idoso barba
+fala Em 1825 um trem a vapor passou por aqui levando gente. Muita gente foi atrás, a pé.
+fala Na saída da cidade há um trem feito de tijolo. É o único que nunca atrasou.
+fala O relógio da estação tem torre própria. Subiu na vida com pontualidade.
+lembranca Bilhete para 1825 | Impresso no museu. O cobrador aceita, se estiver de bom humor.
+banca 8a4438 c8a050
+
+* Durham | Durham | 410 | 70 | 54.780 | -1.582 | rio
+predio castelo c8b080 5a5c64
+placa montanha 3a2f4c c8a86c fff0d0
+..OOOOO..
+.O.OOO.O.
+OOOOOOOOO
+O.WKOWK.O
+OOOOOOOOO
+.OOONOOO.
+..O...O..
+..OO.OO..
+...OOO...
+morador Edmund, canteiro da catedral | 8a8070 f0c49a 5a3a24
+traje cacheado avental calca nada martelo barba largo
+fala Quem batia na aldrava da catedral ganhava abrigo. Hoje ganha horário de visita.
+fala O rio dá uma volta quase inteira na cidade. Gostou e não queria ir embora.
+fala Troco uma pedra por mês. No fim eu volto para a primeira e a gente se cumprimenta.
+lembranca Pó de catedral | Num vidrinho. Edmund varreu depois da missa.
+banca 5a4a78 c8a86c
+
+* Newcastle | Newcastle | 432 | 36 | 54.968 | -1.617 | bocage
+predio neoclassica d0b48c 46525c
+placa lambrequim f0f0e8 2c6c58 1c4438
+.........
+...GGG...
+.GG.G.GG.
+G.G.G.G.G
+CGGGGGGGC
+CG.....GC
+CC.....CC
+CbbBbbBbC
+bBbbBbbBb
+morador Denise, das gaivotas | 3f8a7a e0ac7e d8b060
+traje espetado casaco calca gorro binoculo brinco cachecol
+fala Gaivota-tridáctila é bicho de penhasco. Aqui ela olhou a ponte e disse: serve.
+fala Conto ninho no arco da ponte toda primavera. Elas também me contam.
+fala No sábado à noite faz frio e ninguém leva casaco. É a nossa tradição mais difícil.
+lembranca Contador de ninhos | De apertar com o polegar. Parou num número otimista.
+banca 2c6c58 f0c84c
+
+* Alnmouth | Alnmouth | 488 | 29 | 55.393 | -1.637 | mediterraneo
+predio chale f0d8a0 8a4c44
+placa tabuas 2f6c48 f4ecd0 ffffff
+..W......
+..WRR....
+..WRRRR..
+..WRR....
+..W......
+..W......
+..W...W..
+GGWGGGGGG
+.GKKGGGG.
+morador Wilf, zelador do campo | d8c878 f0c49a 6a6a6c
+traje curto xadrez calca boina vassoura idoso bigode alto
+fala O campo de golfe fica à beira-mar desde 1869. O vento joga desde antes.
+fala As casas da rua são cada uma de uma cor. Do trem parece uma caixa de giz.
+fala Já achei no buraco sete: bolas, um caranguejo e uma aliança. Devolvi os três.
+lembranca Bola que foi ao mar | Voltou com a maré, sem marca e com outra opinião.
+banca 4a9068 e8705c
+
+* Berwick | Berwick | 540 | 34 | 55.775 | -2.010 | mediterraneo
+predio sobrado b8a890 a04c3c
+placa cordame 23506c d8d0b8 ffffff
+.........
+WWWWWWWWW
+WWWWWWWWW
+W..W..W..
+W..W..W..
+W..W..W..
+W..W..W..
+WbbWbbWbb
+bBbbBbbBb
+morador Moira, pescadora de salmão | 3c5a4c e0ac7e 9c4a2c
+traje coque casaco botas gorro peixe
+fala A cidade mudou de país tantas vezes que a gente aprendeu a dormir com um olho aberto.
+fala Ando em cima da muralha para esticar as pernas. É a esteira mais cara da Inglaterra.
+fala O salmão sobe o Tweed sem perguntar de que lado é a Escócia.
+lembranca Boia do Tweed | Pintada de duas cores, uma para cada margem.
+banca 23506c e88c70
+
+* Edimburgo | Edimburgo | 633 | 50 | 55.952 | -3.189 | mediterraneo
+predio cupula b0a48c 5a6a70
+placa petitpave 3c2c54 c8b8dc ffffff
+...P.P...
+..PpPpP..
+..pPpPp..
+...PPP...
+..GGGGG..
+...GGG...
+.G..G..G.
+.GG.G.GG.
+...GGG...
+morador Ailsa, guia dos becos | 4a3c5c f0c49a 2b2320
+traje ondulado casaco saialonga feltro lanterna cachecol
+fala Conheço todos os becos e quase todos os fantasmas. Um deles me deve dinheiro.
+fala À uma da tarde dão um tiro de canhão no castelo. Eu almoço à uma e cinco, já calma.
+fala A estação fica no fundo do vale. Chegar é fácil; sair de Edimburgo é sempre subida.
+lembranca Toco de lanterna | Iluminou doze becos e um susto. Ainda cheira a cera.
+banca 5a4a7c d8d0b8
+
+@linha cornualha | Londres à Cornualha | europa
+rota De Paddington ao fim da terra, em Penzance
+nota Desde 1859 a ponte Royal Albert leva os trens sobre o rio Tamar, em via única.
+
+* Londres | Londres | 0 | 23 | 51.517 | -0.177 | cidadela
+predio gare c8b8a0 5c7484
+placa ferro 1f4a3c d0a84c fff0c0
+.........
+.....K...
+.....K...
+.RGRRKRR.
+.RbRbRbR.
+KGGGGGGGK
+KRYRYRYRK
+.KKKKKKK.
+bBbbBbbBb
+morador Rupert, do barco-casa | 2f6a4c f0c49a 5a3a24
+traje cacheado sueter calca boina flores barba cachecol
+fala Moro num barco no canal, atrás da estação. Meu quintal muda de patos toda semana.
+fala O barco faz quatro milhas por hora, morro abaixo. Aqui não tem morro.
+fala Pinto rosas na caneca, no balde e na porta. O barco é estreito, a tinta não.
+lembranca Caneca do canal | Rosas pintadas por fora, chá pintado por dentro.
+banca 1f4a3c d8504c
+
+* Reading | Reading | 58 | 43 | 51.459 | -0.972 | bocage
+predio torre d8c078 5a6068
+placa esmalte f4e4b8 7a4630 5a2c1c
+.N.N.N.N.
+NOOOOOOON
+.OOWOWOO.
+NOOOOOOON
+.OWOWOWO.
+NOOOOOOON
+.OOWOWOO.
+NOOOOOOON
+.N.N.N.N.
+morador Joyce, biscoiteira | d86c84 7a4c34 6a6a6c
+traje coque avental saia cozinheiro cesto idoso baixinho oculos
+fala A cidade era dos três B: biscoito, bulbo e cerveja. Em inglês os três combinam.
+fala O nome se lê Redding. Quem lê Reading está lendo, e a gente perdoa.
+fala Biscoito se molha no chá contando até três. No quatro ele vira memória.
+lembranca Lata de biscoito | Vazia, com paisagem na tampa. Dentro ficou o cheiro.
+banca 7a4630 f0c878
+
+* Westbury | Westbury | 154 | 62 | 51.267 | -2.200 | planicie
+predio posto b87050 4c5a5c
+placa montanha 3f7c44 f0f0dc ffffff
+.........
+......WW.
+.....WWWW
+..WWWWW.W
+.WWWWWW..
+W.WWWWW..
+W.W...W..
+..W...W..
+..W...W..
+morador Colin, escovador do cavalo | e8e4d8 e0ac7e c8683a
+traje curto camiseta bermuda palha vassoura sardas largo
+fala O cavalo branco do morro dá para ver do trem. Ele nunca deu para montar.
+fala Lavar um cavalo daquele tamanho leva dias. Ele não se mexe, já ajuda.
+fala Uns dizem que é antigo, outros que é mais novo. Cavalo não se pergunta a idade.
+lembranca Lasca do cavalo | Um grão branco do casco. Faltou no morro, ninguém notou.
+banca 3f7c44 f4f0e2
+
+* Taunton | Taunton | 230 | 20 | 51.023 | -3.104 | bocage
+predio tijolo a85444 4a4c50
+placa trama 6a4a2c d8b878 fff0c8
+...OOO...
+..O...O..
+.O.....O.
+.O.....O.
+OOOOOOOOO
+YOYOYOYOY
+OYOYOYOYO
+.OYOYOYO.
+.YOYOYOY.
+morador Hazel, cesteira de vime | 6b7a44 f0c49a 9c4a2c
+traje rabo jardineira botas lenco cesto brinco
+fala Corto o vime no inverno, quando ele está dormindo. Ele acorda cesto.
+fala No brejo a estrada é mais alta que o campo. Às vezes o campo é mais alto que a estrada.
+fala Um cesto meu aguenta batata, gato e visita que senta sem perguntar.
+lembranca Tira de vime | Molhe e ela dobra. Seque e ela lembra.
+banca 6a4a2c c84c3c
+
+* Exeter | Exeter | 279 | 11 | 50.730 | -3.544 | rio
+predio neoclassica d0c4a4 6a5048
+placa lisa 5a2f2a d89060 ffe8d0
+.OOOOOOO.
+OOOKKKOOO
+OOKKKKKOO
+OKKKYKKKO
+OKKYYYKKO
+OKKYWYKKO
+OKKKYKKKO
+OKKKKKKKO
+OKKKKKKKO
+morador Toby, das galerias | d8a03c a86c48 2b2320
+traje black casaco calca capacete lanterna alto
+fala Debaixo da rua há galerias medievais. Levavam água; hoje levam escolas inteiras.
+fala Abaixe a cabeça aqui. E aqui. Ali não precisa, mas todo mundo abaixa.
+fala O rio vira estuário logo depois da cidade. Sente do lado esquerdo e desista do livro.
+lembranca Pingo de galeria | Num frasquinho. Demorou séculos para descer até aqui.
+banca 8a4438 d8a03c
+
+* Dawlish | Dawlish | 299 | 4 | 50.581 | -3.464 | mediterraneo
+predio caiada f0e8dc 4c7c94
+placa barco bfe0e4 24506c 1c3c54
+...KKK...
+..KKWK...
+.RRKKK...
+.R..KK...
+...KK..K.
+..KKKKKKK
+..KKKCKK.
+...KKKKK.
+BbBBbBBbB
+morador Gwen, da muralha do mar | f0c83c f0c49a e8e2d2
+traje chanel casaco botas gorro guardachuva idoso
+fala Os trilhos passam entre a praia e o morro. Em dia de ressaca, a onda confere o bilhete.
+fala Nossos cisnes são pretos. Vieram da Austrália e nunca reclamaram do clima.
+fala Aprendi a esperar três ondas antes de abrir a janela. A quarta sempre traz notícia.
+lembranca Pena de cisne preto | Escura e lustrosa. Combina com qualquer chapéu triste.
+banca 24506c f0c83c
+
+* Plymouth | Plymouth | 363 | 23 | 50.378 | -4.143 | rio
+predio moderna d8dcd8 44607c
+placa azulejo 2c4c7c f4f4ec ffffff
+....R....
+...RRR...
+...YYY...
+..RRRRR..
+...WWW...
+...RRR...
+...WWW...
+..RRRRR..
+.GGGGGGG.
+morador Clyde, faroleiro | 24344c 5a3826 e8e2d2
+traje curto sueter calca quepe binoculo idoso barba
+fala O farol listrado morava num rochedo no mar. Aposentou e veio para o gramado.
+fala Daqui muito navio saiu sem saber aonde ia. Eu acendia a luz do mesmo jeito.
+fala Na ponte do Tamar o trem anda devagar. Do outro lado é a Cornualha: ajeite a gola.
+lembranca Mecha do farol | De quando ele ainda trabalhava. Cheira a noite comprida.
+banca c43c3c f4f4ec
+
+* Liskeard | Liskeard | 392 | 107 | 50.447 | -4.469 | floresta
+predio tabuas e4d8b4 5c4438
+placa rebites 6c3c24 d08850 ffe8c0
+......OO.
+......OO.
+..O...OO.
+.OOO..OO.
+OOOOO.OO.
+OWOWOOOO.
+OOOOOOOO.
+OWOKOOOO.
+OOOKOOOOO
+morador Kerensa, do ramal de Looe | 2f6a5c e0ac7e 5a3a24
+traje ondulado uniforme saia quepe bandeira gravata
+fala O trem de Looe sai de outra plataforma, vira de costas e desce ao mar. É tímido.
+fala Aquela chaminé no campo era de mina de cobre. Hoje quem trabalha lá é a gralha.
+fala Kerensa quer dizer amor em córnico. No crachá ficou bonito e atrapalha a fila.
+lembranca Apara de cobre | Esverdeou no bolso de alguém. A cor é da mina.
+banca 6c3c24 5c9c84
+
+* St Austell | St Austell | 427 | 84 | 50.340 | -4.790 | bocage
+predio sobrado c4b8a0 4c5458
+placa lambrequim 2f7c84 f0f4ec ffffff
+.........
+....W....
+...WWW...
+...WWWC..
+..WWWWCC.
+.WWWWWCCC
+WWWWWWWCC
+GGGGGGGGG
+bbbbbbbbb
+morador Jory, do caulim | f0ece0 f0c49a d8b060
+traje curto camisa calca capacete nada suspensorio largo
+fala As montanhas brancas são sobra de caulim. Aqui até a sujeira é limpa.
+fala Xícara, papel, remédio: tem morro nosso em tudo. Você já deve ter bebido um.
+fala Volto do serviço branco dos pés à cabeça. O cachorro só me conhece pela voz.
+lembranca Punhado de caulim | Macio como farinha. Não faz bolo, já tentaram.
+banca 2f7c84 f4f0e2
+
+* Truro | Truro | 450 | 36 | 50.264 | -5.064 | charneca
+predio castelo d0bc94 5c7c70
+placa petitpave 4c3458 d8c0e0 fff4ff
+....W....
+....G....
+....G....
+.W.GGG.W.
+.G.GGG.G.
+.GWWWWWG.
+.WWbWbWW.
+.WWWKWWW.
+.WWKKKWW.
+morador Demelza, das empadas | e09a4c e0ac7e 2b2320
+traje trancas vestido saialonga lenco sacola largo brinco
+fala A dobra da empada é a alça: o mineiro segurava ali com a mão suja e jogava fora.
+fala São três torres na catedral. A cidade é pequena, mas gosta de garantir.
+fala Empada quente se come andando. Empada fria se come explicando por que esfriou.
+lembranca Dobra de empada | A alça de massa, bem assada. Demelza não joga nada fora.
+banca 7a4c84 e0a850
+
+* Penzance | Penzance | 491 | 8 | 50.122 | -5.533 | charneca
+predio toras b8b4a8 5c6468
+placa cordame 1c4460 e0c890 ffffff
+....C....
+..C.CCC..
+..CCCWC..
+.CCWCCCC.
+.GCCCCCG.
+.GGCCCGG.
+GGGGGGGGG
+bBbbBbbBb
+BbbBbbBbb
+morador Tamsyn, barqueira da maré | 3c6c8c f0c49a c8683a
+traje cacheado listrada bermuda bone remo sardas
+fala A ilha do castelo fica ilha só metade do dia. Na maré baixa ela desiste.
+fala Se errar a hora da maré, eu levo de barco. Se acertar, vá a pé e não me conte.
+fala Aqui acaba o trilho. Depois é mar, e o mar não tem segunda classe.
+lembranca Tábua de marés | Do mês passado. A lua garante que serve para outro.
+banca 1c4460 f0c878
+
+@linha irlanda | Belfast a Cork | europa
+rota Do Lagan ao Lee, passando por Dublin
+nota Os trilhos irlandeses têm bitola de 1,6 metro, a mesma da bitola larga brasileira.
+
+* Belfast | Belfast | 0 | 4 | 54.595 | -5.939 | bocage
+predio moderna c8d0d4 3c5468
+placa rebites 26384c f0c83c fff0b8
+YYYYYYYYY
+YYYYYYYYY
+.Y..C..Y.
+.Y..C..Y.
+.Y..C..Y.
+.Y.RRR.Y.
+.Y.RRR.Y.
+YYY...YYY
+bbbbbbbbb
+morador Sinéad, da grua | f09a3c f0c49a c8683a
+traje rabo uniforme calca capacete xicara sardas
+fala As duas gruas amarelas têm nome de gigante bíblico. Eu chamo de rapazes.
+fala Lá de cima vejo a chuva sair da montanha. Dá tempo de recolher a roupa por telefone.
+fala Meu avô fez navio, minha mãe fez linho. Eu faço sombra no estaleiro.
+lembranca Luva de grua | Amarela, tamanho único. Já apertou a mão de um navio.
+banca 26384c f0c83c
+
+* Portadown | Portadown | 41 | 20 | 54.425 | -6.446 | bocage
+predio posto b4684c 4c5458
+placa esmalte f0f4dc 4c7c3c 2c5024
+.....N...
+....N.GG.
+..GGNGGG.
+.GGGGGGG.
+GGWGGGGGG
+GWGGGGGGG
+GGGGGGGRR
+.GGGGGRR.
+..GG.GG..
+morador Eamon, pomareiro | 7a8a4c e0ac7e e8e2d2
+traje careca xadrez calca boina cesto idoso suspensorio largo
+fala Em maio o condado inteiro floresce. As abelhas fazem hora extra e não reclamam.
+fala Nossa maçã é azeda e grande. Crua ela briga; na torta ela pede desculpa.
+fala Comprei uma escada nova. A árvore cresceu de propósito.
+lembranca Semente de maçã azeda | Plante longe da cerca. Ela gosta de discutir com vizinho.
+banca 4c7c3c c84c3c
+
+* Newry | Newry | 70 | 69 | 54.189 | -6.363 | serra
+predio tijolo 9a8c7c 3c4c5c
+placa ferro 34444c 9cb0b4 ffffff
+N...C...N
+NN..C..NN
+.NN.C.NN.
+CCNNCNNCC
+CC.NNN.CC
+CCbbNbbCC
+CCbBbBbCC
+CCBbBbBCC
+CCCCCCCCC
+morador Bridie, guia do canal | 4c7c94 f0c49a 6a6a6c
+traje coque casaco calca nada bengala idoso cachecol baixinho
+fala O canal é de 1742 e ainda tem água. Barco é que não aparece. Eu espero sentada.
+fala A estação fica no alto e a cidade, lá embaixo. O viaduto olha as duas e não opina.
+fala De um lado as montanhas de Mourne, do outro o Gullion. A nuvem fica com as duas.
+lembranca Musgo da comporta | Num potinho. Verde desde a última vez que abriram.
+banca 34444c 7cac6c
+
+* Dundalk | Dundalk | 94 | 8 | 54.002 | -6.413 | pradaria
+predio gare c88c5c 5c3c34
+placa tora 3c5c34 d8c080 fff4d0
+W.......W
+WW.NNN.WW
+.WNNNNNW.
+NNNNNNNNN
+.NWKNWKN.
+..NNNNN..
+..NOOON..
+..OKOKO..
+...OYO...
+morador Nuala, das histórias | 8c3c4c f0c49a 9c4a2c
+traje longo vestido saialonga nada xicara oculos brinco
+fala Uma rainha fez guerra por causa de um touro marrom. O touro não foi consultado.
+fala A história é curta. Quem alonga é o chá.
+fala Aquelas colinas ali estão no enredo. Fique olhando, que elas confirmam.
+lembranca Fio de conversa | Lã vermelha com sete nós, um para cada mentira pequena.
+banca 3c5c34 a8643c
+
+* Drogheda | Drogheda | 131 | 30 | 53.712 | -6.333 | mediterraneo
+predio sobrado 8c9498 4c5860
+placa petitpave 48443c c8bc9c fff4dc
+...YYY...
+..Y...Y..
+..Y.Y.Y..
+..YY..Y..
+.YYYYYYY.
+Y...Y...Y
+Y.Y.Y.Y.Y
+Y..YY..YY
+.YY...YY.
+morador Cormac, do solstício | b88c4c e0ac7e 5a3a24
+traje longo poncho calca nada lanterna barba alto
+fala Perto daqui há um túmulo mais velho que as pirâmides. No inverno o sol entra, uma vez.
+fala Para ver o raio de sol faz-se sorteio. Se amanhecer nublado, vê-se a nuvem sorteada.
+fala O viaduto sobre o Boyne é tão alto que o rio parece ter pedido desculpa e encolhido.
+lembranca Raio de sol em papel | Um risco amarelo em papel preto. Veio do sorteio.
+banca 48443c e0b84c
+
+* Dublin | Dublin | 182 | 6 | 53.351 | -6.250 | cidadela
+predio torre c4b494 4c5c64
+placa lisa 1f3f6c e8d8a8 ffffff
+..WWWWW..
+.WbWbWbW.
+.WWWWWWW.
+.WRRRRRW.
+.WRYYYRW.
+.WRRRRRW.
+.WRRYRRW.
+.WRRRRRW.
+CCCCCCCCC
+morador Saoirse, pintora de portas | 3c8c7c f0c49a 2b2320
+traje chanel jardineira calca lenco pincel sardas baixinho
+fala As casas são todas iguais, então pintamos as portas. Vermelha é a minha tia.
+fala A ponte de ferro cobrava meio pêni para atravessar. Agora só cobra equilíbrio.
+fala Já pintei a porta errada. O dono gostou e a visita certa nunca mais apareceu.
+lembranca Lasca de porta | Seis camadas: verde, azul, preta, creme, vermelha, tia.
+banca 1f3f6c d8483c
+
+* Kildare | Kildare | 236 | 107 | 53.163 | -6.908 | pradaria
+predio chale d8ccac 6c4c40
+placa bandeira 3c7844 f4e8c0 ffffff
+...YY....
+...YY....
+...YY....
+YYYOOYY..
+YYOYYOYYY
+..YOOYYYY
+....YY...
+....YY...
+....YY...
+morador Declan, tratador de potros | 6c5444 a86c48 2b2320
+traje curto colete botas boina cesto baixinho
+fala A planície do Curragh não tem cerca. O potro pensa que é dono, e quase é.
+fala Potro novo tem medo de guarda-chuva e de carrinho de bebê. De trem, só o primeiro dia.
+fala A cruz de junco se troca todo ano em fevereiro. A velha vai para o celeiro, aposentada.
+lembranca Cruz de junco | Trançada em minutos. Protege a casa e a mala.
+banca 3c7844 d8b060
+
+* Thurles | Thurles | 327 | 103 | 52.676 | -7.822 | bocage
+predio castelo a8a498 54605c
+placa tabuas 24508c f0c83c fff0b8
+......NN.
+.....NNNN
+.....NNN.
+....NNN..
+....NN...
+...NN.WW.
+..NN.WWKW
+.NN..WKWW
+.NN...WW.
+morador Oisín, dos tacos | 3c68a8 f0c49a c8683a
+traje espetado camiseta bermuda capacete bengala sardas
+fala O taco é de freixo, cortado perto da raiz. A árvore já nasce com a curva pronta.
+fala O jogo parece briga com regras. As regras são o que os turistas não veem.
+fala A associação nasceu num hotel daqui, em 1884. O hotel serviu chá e história.
+lembranca Taco quebrado | Partiu na final. Colado, serve para apontar passarinho.
+banca 24508c f0c83c
+
+* Limerick Junction | Limerick J. | 360 | 96 | 52.499 | -8.201 | serra
+predio tabuas c86c4c 3c4c44
+placa fio f4ecd4 a83c34 5c1c1c
+.KKKKKK..
+.KRRRRRR.
+.KRRWRRR.
+.KKKKKK..
+.K.......
+.K..KKKK.
+.K..KGGK.
+.K..KKKK.
+KKK......
+morador Philomena, do chá | 7c5c8c f0c49a e8e2d2
+traje cacheado avental saia nada xicara idoso oculos largo
+fala Aqui não é Limerick. É Tipperary. O chá é a primeira coisa que ofereço, por pena.
+fala Antigamente todo trem que parava tinha de dar ré. Era educado, mas demorava.
+fala Quem troca de trem aqui sempre volta. Alguns porque erraram de plataforma.
+lembranca Saquinho de chá forte | A colher fica em pé. Philomena não aceita leite depois.
+banca a83c34 e8dcc0
+
+* Mallow | Mallow | 420 | 66 | 52.140 | -8.655 | rio
+predio mirante d8b888 5c5448
+placa montanha 2f5c44 d8e0c0 ffffff
+W.W...W.W
+W.W...W.W
+.WW...WW.
+..WW.WW..
+...WWW...
+.WWWWWWW.
+..WKWKW..
+...WWW...
+...WKW...
+morador Fintan, guarda dos cervos | 5c6c44 e0ac7e 6a6a6c
+traje curto sueter botas feltro binoculo barba alto
+fala Os cervos do castelo são brancos. De manhã, com neblina, conto só os que espirram.
+fala A cidade já teve águas medicinais. Os doentes melhoravam de tanto passear.
+fala Cervo não gosta de assobio. Gosta de silêncio e, escondido, de pão.
+lembranca Tufo de pelo branco | Ficou preso na cerca. O resto do cervo seguiu.
+banca 2f5c44 e8e4d8
+
+* Cork | Cork | 455 | 5 | 51.902 | -8.459 | rio
+predio abobada b85c48 54646c
+placa cascata 8c2430 f0d8a0 fff0d0
+.........
+....YY..Y
+..YYYYYYY
+.YKYYYYY.
+YYYYYYYYY
+..YYYYY.Y
+....Y....
+....Y....
+..YYYYY..
+morador Gráinne, sineira | c8504c f0c49a 2b2320
+traje rabo sueter saia nada livro sardas alto
+fala A torre tem quatro relógios que discordam. Escolha o que lhe convém e corra.
+fala Em cima da igreja há um salmão dourado. O vento muda e ele aponta outro almoço.
+fala Visitante pode tocar o sino. Por isso a cidade ouve, todo dia, um começo de música.
+lembranca Partitura de sino | Só números, para quem nunca tocou. A cidade perdoa.
+banca 8c2430 e8b84c
+
+@linha paris-hendaia | Paris a Hendaia | europa
+rota Do Sena à fronteira basca pelo vale do Loire
+nota Em Hendaia a bitola muda: do outro lado da fronteira, os trilhos espanhóis são mais largos.
+
+* Paris | Paris | 0 | 33 | 48.842 | 2.366 | metropole
+predio abobada e4d4b0 4c6474
+placa azulejo 1c4c3c e8dcb8 ffffff
+.WWW.....
+WWKWW....
+WWWWW....
+...WW....
+...WWW...
+..WWKWKW.
+.W.WKWKWW
+...W.W..W
+..WW.WW..
+morador Bernadette, dos esqueletos | f0f0ea 7a4c34 6a6a6c
+traje black jaleco calca nada pincel oculos idoso alto
+fala O museu ao lado tem um desfile de esqueletos. Todos no mesmo passo, nenhum chega.
+fala Espano o diplodoco às segundas. Começo pela cabeça e termino na quarta.
+fala Aqui havia balões no saguão, quando cercaram Paris. A estação já fez de tudo.
+lembranca Dente de mamute falso | De resina, muito bem escovado. Bernadette tem o molde.
+banca 1c4c3c e0a84c
+
+* Orléans | Orléans | 119 | 119 | 47.927 | 1.907 | rio
+predio moderna e8e4d8 6c7c88
+placa lambrequim f0e4f4 6c3c7c 4a2458
+....P....
+...PPP...
+...PPP...
+.PP.P.PP.
+P..PPP..P
+P.PPPPP.P
+..YYYYY..
+...PPP...
+..P.P.P..
+morador Thibault, vinagreiro | 7c2c44 e0ac7e 5a3a24
+traje repartido avental calca boina nada bigode largo
+fala O vinho subia o Loire de barco e às vezes chegava azedo. Assim nasceu a minha profissão.
+fala Vinagre bom leva meses e não gosta de barulho. Por isso eu cochicho.
+fala A estação grande fica fora da cidade. A cidade mandou um trenzinho para se explicar.
+lembranca Véu de vinagre | Num vidro bem fechado. Está vivo e prefere não ser agitado.
+banca 6c3c7c e0c870
+
+* Blois | Blois | 180 | 100 | 47.585 | 1.324 | rio
+predio neoclassica e8dcc4 4c5c74
+placa cordame 2c2448 d8b058 fff0c0
+......Y..
+.....Y.Y.
+..KKK.Y..
+..KKK....
+..RRR....
+..KKK..W.
+KKKKKKKK.
+.....KKK.
+....KK...
+morador Perrine, mágica | 8c2c3c f0c49a 2b2320
+traje chanel paleto calca feltro tecido gravata brinco
+fala Na casa da magia, dragões põem a cabeça para fora da janela. São muito pontuais.
+fala A escada do castelo sobe rodando por fora. O rei queria ser visto suando.
+fala Escolha uma carta. Agora esqueça. Pronto, a parte difícil foi sua.
+lembranca Carta esquecida | Um sete de copas. Perrine jura que você pensou nele.
+banca 2c2448 d84c4c
+
+* Tours | Tours | 233 | 50 | 47.386 | 0.724 | vinhedo
+predio gare ecdcb8 5a6470
+placa petitpave 4c6c3c f0ecd8 ffffff
+.C.....C.
+CC.....CC
+CC.WWW.CC
+.CCWWWCC.
+WWWWWWWWW
+..WKWKW..
+..WWWWW..
+...WPW...
+...WWW...
+morador Yvette, do queijo de cabra | 5c7ca4 f0c49a e8e2d2
+traje coque vestido saia palha cesto idoso baixinho
+fala O queijo daqui leva uma palha no meio. Segura o queijo e a conversa.
+fala O trem grande para do lado, na cidade vizinha. A minha cabra também não entra na sala.
+fala O vale tem um castelo atrás de cada curva. A gente parou de contar e passou a cuidar.
+lembranca Palha de queijo | Já fez o seu serviço. O perfume ficou de recordação.
+banca 4c6c3c f4ecd8
+
+* Poitiers | Poitiers | 337 | 76 | 46.582 | 0.333 | bocage
+predio castelo dcd0b4 5c5450
+placa ferro 5c3038 e0c898 fff0d8
+.C..W..C.
+CCC.W.CCC
+CCCWWWCCC
+CWCWWWCWC
+WWWWWWWWW
+WbWbWbWbW
+WWWWWWWWW
+WCWWKWWCW
+WCWKKKWCW
+morador Amadou, estudante | e0a83c 5a3826 2b2320
+traje cacheado camiseta calca nada livro oculos sardas alto
+fala Moro numa ladeira, estudo noutra. No fim do curso eu ganho um diploma e duas pernas.
+fala Nas noites de verão projetam cores na igreja. A pedra lembra que já foi pintada.
+fala As torrinhas da fachada parecem pinhas. Passei em história por causa delas.
+lembranca Resumo de prova | Uma folha, letra miúda. Dizem que cabe a Idade Média.
+banca 5c3038 e0a83c
+
+* Angoulême | Angoulême | 449 | 46 | 45.654 | 0.164 | vinhedo
+predio torre e8d8b0 8c5444
+placa lisa f8e060 2c2c34 24242c
+.........
+.KKKKKKK.
+KWWWWWWWK
+KWKWKWKWK
+KWWWWWWWK
+.KKKWKKK.
+...KWK...
+...KK....
+...K.....
+morador Maud, desenhista | 3c3c44 f0c49a d8b060
+traje espetado listrada calca nada pincel oculos baixinho
+fala Aqui muro tem quadrinho. Já virei uma esquina e saí na página seguinte.
+fala A cidade fica em cima de uma muralha. A estação ficou na nota de rodapé.
+fala Desenhei você enquanto falava. Ficou bom, só que com seis dedos.
+lembranca Balão em branco | Recortado de uma página. Cabe a fala que faltou.
+banca f0c83c d8483c
+
+* Libourne | Libourne | 547 | 15 | 44.914 | -0.237 | vinhedo
+predio posto f0e0bc 9c5440
+placa trama 2c5c3c f0ecdc ffffff
+.........
+WWWWWWWWW
+CWWWWWWWC
+WCWWWWWCW
+WWCWWWCWW
+WWWRRRWWW
+WWWRRRWWW
+WWWWWWWWW
+.........
+morador Sylvain, carteiro | 2c4c84 e0ac7e 9c4a2c
+traje curto uniforme bermuda quepe sacola cavanhaque
+fala Carta para o Papai Noel, na França, vem parar aqui. Em dezembro eu durmo no envelope.
+fala Uma criança pediu um trem de verdade. Mandei o horário das partidas.
+fala Dois rios se encontram na frente do porto. Um chega marrom e convence o outro.
+lembranca Selo que não colou | Viajou solto no malote. Chegou do mesmo jeito.
+banca c43c3c f4ecd8
+
+* Bordeaux | Bordeaux | 584 | 7 | 44.826 | -0.556 | floresta
+predio cupula ecdcb4 5a6c7c
+placa esmalte 3c1c2c d8a86c ffe8cc
+.........
+..NNNNN..
+.NOOOOON.
+.NNNNNNN.
+.ONONONO.
+.ONONONO.
+.ONONONO.
+.ONONONO.
+..NNNNN..
+morador Apolline, dos canelés | f4ece0 d79c6c 5a3a24
+traje rabo avental calca cozinheiro cesto brinco
+fala Canelé é casca escura e coração mole. Conheço gente assim e gosto igual.
+fala Na praça há um espelho d'água raso. A cidade se olha e as crianças pisam no reflexo.
+fala Daqui para o sul é pinheiro, pinheiro e pinheiro. Leve dois canelés.
+lembranca Forma de canelé | De cobre, com estrias. Enformou café da manhã por anos.
+banca 6c2c44 b8703c
+
+* Dax | Dax | 731 | 8 | 43.721 | -1.050 | floresta
+predio caiada f4e4cc b0583c
+placa cascata 9c4828 f8ecd4 ffffff
+.b..b..b.
+..b..b..b
+.b..b..b.
+.........
+CCCCCCCCC
+CWWWWWWWC
+.CWWWWWC.
+..CCCCC..
+.CCCCCCC.
+morador Marcel, dos banhos de lama | f0f0e8 e0ac7e e8e2d2
+traje careca camiseta bermuda nada tecido idoso largo bigode
+fala A fonte sai quente do chão, no meio da cidade. Ninguém acha estranho, só quente.
+fala Dizem que o primeiro cliente da lama foi um cachorro com reumatismo. Saiu correndo.
+fala Fique vinte minutos na lama e pense em nada. O nada demora uns quinze.
+lembranca Potinho de lama morna | Esfriou no caminho. A boa intenção continua quente.
+banca c86c44 e8dcc0
+
+* Bayonne | Bayonne | 781 | 5 | 43.497 | -1.470 | mediterraneo
+predio enxaimel f4f0e4 a8342c
+placa bandeira f4f0e4 a8342c 7c1c1c
+...W.W...
+..W.W....
+...W.W...
+NNNNNNN..
+RRRRRRRNN
+RWRWRWR.N
+RRRRRRRNN
+.RRRRR...
+NNNNNNN..
+morador Maialen, chocolateira | 6c3c2c f0c49a 2b2320
+traje trancas camisa saialonga lenco xicara largo
+fala Chocolate aqui se bate com espuma, em xícara. A colher fica olhando.
+fala As janelas são vermelhas ou verdes. Quem quis azul foi morar na praia.
+fala Em agosto a cidade se veste de branco e vermelho. Quem esquece vira ponto de referência.
+lembranca Batedor de espuma | De madeira, girado entre as mãos. Ainda tem um pouco de festa.
+banca a8342c 6c3c2c
+
+* Hendaia | Hendaia | 816 | 9 | 43.353 | -1.782 | mediterraneo
+predio sobrado f0ece0 9c3c34
+placa barco 2c7c8c f0e8cc ffffff
+.........
+..N......
+.NNN.....
+.NNNN..N.
+NNNNN.NNN
+NNNNN.NNN
+NNNNN.NNN
+bWbbWbbWb
+BbBBbBBbB
+morador Peio, barqueiro da fronteira | 2c5c8c a86c48 6a6a6c
+traje curto listrada bermuda boina remo barba idoso
+fala Atravesso a baía e já é Espanha. O barco nem muda de assunto.
+fala Há uma ilha no rio que é de um país por seis meses e do outro nos outros seis.
+fala As duas pedras no mar são gêmeas. Uma cresceu mais e a outra não toca no assunto.
+lembranca Corda de travessia | Um palmo, molhada dos dois lados da fronteira.
+banca 2c7c8c d8483c
+
+@linha bretanha | Paris a Brest | europa
+rota De Montparnasse ao fim da Bretanha
+nota Os trens chegaram a Brest em 1865, depois de vencer o vale de Morlaix por um viaduto.
+
+* Paris | Paris | 0 | 63 | 48.841 | 2.321 | metropole
+predio moderna d8dce0 4c5c70
+placa neon 24243c f0a04c ffe8b0
+.........
+..OOOOO..
+.ONOOONO.
+OOWWWWWOO
+OWWYYYWWO
+OWWYYYWWO
+OOWWWWWOO
+.ONOOONO.
+..OOOOO..
+morador Gwenola, dos crepes | 3c4c84 f0c49a c8683a
+traje coque listrada saia nada xicara brinco sardas
+fala Os bretões desciam aqui e abriam uma casa de crepes na primeira esquina. Economia de mala.
+fala O crepe salgado é de trigo-sarraceno e tem ponta dobrada. O doce fecha a conta.
+fala O primeiro crepe sempre sai torto. É o meu café da manhã desde menina.
+lembranca Espátula de crepe | Comprida e fina. Serve também para virar conversa.
+banca 24243c f0a04c
+
+* Rambouillet | Rambouillet | 48 | 161 | 48.644 | 1.832 | floresta
+predio tijolo c87c58 4c5058
+placa tora 3c4c2c e0d0a0 fff4d8
+..WWWWW..
+.WWWWWWW.
+CCWWWWWCC
+C.CWWWC.C
+C.CNNNC.C
+CCNKNKNCC
+...NNN...
+...NNN...
+...NKN...
+morador Honoré, pastor de merinos | 6c5c44 e0ac7e e8e2d2
+traje longo poncho calca feltro bengala idoso barba
+fala Meus carneiros descendem de um rebanho que veio a pé da Espanha, para o rei.
+fala Lã de merino é tão fina que o carneiro nem sente falta. Ou é educado demais.
+fala Conto ovelha para trabalhar. Para dormir, conto trem.
+lembranca Mecha de merino | Cabe no punho fechado e, aberta, enche a mão.
+banca 3c4c2c f0e8d4
+
+* Chartres | Chartres | 87 | 143 | 48.448 | 1.481 | planicie
+predio gare e0d4b4 5c7464
+placa azulejo 1c3c8c e0c060 fff0b8
+..WWWWW..
+.W.....W.
+W..WWW..W
+W.W...W.W
+W.W.W.W.W
+W.W.W...W
+W..WW..WW
+.W..W.W..
+..WWW.WW.
+morador Agathe, do labirinto | 2c4ca4 a86c48 2b2320
+traje longo vestido saialonga nada nada alto brinco
+fala O labirinto da catedral não engana ninguém: só tem um caminho. Demora de propósito.
+fala As duas torres não combinam. São vizinhas há séculos e se dão bem.
+fala Do trem a catedral surge no meio do trigo. O trigo muda, ela não.
+lembranca Novelo do labirinto | Desnecessário, mas Agathe acha elegante levar um.
+banca 1c3c8c e0c060
+
+* Le Mans | Le Mans | 211 | 51 | 47.996 | 0.192 | bocage
+predio neoclassica d8d0c0 5c4c4c
+placa esmalte f4f4f0 2c2c34 2c2c34
+.........
+.........
+......KK.
+BB...KbK.
+BBBBBBBBB
+BWWBBBBBO
+.KKBBBKK.
+KCCKBKCCK
+.KK...KK.
+morador Didier, mecânico | c43c34 e0ac7e 5a3a24
+traje repartido jardineira calca bone chave bigode largo
+fala Aqui se corre de carro por um dia inteiro, para voltar ao mesmo lugar.
+fala Troco um pneu enquanto você acha o bilhete. Pode procurar com calma.
+fala A muralha romana tem desenhos de tijolo. Foi a primeira pintura de corrida.
+lembranca Porca de roda | Saiu voando na curva. Didier a encontrou no almoço.
+banca 2c2c34 c43c34
+
+* Laval | Laval | 300 | 70 | 48.076 | -0.761 | bocage
+predio mirante e0c8a4 6c4c44
+placa tabuas 1c5444 f0b84c fff0c0
+G..G.G..G
+GG.GGG.GG
+.GOOGOOG.
+.OOKOKOO.
+GOKOOOKOG
+.OYKOKYO.
+GOOWNWOOG
+.GOWWWOG.
+GG.OOO.GG
+morador Fatou, do museu ingênuo | e07c3c 5a3826 2b2320
+traje black vestido saialonga lenco pincel brinco oculos
+fala Um pintor daqui fez selvas inteiras sem nunca sair da França. Bastava uma estufa.
+fala Os tigres do museu têm cara de quem levou susto. As visitas ficam mais corajosas.
+fala Do viaduto vê-se o rio, o castelo e o barco-lavanderia. Lavavam roupa e reputação.
+lembranca Folha de selva pintada | Verde demais para ser verdade. É por isso que é boa.
+banca 1c5444 f0a03c
+
+* Vitré | Vitré | 336 | 90 | 48.123 | -1.212 | bocage
+predio castelo b8a894 3c4858
+placa montanha 5c4c6c e8dcc8 ffffff
+.B.....B.
+BBB...BBB
+BBB.B.BBB
+WWWBBBWWW
+WKWBBBWKW
+WWWWWWWWW
+WWWWWWWWW
+WKWNNNWKW
+WWWNNNWWW
+morador Erwan, do pano de vela | d8c8a4 f0c49a 9c4a2c
+traje cacheado colete calca nada tecido barba alto
+fala Daqui saía pano para vela de navio. A cidade nunca viu mar, mas empurrou muito barco.
+fala O castelo tem chapéus de ardósia pontudos. Quando chove, ele fica mais elegante.
+fala Esta casa é torta, a vizinha também. Uma segura a outra desde a Idade Média.
+lembranca Retalho de vela | Cânhamo grosso. Ainda enche quando passa um trem.
+banca 5c4c6c d8c8a4
+
+* Rennes | Rennes | 373 | 30 | 48.103 | -1.673 | bocage
+predio enxaimel f0d8a8 b8483c
+placa bandeira f4f4f0 1c1c24 1c1c24
+....K....
+...KKK...
+.K..K..K.
+KKK.K.KKK
+.K.KKK.K.
+...KKK...
+..KKKKK..
+.KKKKKKK.
+KK.KKK.KK
+morador Soizic, da feira | 4c8c5c e0ac7e 6a6a6c
+traje chanel avental calca boina sacola largo
+fala Sábado de manhã a feira toma a praça. Salsicha enrolada em crepe é o nosso garfo.
+fala As casas de madeira são pintadas e inclinadas. Parecem ouvir a conversa da rua.
+fala A manchinha preta da bandeira é arminho. Tem gente que jura que é pé de galinha.
+lembranca Alho-poró de feira | O último da caixa. Soizic fez preço de despedida.
+banca 1c1c24 7cb05c
+
+* Saint-Brieuc | St-Brieuc | 475 | 99 | 48.507 | -2.765 | mediterraneo
+predio sobrado c8bca8 44546c
+placa barco 24647c f4d8b8 ffffff
+.........
+..O.O.O..
+.OWOWOWO.
+OWOWOWOWO
+OWOWOWOWO
+OOWOWOWOO
+.OWOWOWO.
+..OOWOO..
+..OOOOO..
+morador Malo, pescador de vieiras | f0c03c f0c49a c8683a
+traje curto casaco botas gorro nada barba sardas largo
+fala A vieira só se pesca com hora marcada. O relógio manda mais que o capitão.
+fala Na baía a maré recua tanto que o mar parece ter ido resolver alguma coisa.
+fala Se a vieira bater palmas quando você abrir, agradeça. É a última apresentação.
+lembranca Concha de vieira | Em leque, cor de laranja. Já serviu de prato e de cinzeiro.
+banca 24647c f0c03c
+
+* Guingamp | Guingamp | 505 | 93 | 48.556 | -3.143 | floresta
+predio posto e8e0d0 c0403c
+placa rebites 8c1c24 1c1c24 ffffff
+..WWWWW..
+.WWKKKWW.
+WWWKKKWWW
+WKWWKWWKW
+KKWWWWWKK
+WKWWWWWKW
+WWKKWKKWW
+.WKKWKKW.
+..WWWWW..
+morador Enora, goleira | e04848 f0c49a 2b2320
+traje rabo camiseta bermuda nada nada alto sardas
+fala No estádio cabe a cidade inteira, e ainda sobra lugar para os vizinhos.
+fala Defendo o gol desde os seis anos. O portão da minha avó nunca mais foi o mesmo.
+fala Em dia de jogo a padaria fecha. Em dia de derrota, também.
+lembranca Luva de goleira | A esquerda. Defendeu dois pênaltis e uma janela.
+banca 8c1c24 e8e0d0
+
+* Morlaix | Morlaix | 563 | 61 | 48.578 | -3.833 | charneca
+predio tabuas b8b0a0 4c4450
+placa ferro 2c4c44 c8d0b0 ffffff
+WWWWWWWWW
+W.W.W.W.W
+W.W.W.W.W
+WWWWWWWWW
+WW.WWW.WW
+W...W...W
+W...W...W
+W...W...W
+GRGYGRGYG
+morador Goulven, da casa antiga | 5c6c7c e0ac7e e8e2d2
+traje longo sueter calca nada lanterna idoso bigode oculos
+fala O viaduto passa por cima da cidade. A gente mora embaixo do horário dos trens.
+fala Minha casa tem um pátio coberto e uma escada esculpida. Desço devagar, por respeito.
+fala Quando iam construir o viaduto, reclamaram que taparia o ar. O ar deu a volta.
+lembranca Lasca de escada | Carvalho escuro. Tem cinco séculos de mão passada.
+banca 2c4c44 d8c07c
+
+* Brest | Brest | 622 | 43 | 48.388 | -4.481 | charneca
+predio torre d8d4c8 64748c
+placa cordame 1c2c4c e8e0c8 ffffff
+....K....
+..WWK....
+.WWWKWW..
+.WWWKWWW.
+WWWWKWWW.
+....K....
+RRRRRRRRR
+.RRRRRRR.
+bBbbBbbBb
+morador Nolwenn, do rebocador | e0702c f0c49a 5a3a24
+traje ondulado casaco calca gorro binoculo largo cachecol
+fala Navio grande entra no porto pela mão de barco pequeno. Eu sou a mão.
+fala Chove aqui, mas é chuva leve. A pesada a gente chama de outra coisa.
+fala Acabou a terra e o trem parou. Achei prudente dos dois.
+lembranca Defensa de rebocador | Um pedacinho de borracha que já empurrou um cargueiro.
+banca 1c2c4c e0702c
+
+@linha belgica | Ostende a Luxemburgo | europa
+rota Do Mar do Norte às Ardenas e ao Grão-Ducado
+nota Em 1858 os trilhos atravessaram as Ardenas, de Namur a Arlon, em três etapas.
+
+* Ostende | Ostende | 0 | 5 | 51.228 | 2.927 | planicie
+predio cupula e8dcc4 4c7c8c
+placa barco f4dcc8 2c5c74 1c3c54
+.........
+.R..OOO..
+R..OOOOO.
+R.OKOOOOO
+.OOOO.OOO
+.OO....OO
+.R.R..OOO
+R.R..OOO.
+...OOO...
+morador Margriet, dos camarões | 3c7c8c f0c49a d8b060
+traje coque avental saia lenco cesto largo brinco
+fala Camarão cinza é miúdo. Descasco um quilo por conversa, e a conversa é longa.
+fala A praia aqui é tão plana que o mar precisa pedir licença para subir.
+fala O bonde da costa vai de uma ponta a outra do litoral. O mar acompanha pela janela.
+lembranca Bigode de camarão | Comprido e curvo. Sentiu a rede antes de todos.
+banca 2c5c74 f09c74
+
+* Bruges | Bruges | 22 | 7 | 51.198 | 3.218 | bocage
+predio enxaimel b85c44 4c3c34
+placa petitpave 2c5c4c e0e8d8 ffffff
+...WWW...
+..WWWKO..
+..WW.WOO.
+..WW.....
+...WW..W.
+.W..WWWWW
+WWWWWWWWW
+.WWWWWWW.
+bbBbbBbbB
+morador Godelieve, rendeira | 4c4c64 f0c49a e8e2d2
+traje coque vestido saialonga nada tecido idoso oculos baixinho
+fala Renda é um monte de buracos bem combinados. O resto é linha.
+fala Os cisnes do canal são da cidade. Eles acham que é o contrário.
+fala A torre do sino está um pouco inclinada. Depois de tanto degrau, eu também.
+lembranca Bilro de renda | De madeira, com uma conta na ponta. Faz par com outro, longe.
+banca 2c5c4c f4f0ec
+
+* Gante | Gante | 62 | 11 | 51.036 | 3.711 | planicie
+predio castelo b0a890 5c4440
+placa lisa 2c2438 e0b84c ffe8a8
+....YY...
+...YYKY..
+....YYYY.
+.YY..YY..
+YYYY.YY..
+YY.YYYYY.
+Y...YYYYY
+Y..YY.YY.
+.YYY..Y..
+morador Wouter, do carrilhão | 8c6c2c e0ac7e 5a3a24
+traje longo colete calca nada relogio barba oculos alto
+fala O dragão dourado lá na torre vigia a cidade. Nunca incendiou nada, que se saiba.
+fala Toco os sinos com os punhos fechados. É o único jeito educado de bater em alguém.
+fala Quinta-feira aqui muita gente almoça só legume. O dragão não comentou.
+lembranca Badalo pequenino | Do sino mais agudo. Solto, ele só faz tique.
+banca 2c2438 e0b84c
+
+* Bruxelas | Bruxelas | 116 | 30 | 50.845 | 4.357 | metropole
+predio neoclassica d8ccb0 5c6474
+placa lambrequim 7c3c24 f8dca4 fff0d0
+.........
+YYYYYYYYY
+YNYNYNYNY
+YYYYYYYYY
+YNYNYWWNY
+YYYYYWWWY
+YNYNYWWNY
+YYYYYYYYY
+.........
+morador Aïcha, dos waffles | f0b8c4 a86c48 2b2320
+traje cacheado avental calca lenco nada brinco sardas
+fala Waffle retangular é daqui; o de açúcar em pérola é de Liège. Não troque na frente deles.
+fala A estação fica debaixo da terra. O trem passa e a cidade só sente cheiro de baunilha.
+fala Na placa da rua está tudo duas vezes, em duas línguas. Perder-se fica mais completo.
+lembranca Quadradinho de waffle | Só um, com açúcar em cima. O resto não chegou ao trem.
+banca 7c3c24 f0c870
+
+* Ottignies | Ottignies | 147 | 67 | 50.674 | 4.569 | bocage
+predio posto b86c50 5c6068
+placa tijolo f4ecd8 2c7c6c 1c4c44
+.........
+..KK...KK
+...K...K.
+...KKKKK.
+.GGK.K.GG
+G..GK.G.K
+G.KGKKG.G
+G..G..G..
+.GG....GG
+morador Basile, estudante | 4ca08c f0c49a 9c4a2c
+traje ondulado camiseta bermuda bone livro sardas baixinho
+fala A cidade nova nasceu com a universidade, em cima de uma laje. Os carros ficaram embaixo.
+fala Uma vez por ano se pedala um dia e uma noite inteiros. Eu pedalei os vinte minutos finais.
+fala Tenho prova às nove e o trem às nove e cinco. Um dos dois vai ser curto.
+lembranca Selim emprestado | Só a capa. O dono da bicicleta senta e lembra de Basile.
+banca 2c7c6c f0b04c
+
+* Namur | Namur | 180 | 90 | 50.469 | 4.863 | rio
+predio gare d0c0a0 4c5464
+placa cascata 3c5c6c d8e0d0 ffffff
+.........
+...OOO.W.
+..OYYYO.W
+.OYOOOYWW
+.OYOYOYWW
+.OYYOOYWW
+..OOOOWWW
+WWWWWWWW.
+.........
+morador Clémence, das pernas de pau | d84c3c f0c49a 2b2320
+traje trancas camisa calca feltro bengala alto suspensorio
+fala Aqui se luta em pernas de pau, no meio da praça. Cair é a parte fácil.
+fala O bicho da cidade é o caracol. Se alguém tiver pressa, dizemos que é de fora.
+fala Dois rios se juntam embaixo da cidadela. De cima, com as pernas, eu vejo três.
+lembranca Sapata de perna de pau | Gasta de um lado só. Clémence tem um lado preferido.
+banca 3c5c6c f0c04c
+
+* Ciney | Ciney | 209 | 239 | 50.291 | 5.091 | pradaria
+predio tijolo a87c5c 4c4c54
+placa tabuas 4c7c3c f4ecd0 ffffff
+.........
+C.......C
+CCWWWWWCC
+.NNWWWKK.
+NNNWWWKKK
+..WKWKW..
+..WWWWW..
+.pppppppp
+..pKpKp..
+morador Norbert, leiloeiro de gado | 4c5c7c e0ac7e 6a6a6c
+traje careca paleto calca boina martelo bigode largo gravata
+fala Vendo vaca falando depressa. Em casa minha mulher pede que eu repita devagar.
+fala Se coçar o nariz no leilão, você leva um touro. Já vi acontecer com um padre.
+fala Vaca boa olha nos olhos do comprador. A mais esperta olha para a porta.
+lembranca Brinco de vaca | Amarelo, sem número. Ela saiu do leilão de cabeça erguida.
+banca 4c7c3c e8dcc8
+
+* Jemelle | Jemelle | 238 | 204 | 50.160 | 5.267 | floresta
+predio mirante c8c4b4 5c5c5c
+placa montanha 44382c c8b490 fff0d4
+CCCCCCCCC
+CWCCWCWCC
+CWC.W.W.C
+C.W...W.C
+C.......C
+C..W....C
+CWbWbbWbC
+CCbbBbbCC
+CCCCCCCCC
+morador Lambert, guia das grutas | c89c3c f0c49a 5a3a24
+traje repartido casaco botas capacete lanterna cavanhaque
+fala Aqui perto um rio entra num buraco do morro e sai do outro lado. Não conta o que viu.
+fala Na gruta eu apago a luz por um minuto. É quando as pessoas descobrem as mãos.
+fala Estalactite cresce devagar e não aceita elogio. Já tentei.
+lembranca Pedra de estalagmite | Já estava caída. Levou mais tempo para crescer que a mala.
+banca 44382c d8c090
+
+* Libramont | Libramont | 270 | 485 | 49.920 | 5.380 | floresta
+predio chale c8a884 3c4850
+placa ferro 6c2c24 d8c0a0 ffecd8
+..CCCCC..
+.CCCCCCC.
+CCK...KCC
+CC.....CC
+CK.....KC
+CC.....CC
+CK.....KC
+CCC...CCC
+.CC...CC.
+morador Séverine, ferradora | 5c4438 d79c6c c8683a
+traje rabo jardineira botas couro martelo largo sardas
+fala Cavalo das Ardenas pesa como um piano e pisa com mais cuidado.
+fala No verão vem gente do continente inteiro ver trator. Os cavalos fingem que não ligam.
+fala Aqui em cima o frio chega antes do jornal. Ferradura quente é boa companhia.
+lembranca Cravo de ferradura | Torto, de propósito. Reto já não segurava.
+banca 6c2c24 c8a884
+
+* Arlon | Arlon | 316 | 389 | 49.680 | 5.810 | abismo
+predio torre d8c49c 4c4c5c
+placa esmalte ecf4dc 5c8c4c 2c4c24
+..W...W..
+.WYW.WYW.
+..WGGGW..
+.GG.G.GG.
+CCCCCCCCC
+CYYYYYYYC
+.CYYYYYC.
+..CCCCC..
+...CCC...
+morador Huberte, do vinho de maio | 7ca45c f0c49a e8e2d2
+traje chanel vestido saia palha flores idoso oculos
+fala Em maio colho aspérula no bosque e ponho no vinho branco. O nome é bebida de maio.
+fala A cidade foi romana. Você planta um pé de alface e tira um pedaço de coluna.
+fala O país vizinho fica a um passeio daqui. Vou, tomo um café e volto internacional.
+lembranca Raminho de aspérula | Seco, cheira a feno e baunilha. Guarda maio até o inverno.
+banca 5c8c4c f0dc8c
+
+* Luxemburgo | Luxemburgo | 345 | 282 | 49.600 | 6.134 | abismo
+predio abobada d4bc90 4c5c6c
+placa azulejo f0f4f8 3c84b8 b82c34
+.R.R.....
+.RRRR..RR
+.RKRR...R
+RRRRR..RR
+..RRRR.R.
+RRRRRRRR.
+..RRRRR..
+.RR.RRR..
+RR..R.RR.
+morador Jang, das casamatas | 4c5c4c e0ac7e 9c4a2c
+traje curto uniforme calca quepe chave barba largo
+fala A rocha é toda furada de galerias. Tenho a chave de uma porta que ainda não achei.
+fala Do viaduto a cidade fica em dois andares: jantar em cima, jardim embaixo.
+fala Digo bom-dia em três línguas. Se você responder numa quarta, eu busco a chefe.
+lembranca Chave de casamata | Não abre nada em cima da terra.
+banca 3c84b8 b82c34
+
+@linha cantabrico | Costa Cantábrica | europa
+rota De Ferrol a Bilbao pela bitola de um metro
+nota O trecho de Ferrol a Gijón demorou 86 anos entre o projeto e a festa: abriu em 1972.
+
+* Ferrol | Ferrol | 0 | 33 | 43.488 | -8.231 | bocage
+predio neoclassica dce0dc 4c6474
+placa azulejo f4ecdc 2c4c74 1c3454
+...NNN...
+..NNNNN..
+..NYYYN..
+...YYY...
+..RRbRR..
+GGGRRRGGG
+GYGGGGGYG
+GGYGGGYGG
+GGGYYYGGG
+morador Uxía, pintora de muros | 8c5ca4 f0c49a 2b2320
+traje chanel jardineira botas bone pincel oculos sardas
+fala O bairro de Canido estava caindo aos pedaços. Pintamos meninas nas paredes e elas seguram.
+fala As ruas do centro são retas como barra de chocolate. A chuva cai em esquadro.
+fala Pinto no sol das onze às onze e dez. Aproveito cada pincelada.
+lembranca Tinta de menina | Um potinho lilás, raspado do fundo. Segura parede.
+banca 2c4c74 d8a0c0
+
+* Ortigueira | Ortigueira | 53 | 24 | 43.686 | -7.850 | mediterraneo
+predio caiada f0ece0 7c4c3c
+placa trama 3c6c4c e8d8a0 fff8dc
+.N..N....
+.N..N..N.
+.YN.N.NY.
+..NNNNN..
+.GGRGRGG.
+GGRGRGRGN
+.GGRGRGG.
+..GGGGG..
+.....NN..
+morador Breixo, gaiteiro | c4483c e0ac7e 9c4a2c
+traje cacheado colete calca boina nada barba largo
+fala Todo verão chega gaiteiro do mundo inteiro. Os cachorros da vila tiram férias.
+fala A gaita só afina depois de reclamar um pouco. Eu também.
+fala Quando a neblina entra na ria, toco baixinho, para o barco achar o cais.
+lembranca Palheta de gaita | De cana, no estojo. Assobia sozinha se a janela abrir.
+banca 3c6c4c c4483c
+
+* Viveiro | Viveiro | 86 | 14 | 43.657 | -7.600 | mediterraneo
+predio sobrado f8f8f4 4c5c6c
+placa tora 5c4434 c8d8a8 f8ffe8
+...GGG...
+.GGGGGG..
+..GGGGGG.
+GGGWGGG..
+.GGWNGGG.
+...WN.G..
+...WN....
+...WN....
+..WWNN...
+morador Carmiña, do bosque | 5c8c5c d79c6c e8e2d2
+traje coque sueter botas lenco bengala idoso baixinho
+fala Tenho eucaliptos de mais de cem anos no meu caminho. A gente se cumprimenta pelo tronco.
+fala Eles foram plantados para beber o brejo. Beberam tudo e ficaram altos.
+fala A cidade velha ainda tem portão. Fica sempre aberto, mas a gente bate.
+lembranca Chapéu de eucalipto | A tampinha da flor. Cabe na cabeça de um dedo.
+banca 5c4434 a8c878
+
+* Ribadeo | Ribadeo | 146 | 43 | 43.536 | -7.056 | mediterraneo
+predio chale f4dca0 a8443c
+placa montanha e8f0ec 34647c 1c3c50
+.NNNNNNNN
+NNNNNNNNN
+NNOOONNNN
+NOO.OONNN
+NO...ONON
+NO...OO.N
+NO...O..N
+NYYYYYYYN
+bBbbBbbBb
+morador Antón, vigia da maré | 2c6c7c a86c48 6a6a6c
+traje curto casaco bermuda feltro relogio bigode idoso
+fala Na praia das Catedrais só se entra com maré baixa. Eu apito, o mar não.
+fala Os arcos de pedra são tão altos que as pessoas falam baixo. Depois gritam, pelo eco.
+fala Do outro lado da ria já é Astúrias. O pão muda de formato, a chuva continua.
+lembranca Areia de catedral | Um punhado, ainda úmido. Tem hora para secar.
+banca 34647c e8c884
+
+* Luarca | Luarca | 211 | 41 | 43.538 | -6.537 | serra
+predio posto f8f4e8 3c5c7c
+placa cordame 1c3450 e8b8a0 ffffff
+....R....
+...RRR...
+..RRRRR..
+...RRR...
+..WKRKW..
+...RRR...
+.R.R.R.R.
+R.RR.RR.R
+R.R...R.R
+morador Covadonga, das lulas | 3c5c8c e0ac7e 5a3a24
+traje rabo listrada calca gorro peixe largo oculos
+fala Lula-gigante mora no fundo, bem na frente daqui. Quando sobe, a vila inteira desce.
+fala O cemitério tem a melhor vista do porto. Ninguém de lá reclamou ainda.
+fala Uma porção de pontes para um riacho pequeno. O riacho se acha importante, e está certo.
+lembranca Ventosa de lula | Seca, do tamanho de uma moeda. Ainda gruda na conversa.
+banca 1c3450 e07c64
+
+* Pravia | Pravia | 269 | 15 | 43.491 | -6.111 | rio
+predio enxaimel f0d8a4 6c4434
+placa barco f0ecd4 b0503c 6c2418
+.........
+.....WW..
+...CCCC..
+C.CCKCCC.
+CCCCCCCKC
+CCPPPPPPC
+C.PPPPP..
+....P....
+bbBbbBbbb
+morador Avelino, pescador de salmão | 6c7c4c f0c49a e8e2d2
+traje careca colete botas palha vara idoso barba
+fala O primeiro salmão do ano tem nome próprio e sai no jornal. Eu nunca saí.
+fala Esta vila já foi capital de um reino. Durou pouco, mas a gente ainda varre a calçada.
+fala Fico três horas com água no joelho. O rio passa, o salmão passa, a pressa passa.
+lembranca Mosca que falhou | Penas lindas, nenhum peixe. Avelino culpa o salmão.
+banca b0503c 6c9cac
+
+* Oviedo | Oviedo | 320 | 228 | 43.366 | -5.855 | serra
+predio moderna d0d4cc 5c6c74
+placa esmalte 2c5c34 e8d078 fff4c0
+GG.......
+.GG......
+..GGG....
+...GGG...
+....Y....
+....Y....
+..W.Y.W..
+..WYYYW..
+...WWW...
+morador Olaya, da sidra | f4f4ec f0c49a 2b2320
+traje ondulado camisa calca nada nada alto suspensorio brinco
+fala A garrafa vai no alto, o copo embaixo, e eu olho para o horizonte. Molhar o pé faz parte.
+fala Beba logo, que a espuma não espera. O último gole se joga fora, para lavar o copo.
+fala No morro há um palácio de mil e tantos anos, pequeno e teimoso. Vá a pé.
+lembranca Rolha de sidra | Mordida pelo saca-rolhas. Lembra de uma noite que você não viu.
+banca 2c5c34 e0c050
+
+* Ribadesella | Ribadesella | 439 | 37 | 43.460 | -5.055 | mediterraneo
+predio tijolo e0a880 5c4c4c
+placa petitpave f0d8b0 7c3c5c 4c1c3c
+.........
+.....PP..
+....PPKP.
+...PPPPPP
+.PPPPP.PP
+P.PPPPP..
+P.PPPPP..
+..P.P.P..
+..P.P..P.
+morador Nel, canoísta | f0a43c d79c6c 5a3a24
+traje espetado camiseta bermuda bone remo sardas alto
+fala Em agosto o rio Sella enche de canoa. Tem um trem que vai pela margem, torcendo.
+fala Na gruta há cavalos pintados de roxo. Quem pintou não tinha pressa nem outra cor.
+fala Virei três vezes na mesma pedra. Já temos intimidade.
+lembranca Pá de canoa mirim | Prêmio de último lugar. Nel tem uma coleção.
+banca 7c3c5c f0a43c
+
+* Llanes | Llanes | 468 | 16 | 43.421 | -4.759 | pico
+predio mirante ecc49c 4c6c5c
+placa rebites 3c4048 f0a83c ffffff
+.........
+...RRRY..
+..RRRYY..
+..WWWYYBB
+..WKWYBBB
+GGGBWOOBB
+GYGBBOKOB
+GGGKBOOO.
+bbBbbBbbB
+morador Telva, dos cubos | e0584c e0ac7e d8b060
+traje longo poncho saia nada camera oculos cachecol
+fala Pintaram os cubos do cais, um por um. O mar bate neles e ainda não tirou a cor.
+fala No campo há uns buracos que bufam quando a onda entra por baixo. É a terra roncando.
+fala De um lado a praia, do outro as montanhas com neve. Levo chapéu e gorro.
+lembranca Foto de um bufido | Só se vê espuma. Telva garante que o som saiu bem.
+banca 3c4048 f0c03c
+
+* Santander | Santander | 569 | 4 | 43.458 | -3.811 | bocage
+predio cupula f0ece4 3c5c84
+placa bandeira f8f8f4 c83c3c 7c1c24
+....K....
+....KW...
+...bKWW..
+..bbKWWW.
+..bbKWWW.
+.bbbKWWWW
+....K....
+.BBBBBBB.
+b.BBBBB.b
+morador Chus, professora de vela | f4f4f4 a86c48 2b2320
+traje rabo camisa bermuda bone binoculo brinco sardas
+fala A baía é tão bonita que o aluno se distrai e vira. É a primeira lição.
+fala As duas estações são vizinhas. Numa o trilho é largo, na outra é estreito.
+fala Vento sul deixa todo mundo esquisito. Hoje está sul? Então foi sem querer.
+lembranca Biruta de barco | Uma fitinha de lã vermelha. Sabe do vento antes de você.
+banca c83c3c 5c9cc8
+
+* Bilbao | Bilbao | 687 | 15 | 43.260 | -2.926 | bocage
+predio gare 3c8c6c d8b84c
+placa ferro 2c3034 c84c3c ffffff
+.........
+CCCCCCCCC
+C.C.C.C.C
+CCCCCCCCC
+C..C.C..C
+C..C.C..C
+C.RRRRR.C
+CbRWRWRbC
+bBbbBbbBb
+morador Begoña, ex-siderúrgica | 4c5c74 f0c49a 6a6a6c
+traje curto uniforme calca boina guardachuva idoso largo
+fala O rio era da cor do ferro e a gente achava normal. Hoje tem até remo.
+fala Mais abaixo há uma ponte que carrega os carros pendurados numa barca. Vai e volta.
+fala Aqui a chuva fina se chama sirimiri. Não molha, mas insiste.
+lembranca Gota de aço da ria | Esfriou no chão da fábrica. Pesa como uma palavra dada.
+banca 2c6c54 d8b84c
+
+@linha catalunha | Valência a Portbou | europa
+rota Da horta valenciana à fronteira, sempre perto do mar
+nota Portbou ganhou a sua grande cobertura de ferro e vidro em 1929, para a troca de trens.
+
+* Valência | Valência | 0 | 15 | 39.467 | -0.377 | bocage
+predio neoclassica f4dcb0 3c7c5c
+placa azulejo f8f0d8 e0782c 9c3c14
+....R....
+...RR....
+...RRR.R.
+.R.ROR.R.
+.RROORRR.
+RROOYORR.
+RROYYOORR
+RROYYYOR.
+.ROYWYOR.
+morador Vicent, dos bonecos de fogo | 5c4c7c e0ac7e 5a3a24
+traje repartido jardineira calca nada pincel cavanhaque oculos
+fala Passo o ano fazendo um boneco enorme. Em março põem fogo e eu aplaudo.
+fala A estação tem laranjas na fachada, de cerâmica. São as únicas que duram até agosto.
+fala Paella se come ao meio-dia, da própria panela. Cada um respeita a sua fronteira.
+lembranca Orelha de boneco | Papelão pintado. Salvou-se do fogo por votação.
+banca e0782c 3c7c5c
+
+* Sagunto | Sagunto | 29 | 42 | 39.676 | -0.272 | mediterraneo
+predio castelo d8b88c a85c3c
+placa montanha 6c3028 f0d0a0 fff0d8
+.WWW.WWW.
+WWWWWWWWW
+WKKWWWKKW
+WWWWWWWWW
+WWWWWWWWW
+WKWWWWWKW
+WWKKKKKWW
+.WWKKKWW.
+...WWW...
+morador Amparo, atriz do teatro | f0ece0 d79c6c 2b2320
+traje longo vestido saialonga nada livro alto brinco
+fala O teatro é romano. A acústica é tão boa que escuto a sua bala sendo desembrulhada.
+fala No porto acendia um alto-forno. Ele se aposentou de pé, como eu pretendo.
+fala Dizem que elefante de guerra já passou por aqui. Desde então ninguém reclama do trânsito.
+lembranca Máscara de tragédia | De gesso, com a boca para baixo. Ria perto dela e veja.
+banca 6c3028 e0a868
+
+* Castelló | Castelló | 69 | 39 | 39.988 | -0.053 | mediterraneo
+predio moderna e4e4dc 3c6c9c
+placa lisa 2c5ca0 f8f8f0 ffffff
+YYYYYYYYY
+YBWWYWWBY
+YWBWYWBWY
+YWWBWBWWY
+YYYWOWYYY
+YWWBWBWWY
+YWBWYWBWY
+YBWWYWWBY
+YYYYYYYYY
+morador Ximo, azulejista | 3c7ca4 e0ac7e e8e2d2
+traje careca camisa calca boina martelo idoso suspensorio
+fala Metade das cozinhas que você conhece saiu daqui em caixas. Passe a mão com respeito.
+fala A torre do sino não é grudada na igreja. Tiveram uma conversa e cada uma ficou no seu canto.
+fala Na festa da Madalena a gente sobe o morro de cana na mão. A volta é mais alegre.
+lembranca Canto de azulejo azul | O pedaço que sobrou do corte. Encaixa em algum lugar.
+banca 2c5ca0 f0c850
+
+* Benicarló | Benicarló | 141 | 24 | 40.428 | 0.415 | planicie
+predio caiada f8f4ec 3c84a4
+placa lambrequim ecf4d8 5c7c34 344c1c
+....G....
+...GGG...
+..GGPGG..
+.GGGGGGG.
+GGWGGGWGG
+GGGGGGGGG
+.GWGGGWG.
+..GGGGG..
+....G....
+morador Roser, das alcachofras | 7c9c4c a86c48 6a6a6c
+traje coque xadrez botas palha cesto largo baixinho
+fala A alcachofra é uma flor que a gente come antes de ela perceber.
+fala Uma estação para duas cidades: uma tem a horta, a outra tem o castelo no mar.
+fala Lá no rochedo morou um papa que não aceitou deixar de ser. Boa vista ele tinha.
+lembranca Flor de alcachofra | A que escapou da panela. Ficou roxa de orgulho.
+banca 5c7c34 a884c0
+
+* L'Aldea-Amposta | L'Aldea | 185 | 16 | 40.749 | 0.602 | arrozal
+predio palafita e8dcb8 a88c54
+placa cascata 2c6474 f0e0a0 ffffc8
+.........
+...YY.Y..
+..YYYY.Y.
+.YY.Y.YY.
+.Y..G..Y.
+....G..Y.
+.G..G.G..
+..G.GG...
+bbBbbBbbB
+morador Quimet, arrozeiro | c8b46c d79c6c 5a3a24
+traje curto camisa bermuda palha nada bigode alto
+fala O delta foi trazido pelo rio, grão por grão. Fico no pedaço que ele trouxe ontem.
+fala Em maio o arrozal é espelho, no verão é tapete, em setembro é almoço.
+fala Pássaro daqui come arroz e vai embora sem pagar. Volta no ano seguinte com a família.
+lembranca Espiga do delta | Amarrada com linha. Guarda um pouco do rio dentro.
+banca 2c6474 e8d070
+
+* Tarragona | Tarragona | 258 | 7 | 41.112 | 1.253 | mediterraneo
+predio torre ecd09c b05c3c
+placa rebites 7c1c34 f0c050 ffe8a0
+....Y....
+....R....
+...WWW...
+...R.R...
+..WW.WW..
+..RR.RR..
+.WWWWWWW.
+.RRRRRRR.
+KKKKKKKKK
+morador Laia, do topo da torre | d83c44 e0ac7e 5a3a24
+traje trancas camisa calca capacete nada crianca sardas
+fala Subo a torre de gente até o último andar e levanto a mão. Depois desço para o lanche.
+fala Quem fica embaixo faz mais força. Quem fica em cima ganha o sorvete. É justo.
+fala O anfiteatro romano dá para o mar. Os leões deviam se distrair muito.
+lembranca Faixa de castelo | Um palmo de pano preto. Serve de degrau para quem confia.
+banca 7c1c34 f0c050
+
+* Sitges | Sitges | 308 | 24 | 41.239 | 1.810 | mediterraneo
+predio chale fcf8f0 4c9cb0
+placa neon 4c2c5c f0b8a0 fff0d8
+....GN...
+..G.NGG..
+..YYNYGG.
+.YYYYYYY.
+.YWYYWYY.
+..YYYYY..
+..YWYYY..
+...YYY...
+....Y....
+morador Biel, da malvasia | f0b0a0 a86c48 2b2320
+traje black camisa calca palha flores barba brinco
+fala A malvasia daqui quase sumiu. Sobrou um vinhedo, e ele não quis saber de prédio.
+fala As casas são brancas para o sol ter onde descansar.
+fala A igreja fica na ponta, com o mar na escada. Casamento aqui tem sempre respingo.
+lembranca Cacho de malvasia | Virou passa no caminho. Ficou mais doce e mais sábio.
+banca 4c9cb0 f0c868
+
+* Barcelona | Barcelona | 343 | 30 | 41.379 | 2.140 | metropole
+predio cupula d8b078 3c7c8c
+placa petitpave d8d8d0 5c6468 34383c
+KKKKKKKKK
+KWWKKKWWK
+KWKWKWKWK
+KKWWKWWKK
+KKKKWKKKK
+KKWWKWWKK
+KWKWKWKWK
+KWWKKKWWK
+KKKKKKKKK
+morador Montse, do mosaico | 3ca0a4 f0c49a c8683a
+traje chanel avental saia lenco martelo oculos largo
+fala Quebro prato para trabalhar. Em casa minha família come com muito cuidado.
+fala A lajota da calçada tem uma flor de quatro pétalas. A cidade inteira pisa em jardim.
+fala Aqui as quadras têm as quinas cortadas. Até a esquina ganhou lugar para conversar.
+lembranca Caco de prato azul | Com meia florzinha. A outra metade está num banco de praça.
+banca 3c7c8c f0a04c
+
+* Girona | Girona | 444 | 79 | 41.979 | 2.816 | bocage
+predio sobrado e8a868 8c4438
+placa trama f4e8d0 6c3c34 4c2420
+.........
+.KK...KK.
+KKKK.KKKK
+.KKKRKKK.
+..KKKKK..
+.K.KCK.K.
+K..KCK..K
+...KCK...
+....K....
+morador Narcís, sapateiro | 7c8c5c e0ac7e e8e2d2
+traje repartido avental calca nada martelo idoso bigode
+fala Uma nuvem de moscas expulsou um exército daqui, dizem. Desde então ninguém usa mata-mosca.
+fala Dá para beijar o traseiro de uma leoa de pedra e voltar à cidade. Há uma escadinha.
+fala As casas do rio se penduram na água, cada uma de uma cor. O rio não escolhe a preferida.
+lembranca Mosca de chocolate | Seis patas de amêndoa. Pousou na mala e gostou.
+banca 6c3c34 e8a868
+
+* Figueres | Figueres | 485 | 30 | 42.265 | 2.969 | vinhedo
+predio mirante c8443c f0e4b8
+placa fio 9c2c34 f8e8c0 fff4d8
+....W....
+...WWW...
+..WWWWW..
+..WWWWC..
+.WWWWWWC.
+.WWWWWWC.
+.WWWWWCC.
+..WWWCC..
+...CCC...
+morador Cinta, dos brinquedos | f0c44c f0c49a 9c4a2c
+traje cacheado vestido saia feltro violao baixinho sardas
+fala O museu da esquina tem ovos gigantes no telhado. A galinha nunca foi identificada.
+fala Cuido de brinquedos aposentados. À noite só faço ronda se eles deixarem.
+fala Um turista me perguntou onde ficava o normal. Mandei pegar o trem das seis.
+lembranca Pião sem corda | Já não gira, mas conta como era. Cinta deu alta.
+banca 9c2c34 f0c44c
+
+* Portbou | Portbou | 511 | 31 | 42.425 | 3.158 | vinhedo
+predio abobada b8c4c8 4c6470
+placa ferro 2c4450 a8c0c4 ffffff
+C..C.C..C
+NNNN.NNNN
+C..C.C..C
+C..C.C..C
+NNNN.NNNN
+C..C.C..C
+C...C...C
+NNNNNNNNN
+C...C...C
+morador Gerard, medidor de bitola | 4c6474 d79c6c 6a6a6c
+traje curto uniforme calca quepe livro oculos bigode baixinho
+fala Dois países, duas larguras de trilho. Eu fico no meio, com a régua.
+fala A estação é maior que a vila. Na dúvida, moramos nas duas.
+fala A tramontana sopra três dias seguidos. No quarto a gente procura as cadeiras.
+lembranca Régua de duas bitolas | Um risco para cada país. No meio, um risco para o café.
+banca 2c4450 e07c4c
+
+@linha oresund | Copenhague a Estocolmo | europa
+rota Pela ponte do Öresund e as florestas da Suécia
+nota Desde 2000 uma ponte e um túnel levam os trens de Copenhague a Malmö por cima e por baixo do mar.
+
+* Copenhague | Copenhague | 0 | 2 | 55.673 | 12.565 | mediterraneo
+predio castelo b0543c 5c6c64
+placa barco 2c3c4c f0e8d8 ffffff
+.R.......
+RRR.B..K.
+RRRBBBKKK
+OOOBBBYYY
+OKOBWBYKY
+OOOBBBYYY
+OKOBWBYKY
+OOOBKBYYY
+bbBbbBbbB
+morador Rasmus, da bicicleta | 4c7c94 f0c49a d8b060
+traje curto listrada calca capacete sacola barba alto
+fala Levo na bicicleta dois filhos, um armário e as compras. O armário é o que menos reclama.
+fala As casas do porto são coloridas para o marinheiro achar a sua. Nem sempre ajudou.
+fala O sinal de mão direita quer dizer vou virar. A mão esquerda segura o café.
+lembranca Buzina de bicicleta | De borracha, rouca. Pede licença em dinamarquês.
+banca b0543c f0c04c
+
+* Malmö | Malmö | 41 | 2 | 55.609 | 13.000 | planicie
+predio gare c0705c 4c5c60
+placa neon 1c4458 a0d8e0 f0ffff
+...WWW...
+...CWWW..
+...WWWW..
+..CWWW...
+..WWWW...
+.CWWW....
+.WWWW....
+.CWWWW...
+..CWWWW..
+morador Samira, dos bolinhos de grão | e8944c a86c48 2b2320
+traje longo avental calca lenco nada brinco oculos
+fala Aqui falafel é prato da cidade. Pergunte qual é o melhor e perca duas amizades.
+fala O prédio alto dá uma volta em si mesmo. Deve ter ouvido alguém chamar.
+fala Vou jantar em outro país e volto antes da louça. A ponte deixou a gente mal-acostumada.
+lembranca Guardanapo de falafel | Com o endereço do melhor. Samira não assinou.
+banca 1c4458 8cb04c
+
+* Hässleholm | Hässleholm | 124 | 53 | 56.158 | 13.763 | floresta
+predio tijolo b86448 5c5c5c
+placa esmalte f4f0e0 3c6c54 24443c
+..KKKKK..
+.KWWKWWK.
+KWWWKWWWK
+KWWWKWWWK
+KKWWKKKKK
+KWWWWWWWK
+KWWWWWWWK
+.KWWKWWK.
+..KKKKK..
+morador Göran, da baldeação | 34506c e0ac7e e8e2d2
+traje careca uniforme calca quepe relogio idoso oculos largo
+fala A estação veio primeiro e a cidade se sentou em volta para esperar.
+fala Os trens vêm de cinco lados. Eu almoço no único minuto em que não vem nenhum.
+fala O nome da cidade foi emprestado de uma fazenda. Ninguém pediu de volta.
+lembranca Minuto de almoço | Um papel onde Göran anotou: das 12h07 às 12h08.
+banca 3c6c54 d8c078
+
+* Älmhult | Älmhult | 175 | 142 | 56.552 | 14.137 | floresta
+predio posto e8dcb8 8c4838
+placa trama 34542c f0c8d8 fff0f8
+....G....
+...GGG...
+..G...G..
+.G.....G.
+.G.....G.
+ppp...ppp
+ppp...ppp
+pppp.pppp
+p.p...p.p
+morador Elsa, do herbário | 7c9c6c f0c49a e8e2d2
+traje coque casaco botas feltro livro idoso oculos
+fala Perto daqui nasceu o homem que deu dois nomes a cada planta. Eu chamo todas de querida.
+fala Esta florzinha tem duas campainhas num cabinho só. Era a favorita dele, e é a minha.
+fala Prensei um trevo em 1971. Ainda não decidi se são quatro folhas ou três e meia.
+lembranca Flor de duas campainhas | Prensada entre páginas. Tocam juntas, sem barulho.
+banca 34542c e8a8c4
+
+* Alvesta | Alvesta | 222 | 145 | 56.899 | 14.557 | taiga
+predio sobrado ecd8a4 4c5450
+placa montanha ece4c8 5c3c2c 4c2c1c
+O.O...O.O
+OOO...OOO
+.OOO.OOO.
+...NNN...
+..NNNNN..
+.NNKNKNN.
+...NNN...
+...NNN...
+...KNK...
+morador Bertil, das cercas de alce | d8843c e0ac7e c8683a
+traje longo xadrez calca bone binoculo barba largo
+fala Conserto a cerca para o alce não atravessar a linha. Ele assiste e dá palpite.
+fala Alce no outono come maçã fermentada e perde a compostura. Não é hora de foto.
+fala Aqui se cruzam a linha do sul e a que vai de costa a costa. O alce usa uma terceira.
+lembranca Lasca de chifre | Caiu sozinha, no inverno. O alce já fez outra maior.
+banca 5c3c2c d8843c
+
+* Nässjö | Nässjö | 309 | 294 | 57.652 | 14.694 | taiga
+predio torre c87c54 44545c
+placa rebites 2c343c d85c3c ffe8dc
+..CCCCC..
+.CKKCKKC.
+CKKKCKKKC
+CKKCCCKKC
+CCCCRCCCC
+CKKCCCKKC
+CKKKCKKKC
+.CKKCKKC.
+CCCCCCCCC
+morador Majken, batedora de rodas | 3c5c7c f0c49a 5a3a24
+traje rabo uniforme calca gorro martelo alto cachecol
+fala Bato na roda com o martelo e escuto. Roda boa responde em dó.
+fala Em 1864 aqui era quase só mato. Puseram uma estação e apareceu gente de todo lado.
+fala É alto e faz frio. O trem para um pouco mais, com pena, ou com gelo.
+lembranca Nota de uma roda | Majken escreveu na pauta: dó, com ferrugem.
+banca 2c343c d85c3c
+
+* Linköping | Linköping | 430 | 41 | 58.416 | 15.626 | planicie
+predio neoclassica f0dc9c 5c6c74
+placa bandeira 2c6494 f4f4f0 ffffff
+.........
+....W....
+C...WW...
+CC..WWW..
+WWWWWWWWW
+WWWWWWKKW
+CC..CCC..
+C...CC...
+....C....
+morador Ingegerd, do museu do ar | 5c6c4c e0ac7e 6a6a6c
+traje ondulado casaco calca couro chave cachecol oculos
+fala Há um avião no museu que passou décadas no fundo do mar. Nem espirrou.
+fala A torre da catedral se vê de longe na planície. Piloto usa, ciclista também.
+fala Os barcos sobem uma escada de água aqui perto, um degrau por vez. Eu acho lindo e lento.
+lembranca Parafuso de asa | Levíssimo. Solte e ele pensa antes de cair.
+banca 3c7cac f0c84c
+
+* Norrköping | Norrköping | 476 | 5 | 58.597 | 16.184 | bocage
+predio cupula f0c890 4c6458
+placa azulejo f8f0dc 3c8454 1c4c2c
+....R....
+...GGG...
+...GWG...
+.G.GGG...
+.G.GWG.G.
+.GGGGG.G.
+...GWGGG.
+...GGG...
+.OOOOOOO.
+morador Ulla, dos cactos | d87ca0 f0c49a e8e2d2
+traje chanel jardineira botas palha vassoura idoso sardas
+fala Planto cactos no parque em frente, em desenho novo todo ano. Uso luva até no sonho.
+fala As fábricas de tecido ficavam em cima do rio. Ele girava tudo e nunca ganhou um casaco.
+fala O bonde é amarelo há tanto tempo que o outono é que combina com ele.
+lembranca Cacto de dedal | Mora num dedal de costureira. Regar quando se lembrar.
+banca 3c8454 f0c030
+
+* Katrineholm | Katrineholm | 525 | 46 | 58.996 | 16.208 | taiga
+predio tabuas b03c30 f0ece0
+placa tabuas f0ece0 a8342c 6c1c18
+.......W.
+....KK.W.
+...KKKK..
+..KKKKKK.
+.KKKKKKKK
+..RRRRRR.
+..RWRRWR.
+..RRRWRR.
+GGGGGGGGG
+morador Arvid, pintor de casinhas | a8382c e0ac7e 9c4a2c
+traje repartido camisa calca boina pincel suspensorio bigode baixinho
+fala Casa de madeira aqui é vermelha com cantos brancos. Já tentei verde. Devolveram a tinta.
+fala A cidade tem o nome de uma menina, Catharina. Ela nunca viu um trem.
+fala São tantos lagos em volta que cada família brigada tem o seu.
+lembranca Tinta vermelha seca | Uma lasca de parede. Protege da chuva e da indecisão.
+banca a8342c f0ece0
+
+* Södertälje | Södertälje | 619 | 40 | 59.163 | 17.646 | floresta
+predio moderna c8d0d0 44606c
+placa lisa 2c5470 e8c07c ffffff
+.........
+.OOO.OOO.
+OO.OOO.OO
+O...O...O
+O..OOO..O
+OO.O.O.OO
+.OOO.OOO.
+..OO.OO..
+...OOO...
+morador Nahrin, das roscas | f4e8d8 d79c6c 2b2320
+traje trancas avental saialonga cozinheiro cesto largo brinco
+fala A rosca daqui é vendida desde o tempo dos barcos a vela. O nó é o mesmo, a fila também.
+fala O canal corta a cidade. Quando a ponte sobe, todo mundo ganha uma desculpa.
+fala Em casa eu falo três línguas e a massa entende todas.
+lembranca Rosca em forma de laço | Dura desde ontem. Nahrin diz que assim aguenta a viagem.
+banca 2c5470 d8a054
+
+* Estocolmo | Estocolmo | 656 | 4 | 59.330 | 18.056 | floresta
+predio abobada e8b478 4c7468
+placa ferro 1c3c74 f0c840 fff0a0
+...Y.Y...
+...YYY...
+...YYY...
+.........
+Y.Y...Y.Y
+YYY...YYY
+YYY...YYY
+.........
+.........
+morador Sixten, do barco das ilhas | 24406c f0c49a 6a6a6c
+traje curto sueter calca quepe remo barba idoso alto
+fala A cidade fica em cima de catorze ilhas. Quem perde o barco conhece a décima quinta.
+fala No inverno o barco quebra o gelo devagar. Parece alguém comendo torrada.
+fala Em junho não escurece direito. A gente vai dormir por educação.
+lembranca Gelo do arquipélago | Derreteu, é claro. Ficou a garrafa e o barulho.
+banca 1c3c74 f0c840
+
+@linha artico | Linha do Minério | europa
+rota Do golfo de Bótnia ao fiorde de Narvik
+nota Pronta em 1902, a linha leva o minério de Kiruna a um porto que não congela no inverno.
+
+* Luleå | Luleå | 0 | 3 | 65.584 | 22.165 | taiga
+predio sobrado e8c47c 6c4438
+placa barco e4f0f4 a8343c 3c1c2c
+.........
+......OO.
+.......O.
+.......O.
+.OOO...O.
+OOOOO..O.
+..O.O..O.
+KKKKKKKKK
+bWbbWbbWb
+morador Signe, da estrada de gelo | d84c54 f0c49a e8e2d2
+traje coque casaco botas gorro nada idoso cachecol baixinho
+fala No inverno há estrada em cima do mar. No verão devolvem o mar, mais ou menos no lugar.
+fala Vou às compras de trenó de pé: um patim, outro patim e um empurrãozinho.
+fala Na aldeia da igreja velha há centenas de casinhas. Só enchem em dia de festa.
+lembranca Lasca de estrada | Era gelo. Agora é uma mancha no mapa.
+banca a8343c 9cc8dc
+
+* Boden | Boden | 36 | 12 | 65.829 | 21.708 | taiga
+predio castelo b4a48c 4c5450
+placa rebites 4c5c44 d0c89c fff8d0
+.........
+..C...C..
+.CCC.CCC.
+..CCCCC..
+.CCKKKCC.
+CCCKYKCCC
+.CCKKKCC.
+..CCCCC..
+...C.C...
+morador Evert, guia da fortaleza | 6c7454 e0ac7e 6a6a6c
+traje careca uniforme botas boina chave idoso bigode alto
+fala Cavaram uma fortaleza dentro da rocha e esperaram. Não veio ninguém. Deu certo.
+fala Lá dentro faz o mesmo frio o ano inteiro. No inverno a gente entra para esquentar.
+fala Aqui se troca de trem para o norte ou para o sul. Para leste, troca-se de casaco.
+lembranca Botão de túnel | Acendia uma lâmpada no fundo da rocha. Ainda faz clique.
+banca 4c5c44 d8c078
+
+* Murjek | Murjek | 122 | 241 | 66.484 | 20.881 | taiga
+predio posto e8d088 5c4c44
+placa montanha 24486c d8ecf4 ffffff
+...KKK...
+..KKKKK..
+...WWW...
+..WKWKW..
+..WWOWW..
+.RRRRRRR.
+N.WWWWW.N
+.NWWKWWN.
+..WWWWW..
+morador Rut, da sala de espera | 8c5c7c f0c49a d8b060
+traje chanel sueter saia nada xicara largo oculos
+fala Sou a estação, o correio e a loja. Se pedir com jeito, sou também a sopa.
+fala O ônibus para Jokkmokk espera o trem. O trem espera a neve. A neve não espera.
+fala O Círculo Polar passa logo ali adiante. Não faz barulho nenhum.
+lembranca Senha de fila | Número um. Rut diz que nunca precisou da dois.
+banca 24486c e8a04c
+
+* Nattavaara | Nattavaara | 156 | 320 | 66.756 | 20.951 | taiga
+predio tabuas a84038 f0ece0
+placa tora 4c3828 e8b050 ffe8b8
+....G....
+...GGG...
+.OO.G.OO.
+OOYOOOOYO
+OYOOYOOOO
+.OOYOOYO.
+.OOOOOOO.
+..OOYOO..
+...OOO...
+morador Helmer, das amoras | 4c7c5c e0ac7e e8e2d2
+traje longo xadrez botas bone cesto idoso barba
+fala Amora-ártica dá no brejo, uma por planta. Onde? Ah, isso eu não conto nem ao padre.
+fala A vila velha fica no morro, a uns quilômetros. A nova desceu para ver o trem.
+fala Mosquito tem em julho. Em agosto também tem, mas já nos conhecemos pelo nome.
+lembranca Pote de amora-ártica | Dourada e azeda. O lugar onde foi colhida está rasurado.
+banca 4c3828 f0a03c
+
+* Gällivare | Gällivare | 204 | 359 | 67.134 | 20.651 | charneca
+predio toras 9c6c44 4c4038
+placa lambrequim 3c2450 f0a84c fff0c8
+....Y....
+.Y.....Y.
+...OOO...
+..OYYYO..
+Y.OYYYO.Y
+..PPPPP..
+.PPPPPPP.
+PPPPPPPPP
+PGPPGPPGP
+morador Elle, professora de esqui | 3c8cb0 d79c6c 2b2320
+traje trancas casaco calca gorro bandeira sardas alto
+fala Do alto do Dundret, em junho, o sol encosta no morro e desiste de se pôr.
+fala Ensino criança de três anos a esquiar. Adulto demora mais: ele tem opinião.
+fala Aqui se cava cobre a céu aberto e ferro lá no fundo. O morro anda desconfiado.
+lembranca Bilhete de meia-noite | Válido com sol. Elle carimbou às 23h59.
+banca 5c3c7c f0a84c
+
+* Kiruna | Kiruna | 311 | 505 | 67.867 | 20.201 | lagoalpino
+predio moderna c4ccd0 343c44
+placa ferro 34343c c8b48c fff4d8
+....Y....
+....R....
+...RRR...
+..RRWRR..
+...RRR...
+.RRRRRRR.
+RRRWWWRRR
+RWRWKWRWR
+.CC...CC.
+morador Kaisa, da mudança | f0882c e0ac7e 5a3a24
+traje rabo uniforme calca capacete relogio largo cachecol
+fala A mina cavou por baixo e a cidade teve de se mudar. Embrulhamos até a igreja.
+fala A igreja foi de carreta, inteira, em dois dias. Eu fui na frente tirando placa de rua.
+fala O carteiro usa dois mapas. Eu uso a montanha, que essa ficou.
+lembranca Etiqueta de mudança | Está escrito: igreja, este lado para cima.
+banca 34343c f0882c
+
+* Abisko | Abisko | 403 | 389 | 68.349 | 18.830 | alpes
+predio chale 7c3c34 3c4448
+placa neon 141c3c 5cd88c d8ffe8
+.G...G...
+.GG..GG.G
+G.GG.GGGG
+GG.GG.G.G
+.G..G....
+C.......C
+CCC...CCC
+CCCC.CCCC
+CCCCCCCCC
+morador Viggo, da aurora | 2c3c6c f0c49a c8683a
+traje espetado poncho calca gorro camera oculos barba
+fala A aurora aparece quando quer. Eu só faço o chocolate e invento que foi combinado.
+fala Aquele vale em forma de U é a Porta da Lapônia. Está sempre aberta e venta por ela.
+fala Durmo de dia no inverno. Como quase não tem dia, durmo pouco.
+lembranca Foto verde tremida | Viggo espirrou na hora. A aurora achou graça.
+banca 141c3c 5cd88c
+
+* Riksgränsen | Riksgränsen | 438 | 518 | 68.426 | 18.127 | alpes
+predio abobada a8a49c 4c5058
+placa bandeira 2c74a8 f4f4f4 ffffff
+Y.......R
+YY.....RR
+.YY...RR.
+..YY.RR..
+...YRR...
+...RRY...
+..RR.YY..
+.RR...YY.
+RR.....YY
+morador Linnea, da neve de junho | f0c43c a86c48 2b2320
+traje ondulado colete calca lenco vara oculos baixinho
+fala Em junho a gente esquia à meia-noite, de camiseta e óculos escuros.
+fala O nome daqui é Fronteira do Reino. O reino é grande, a fronteira é uma plaquinha.
+fala A neve cobre a janela do térreo. No inverno eu cumprimento os hóspedes de baixo.
+lembranca Cera de esqui | Um toco lilás. Serve para neve velha e gaveta emperrada.
+banca 2c74a8 f0c43c
+
+* Katterat | Katterat | 452 | 367 | 68.398 | 17.949 | abismo
+predio caiada e0dcc8 7c3c34
+placa cascata 3c544c c8dcd0 ffffff
+..CC.....
+..NNN....
+.RRRRR...
+.RNNNR...
+RRRRRRR..
+RRYYYRRR.
+RRRRRRRR.
+RRYYYRRR.
+.RRRRRR..
+morador Sverre, da casa isolada | 6c4c3c e0ac7e e8e2d2
+traje curto listrada botas feltro bengala idoso suspensorio alto
+fala Aqui não chega estrada. Quem vem, vem de trem ou a pé, e já chega com fome.
+fala Os homens que abriram a linha desciam por esta trilha. Deixaram o caminho e as histórias.
+fala O fiorde aparece de repente, lá embaixo. Dou um minuto de silêncio e depois ofereço café.
+lembranca Prego de trilha | Marcava o caminho dos operários. Aponta para o mar.
+banca 3c544c c84c3c
+
+* Narvik | Narvik | 477 | 45 | 68.442 | 17.441 | abismo
+predio tijolo d8c4a0 5c3c34
+placa azulejo f4f4ec 2c4c5c 1c343c
+.........
+.K.....WW
+.K.K.K.WW
+.KKKKK.WK
+.NNNNN.WW
+KKKKKKKKK
+RRRRRRRRR
+.RRRRRRR.
+bBbbBbbBb
+morador Ragnhild, do minério | 3c4c5c f0c49a 9c4a2c
+traje cacheado jardineira calca capacete relogio largo brinco
+fala O trem chega cheio de pedra e volta leve. É o contrário de quem visita a minha mãe.
+fala O porto não congela. Congela a corda, a luva e o bigode do capitão, mas o porto não.
+fala Dizem que aquela montanha é uma rainha dormindo. Falo baixo no turno da noite.
+lembranca Bolinha de minério | Redonda e pesada. Rolou do vagão e mancha o bolso.
+banca 2c4c5c b85440
+
+@linha finlandia | Helsinque a Rovaniemi | europa
+rota Do Báltico ao Círculo Polar, entre lagos e abetos
+nota O primeiro trecho de trilhos da Finlândia abriu em 1862, de Helsinque a Hämeenlinna.
+
+* Helsinque | Helsinque | 0 | 4 | 60.172 | 24.941 | cidadela
+predio torre c89878 4c7c64
+placa ferro 5c4440 e8c8a0 ffecd0
+...CCC...
+..CCCCC..
+..CKCKC..
+..CCCCC..
+...CCC...
+.CCYYYCC.
+.CYYWYYC.
+.CYYYYYC.
+.CCYYYCC.
+morador Aino, das lanternas | 3c6c6c f0c49a d8b060
+traje chanel casaco calca boina lanterna alto oculos
+fala Quatro gigantes de pedra seguram as lanternas da porta. Troco a lâmpada e agradeço.
+fala Falamos pouco. Se eu já disse bom-dia, estamos quase noivos.
+fala No verão tomo sorvete no porto e a gaivota também. Ela não paga e não divide.
+lembranca Lâmpada de gigante | Queimou depois de muita noite. O gigante nem piscou.
+banca 5c4440 f0d078
+
+* Riihimäki | Riihimäki | 71 | 92 | 60.735 | 24.781 | floresta
+predio moderna e4e0d4 5c6c78
+placa esmalte f0f4ec 2c7c74 1c4844
+...WWW...
+...BBB...
+...bbb...
+..BbbbB..
+.BbWbbbB.
+.BbWbbbB.
+.BbbbbbB.
+.BBbbbBB.
+..BBBBB..
+morador Veikko, vidreiro | c86c3c e0ac7e 6a6a6c
+traje careca avental calca nada vara barba largo
+fala Vidro é areia que levou um susto de fogo. Eu dou o susto e depois peço desculpa.
+fala O museu do vidro fica aqui. As crianças entram de mãos nos bolsos, por ordem da mãe.
+fala Os trens de Lahti e do norte se encontram nesta estação. Eu tomo café com os dois.
+lembranca Gota de vidro azul | Pingou da cana antes da hora. Veikko deixou assim.
+banca 2c7c74 6cb4d0
+
+* Hämeenlinna | Hämeenlinna | 107 | 84 | 61.002 | 24.478 | rio
+predio castelo a85440 4c4c4c
+placa bandeira 8c3428 f0d8b0 ffffff
+O.O...O.O
+OOO...OOO
+OKO...OKO
+OOOO.OOOO
+OOOOOOOOO
+OKOOKOOKO
+OOOKKKOOO
+OOOKKKOOO
+bbBbbBbbB
+morador Lauri, organista | 34344c f0c49a 9c4a2c
+traje repartido paleto calca nada livro gravata oculos alto
+fala Um grande compositor nasceu aqui. Meus alunos já sabem e tocam mais devagar.
+fala O castelo é de tijolo e olha para o lago. O lago mostra o castelo de cabeça para baixo.
+fala Ensaio com a janela aberta. Os patos preferem as peças curtas.
+lembranca Tecla de órgão | De osso, um pouco amarela. É um si que dormia demais.
+banca 8c3428 d8b878
+
+* Tampere | Tampere | 187 | 94 | 61.499 | 23.773 | taiga
+predio gare c4bcac 6c4438
+placa tora f4e8d0 7c4c2c 5c3018
+..b..b...
+...b..b..
+..b..b.NN
+......NN.
+OOOOONNOO
+NONONNNON
+OOOOOOOOO
+.NONONON.
+.OOOOOOO.
+morador Sirkka, da sauna pública | f4f4ec e0ac7e e8e2d2
+traje coque vestido saia lenco tecido idoso largo baixinho
+fala Na sauna não se fala de trabalho. Sobra o silêncio, que rende bastante.
+fala Jogue água na pedra devagar. Ela responde do mesmo jeito que foi tratada.
+fala As fábricas de tijolo ficam em volta da corredeira. A água trabalhou muito, coitada.
+lembranca Folha de bétula | Do ramo de bater nas costas. Ainda cheira a sábado.
+banca 7c4c2c 8cb05c
+
+* Parkano | Parkano | 262 | 148 | 62.052 | 23.078 | taiga
+predio tijolo 8c5c44 3c3c3c
+placa tabuas 2c4c34 d8c898 fff8dc
+....G....
+...GGG...
+..GGGGG..
+...GGG...
+..GGGGG..
+.GGGGGGG.
+..GGGGG..
+GGGGGGGGG
+....N....
+morador Ahti, lenhador | b83c34 f0c49a 5a3a24
+traje longo xadrez calca gorro sacola barba suspensorio
+fala A estação nova fica a seis quilômetros da cidade. Deram a ela um pouco de floresta.
+fala Conheço cada abeto daqui. Eles não me conhecem, ou fingem muito bem.
+fala O trem do norte passa pelo meio do mato. A raposa olha, anota e segue.
+lembranca Anel de abeto | Uma fatia de galho com quarenta anos em volta do centro.
+banca 2c4c34 b8844c
+
+* Seinäjoki | Seinäjoki | 347 | 45 | 62.792 | 22.844 | planicie
+predio neoclassica f0e8d8 4c6c7c
+placa petitpave 1c1c28 d83c44 ffe0e0
+..RRR....
+.RRPRRR..
+.RPRRPR..
+.RRPPRR..
+..RRRR...
+....G.GG.
+.GG.GGG..
+..GGG....
+....G....
+morador Eila, do tango | c42c44 e0ac7e 2b2320
+traje ondulado vestido saialonga nada flores brinco alto
+fala Em julho a cidade inteira dança tango, sério, triste e em finlandês.
+fala Meu marido me tirou para dançar sem dizer nada. Trinta anos depois, falou: gostei.
+fala A planície é tão reta que se vê o par chegando de longe. Dá tempo de ajeitar o cabelo.
+lembranca Salto de tango | Quebrou no último passo. Eila terminou na ponta do pé.
+banca c42c44 f0c8b0
+
+* Kokkola | Kokkola | 481 | 5 | 63.835 | 23.131 | floresta
+predio tabuas e8d08c 5c4c40
+placa barco 2c5478 f0ece0 ffffff
+.........
+....K....
+....KRR..
+....KWW..
+....KBB..
+NN..K...N
+NNNNNNNNN
+.NONONON.
+bbBbbBbbB
+morador Runar, do bote inglês | 4c6c94 f0c49a 6a6a6c
+traje curto sueter calca bone remo idoso bigode
+fala Tomamos um bote dos ingleses numa guerra antiga. Eles pedem de volta. A gente pensa.
+fala A cidade velha é toda de madeira. Aqui se fala baixo e se fuma longe.
+fala A terra sobe um pouquinho todo ano e o mar recua. Meu cais já virou jardim.
+lembranca Carta não respondida | Pede o bote com muita educação. Runar guarda com carinho.
+banca 2c5478 e0b05c
+
+* Ylivieska | Ylivieska | 559 | 59 | 64.072 | 24.541 | taiga
+predio enxaimel e4c48c 5c5450
+placa trama 6c5c2c f4e8b8 fff8d8
+....Y....
+.Y..Y..Y.
+.YY.Y.YY.
+..YYYYY..
+.Y..Y..Y.
+.YY.Y.YY.
+..YYYYY..
+....Y....
+....Y....
+morador Marjatta, da cevada | 5c84a0 f0c49a d8b060
+traje trancas jardineira botas palha sacola sardas largo
+fala A cevada tem pressa: o verão é curto e o sol faz hora extra para ajudar.
+fala O rio Kalajoki degela em abril, com barulho. É o nosso despertador.
+fala O trem da noite passa e eu aceno. Alguém sempre acena de pijama.
+lembranca Punhado de cevada | Colhida com luz, às dez da noite.
+banca 6c5c2c e8d070
+
+* Oulu | Oulu | 682 | 12 | 65.011 | 25.484 | taiga
+predio mirante d8a060 4c5c64
+placa neon 2c1c44 f05c9c ffe0f0
+.......KK
+......KK.
+.....WW..
+....WW...
+.RRWWR...
+RRRWRR...
+.RRRRRR..
+RRRRRYRR.
+.RRR.RRR.
+morador Jouni, do violão invisível | 6c3c8c e0ac7e c8683a
+traje longo colete calca nada nada cavanhaque oculos alto
+fala Aqui é o campeonato mundial de guitarra imaginária. Afinei a minha hoje cedo.
+fala Viajo leve. O instrumento passa na alfândega sem uma pergunta.
+fala Na praça do mercado há um guarda de bronze, gordo e tranquilo. Nunca multou ninguém.
+lembranca Palheta imaginária | Uma caixinha vazia. Não perca, é a única.
+banca 2c1c44 f05c9c
+
+* Kemi | Kemi | 786 | 5 | 65.737 | 24.574 | rio
+predio caiada f4f4f0 5c84a4
+placa montanha 2c6890 f4fcff ffffff
+W.W...W.W
+WWW...WWW
+WbW.W.WbW
+WWWWWWWWW
+WbWWWWWbW
+WWWWKWWWW
+WWWKKKWWW
+WWWKKKWWW
+.bbbbbbb.
+morador Päivi, do castelo de neve | 9cc4dc d79c6c 2b2320
+traje rabo casaco botas gorro martelo sardas cachecol
+fala Todo inverno faço um castelo de neve. Todo abril ele pede demissão.
+fala Dá para dormir lá dentro. O travesseiro é a única coisa que não é gelo.
+fala Na baía há um quebra-gelo antigo que leva visita. Ele abre caminho e o mar fecha.
+lembranca Torre do castelo | Era de neve. Päivi mandou o molde, para o próximo inverno.
+banca 5c94b8 f4f4f0
+
+* Rovaniemi | Rovaniemi | 900 | 81 | 66.498 | 25.705 | rio
+predio chale a84438 4c5450
+placa estrela 1c3c4c f0ece0 ffffff
+W.W...W.W
+WW.W.W.WW
+.WW...WW.
+..WW.WW..
+...OOO...
+..OOOOO..
+..KOOOK..
+...OOO...
+...RRR...
+morador Tuomas, tratador de renas | 34648c a86c48 9c4a2c
+traje cacheado poncho calca couro cesto barba baixinho
+fala Vista de cima, a planta da cidade é a cabeça de uma rena. Eu moro perto da orelha.
+fala Rena come líquen e gente come pressa. Ela vive mais tranquila.
+fala Dois rios se encontram aqui. No inverno viram uma estrada só, branca.
+lembranca Guizo de rena | Cinco notas, todas iguais. Funciona melhor com neve.
+banca 1c3c4c d85c44
+

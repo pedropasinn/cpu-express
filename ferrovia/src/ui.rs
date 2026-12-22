@@ -504,6 +504,9 @@ fn oficina(j: &Jogo, p: &mut Pincel) {
 // ---- mapa -----------------------------------------------------------------
 
 /// O mapa de uma região, com as linhas que existem nela.
+/// Quantas ferrovias a lista do atlas mostra de uma vez.
+pub const LISTA: usize = 16;
+
 fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
     const X: i32 = 300;
     let m = &j.mundo;
@@ -531,9 +534,11 @@ fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
         p.zona(x - 3, 14, fim - x + 6, 18, Alvo::Regiao(i));
         x = fim + 14;
     }
-    let passo = (112 / v.len().max(1) as i32).clamp(9, 12);
-    for (i, l) in v.iter().enumerate() {
-        let y = 35 + i as i32 * passo;
+    let cabem = v.len().min(LISTA);
+    let passo = (112 / cabem.max(1) as i32).clamp(9, 12);
+    let topo = 35;
+    for (k, l) in v.iter().skip(j.rolo).take(cabem).enumerate() {
+        let (i, y) = (k + j.rolo, topo + k as i32 * passo);
         if i == cur {
             p.c.rect(X - 3, y - 2, PAINEL_W - X + 1, passo, p.t.lifted);
         }
@@ -548,9 +553,14 @@ fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
         p.c.text(X, y, l.nome, cor);
         p.zona(X - 3, y - 2, PAINEL_W - X + 1, passo, Alvo::Item(0, i));
     }
+    if v.len() > cabem {
+        let (tudo, n) = (cabem as i32 * passo, v.len() as i32);
+        p.c.rect(PAINEL_W - 4, topo - 2, 2, tudo, p.t.lifted);
+        p.c.rect(PAINEL_W - 4, topo - 2 + tudo * j.rolo as i32 / n, 2, tudo * cabem as i32 / n, p.t.accent);
+    }
     let Some(l) = v.get(cur) else { return };
     let w = PAINEL_W - X - 4;
-    let mut y = 35 + v.len() as i32 * passo + 4;
+    let mut y = topo + cabem as i32 * passo + 4;
     p.c.rect(X, y - 3, w, 1, p.t.lifted);
     y += p.c.paragraph(X, y + 1, w, l.rota, p.t.fg) * LINE_H + 3;
     p.c.paragraph(X, y + 1, w, l.nota, p.leve);

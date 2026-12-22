@@ -122,6 +122,7 @@ pub(crate) struct Receita {
     /// Mata de pontas: abetos e pinheiros.
     conifera: bool,
     outono: bool,
+    primavera: bool,
 }
 
 fn receita(l: Lugar) -> Receita {
@@ -138,6 +139,7 @@ fn receita(l: Lugar) -> Receita {
         feitio: Feitio::Mata,
         conifera: false,
         outono: false,
+        primavera: false,
     };
     let mut q = match l.vista {
         // Curitiba, Pinhais, Piraquara
@@ -519,6 +521,7 @@ fn receita(l: Lugar) -> Receita {
                 | Vista::Pacifico
         );
     q.outono = outonal(l) && !q.conifera;
+    q.primavera = matches!(l.mes, 4 | 5);
     if l.plano {
         for s in &mut q.serras {
             s.0 *= 0.32;
@@ -835,6 +838,9 @@ impl<'a> Tela<'a> {
     }
 
     pub fn arvore(&mut self, x: i32, base: i32, h: i32, c: Rgb, k: u64) {
+        // Ipê e quaresmeira são daqui; no norte a mesma árvore é só verde.
+        let tropical = matches!(c, 0xe5bd4e | 0xa877b4 | 0xd98fb0);
+        let c = if tropical && self.flora == Flora::Temperada { 0x74a058 } else { c };
         if self.vista == Vista::Deserto {
             return self.cacto(x, base, (h * 2 / 3).min(20), k, 2);
         }
@@ -923,6 +929,9 @@ impl<'a> Tela<'a> {
 
     /// Cipreste: uma chama escura e estreita.
     pub fn cipreste(&mut self, x: i32, base: i32, h: i32) {
+        if self.neve || !self.palma && self.vista.zona() == Zona::Litoral {
+            return self.abeto(x, base, h, x as u64);
+        }
         for i in 0..h {
             let k = i as f32 / h as f32;
             let meia = ((k * std::f32::consts::PI * 0.86).sin() * (h as f32 / 9.0 + 1.0)) as i32;
@@ -966,6 +975,14 @@ impl<'a> Tela<'a> {
 
     /// Cacto de braços: mandacaru na caatinga, saguaro no deserto.
     pub fn cacto(&mut self, x: i32, base: i32, h: i32, k: u64, bracos: i32) {
+        // O deserto frio, de Utah para cima, não tem saguaro: tem artemísia.
+        if self.flora == Flora::Temperada && !self.palma {
+            let w = 4 + (k % 4) as i32;
+            self.r(x - w / 2, base - 2, w, 2, 0x7c8c70);
+            self.r(x - w / 2 + 1, base - 3, w - 2, 1, 0x9cac88);
+            self.r(x, base, 1, 1, 0x6a5a48);
+            return;
+        }
         let (c, l) = (0x5a8a5c, 0x86ae70);
         let largo = if h > 12 { 2 } else { 1 };
         self.r(x, base - h, largo, h, c);
@@ -1433,6 +1450,13 @@ fn lavoura(t: &mut Tela, chao: i32, trilho: i32, d: i64, qual: Lavra, l: Lugar) 
                 continue;
             }
             let r = hash(wx, 822 + i64::from(f));
+            // Debaixo da neve sobra a palha da colheita
+            if l.neve && qual != Lavra::Vinha {
+                if r.is_multiple_of(3) {
+                    t.r(x, y - 1 - resto(r >> 5, 2), 1, 2, 0xb8a47c);
+                }
+                continue;
+            }
             let vento = i32::from((t.t * 1.4 + wx as f32 * 0.07).sin() > 0.5);
             match qual {
                 Lavra::Cana => {
@@ -1495,9 +1519,9 @@ fn arrozal(t: &mut Tela, chao: i32, trilho: i32, d: i64) {
             if hash(quadra, 311).is_multiple_of(2) {
                 agua(t, x, y, wx, 0.2);
                 if wx % 4 == 0 && y % 2 == 0 {
-                    t.p(x, y, 0x8fbf5c);
+                    t.p(x, y, if t.neve { 0xb8a47c } else { 0x8fbf5c });
                 }
-            } else if (wx + i64::from(y)) % 3 != 0 {
+            } else if (wx + i64::from(y)) % 3 != 0 && !t.neve {
                 t.p(x, y, if y % 2 == 0 { 0xa9cc66 } else { 0x7fae58 });
             }
         }
@@ -2011,6 +2035,11 @@ pub(crate) fn item(t: &mut Tela, item: Item, x: i32, base: i32, h: i32, k: u64, 
                 t.araucaria(x + 13, base + 1, h * 3 / 4, k >> 2);
             }
             Ipe | Quaresmeira if t.neve => t.araucaria(x, base, h, k),
+            // No norte não há ipê: são cerejeiras, floridas só na primavera.
+            Ipe | Quaresmeira if t.flora == Flora::Temperada => {
+                let flor = if k & 3 == 0 { 0xf4e4ea } else { 0xeab4c8 };
+                t.arvore(x, base, h * 3 / 4, if q.primavera { flor } else { folha }, k);
+            }
             Ipe => t.arvore(x, base, h * 3 / 4, if k & 3 == 0 { 0xd98fb0 } else { 0xe5bd4e }, k),
             Quaresmeira => t.arvore(x, base, h * 3 / 4, 0xa877b4, k),
             Arvore => t.arvore(x, base, h, folha, k),

@@ -1920,7 +1920,7 @@ fala A estação central fica embaixo da terra. Os trens entram de lanterna aces
 lembranca Letra de neon apagada | Um S de vidro. No escuro parece que vai dizer algo.
 banca 2c2c4c e8607c
 
-* Bialystok | Bialystok | 178 | 134 | 53.134 | 23.136 | floresta
+* Białystok | Białystok | 178 | 134 | 53.134 | 23.136 | floresta
 predio neoclassica f4e4a8 a8583c
 placa estrela f4f4e8 2c7c44 1c5430
 ....G....
@@ -1980,7 +1980,7 @@ fala Dois rios se encontram atrás do castelo. No fim da ponta tem sempre algué
 lembranca Diabinho de barro | Tem um chifre lascado. Traz sorte, mas de má vontade.
 banca 2c3434 d84c34
 
-* Siauliai | Siauliai | 618 | 128 | 55.923 | 23.313 | planicie
+* Šiauliai | Šiauliai | 618 | 128 | 55.923 | 23.313 | planicie
 predio mirante d8d4c8 6c6c60
 placa tabuas 2c4450 d8c090 fff6e0
 .....Y...
