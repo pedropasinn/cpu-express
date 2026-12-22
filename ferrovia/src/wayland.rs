@@ -478,7 +478,10 @@ impl App {
         }
         s.devido = 0.0;
         let fino = match kind {
-            Kind::Strip => Some(game.faixa_fina(w, h, s.pixel)),
+            Kind::Strip => {
+                game.mundo.largura = w as f32;
+                Some(game.faixa_fina(w, h, s.pixel))
+            }
             Kind::Panel => {
                 game.desenhar_painel(&mut s.canvas);
                 game.janela_fina(s.pixel)

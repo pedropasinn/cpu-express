@@ -52,6 +52,13 @@ pub struct Estacao {
 
 impl Estacao {
     /// Número próprio, para sortear quem espera e o bicho da casa.
+    /// Quilômetros em linha reta até outra estação.
+    pub fn longe(&self, o: &Self) -> f32 {
+        let (a, b) = (self.lat.to_radians(), o.lat.to_radians());
+        let (da, dl) = ((b - a) / 2.0, (o.lon - self.lon).to_radians() / 2.0);
+        let h = da.sin().powi(2) + a.cos() * b.cos() * dl.sin().powi(2);
+        12742.0 * h.sqrt().min(1.0).asin()
+    }
     pub fn semente(&self) -> i64 {
         self.nome.bytes().fold(5i64, |a, b| (a * 33 + i64::from(b)) % 99_991)
     }

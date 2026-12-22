@@ -17,12 +17,18 @@ const FREIO: f32 = 26.0;
 pub const CRESCE: [u32; 3] = [3, 8, 16];
 /// A viagem é longa: cada frete vale por ela.
 const FRETE: f32 = 2.2;
+/// Linhas seguidas numa região antes de o condutor mudar de ares.
+const ETAPAS: u32 = 3;
 const PAGOS_POR_DIA: u32 = 12;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Evento {
     Chegou,
     Partiu,
+    /// Fim da linha: o trem saiu rumo a outra ferrovia.
+    Seguiu,
+    /// No meio do túnel, a outra ferrovia começa.
+    Baldeou,
     Entrega {
         carro: usize,
         moedas: u32,
@@ -74,6 +80,27 @@ pub struct Dia {
     /// O trem como estava quando o dia virou.
     pub formacao: Vec<Tipo>,
     pub maquina: Option<Maquina>,
+    /// Paradas do dia, uma vez cada, na ordem.
+    pub paradas: Vec<Passagem>,
+    pub notas: Vec<Nota>,
+}
+
+/// Um carimbo do diário.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Passagem {
+    pub linha: String,
+    pub pos: usize,
+    pub hora: f32,
+    /// Primeira vez do trem nesta estação.
+    pub nova: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Nota {
+    pub hora: f32,
+    pub texto: String,
 }
 
 /// A melhor vista do dia. A imagem fica ao lado do save.
@@ -119,6 +146,8 @@ pub struct Guardada {
     pub desce: bool,
     pub vilas: Vec<u32>,
     pub lembrancas: Vec<u8>,
+    pub carimbos: Vec<u8>,
+    pub voltas: u32,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -155,7 +184,29 @@ pub struct Mundo {
     /// Conversas já tidas, para o morador não se repetir.
     pub conversas: u32,
     pub media: f32,
+    /// Ao fim da linha, o trem segue por outra em vez de voltar.
+    pub seguir: bool,
+    /// Linhas que você pediu, na ordem.
+    pub roteiro: Vec<String>,
+    /// Para onde o trem vai, enquanto deixa a linha.
+    pub ligacao: Option<String>,
+    /// Estação em que o trem entrou nesta linha ou virou pela última vez.
+    pub origem: usize,
+    /// Vezes que esta linha foi percorrida de ponta a ponta.
+    pub voltas: u32,
+    /// Estações desta linha em que o trem já parou. Ausente no save, começa vazio, e não com Curitiba.
+    #[serde(default)]
+    pub carimbos: Vec<u8>,
+    /// Linhas seguidas nesta região.
+    pub etapas: u32,
+    /// Notas do diário de hoje que você já leu.
+    pub lidas: usize,
     rng: Rng,
+    #[serde(skip)]
+    pub hora: f32,
+    /// Largura da faixa em pixels do jogo: o túnel entre duas linhas precisa cobri-la.
+    #[serde(skip)]
+    pub largura: f32,
     #[serde(skip)]
     pub vel: f32,
     #[serde(skip)]
@@ -196,12 +247,41 @@ impl Mundo {
             lembrancas: Vec::new(),
             conversas: 0,
             media: 0.15,
+            seguir: true,
+            roteiro: Vec::new(),
+            ligacao: None,
+            origem: 0,
+            voltas: 0,
+            carimbos: Vec::new(),
+            etapas: 1,
+            lidas: 0,
             rng: Rng::new(seed),
+            hora: 12.0,
+            largura: 1280.0,
             vel: 0.0,
             eventos: Vec::new(),
         };
+        m.carimbar();
         m.anunciar();
         m
+    }
+
+    /// Saves de antes do diário: onde houve entrega, o trem parou.
+    pub fn recuperar(&mut self) {
+        let parou = |carimbos: &mut Vec<u8>, vilas: &[u32], lembrancas: &[u8]| {
+            for i in 0..vilas.len() as u8 {
+                if (vilas[usize::from(i)] > 0 || lembrancas.contains(&i)) && !carimbos.contains(&i) {
+                    carimbos.push(i);
+                }
+            }
+        };
+        let inteira = |v: &[u32]| u32::from(v.first() > Some(&0) && v.last() > Some(&0));
+        parou(&mut self.carimbos, &self.vilas, &self.lembrancas);
+        self.voltas = self.voltas.max(inteira(&self.vilas));
+        for g in self.guardadas.values_mut() {
+            parou(&mut g.carimbos, &g.vilas, &g.lembrancas);
+            g.voltas = g.voltas.max(inteira(&g.vilas));
+        }
     }
 
     /// Um save editado à mão não pode derrubar o jogo.
@@ -240,6 +320,10 @@ impl Mundo {
     pub fn adiante(&self) -> &'static Estacao {
         self.estacao(self.proxima())
     }
+    /// Para onde se vai: a próxima parada ou, deixando a linha, a outra ferrovia.
+    pub fn rumo(&self) -> &'static str {
+        self.ligacao.as_deref().and_then(linha::achar).map_or(self.adiante().nome, |l| l.nome)
+    }
     pub fn vista(&self) -> Vista {
         self.l().vista(self.trecho())
     }
@@ -252,6 +336,19 @@ impl Mundo {
     /// Quem estava a bordo desce e a carga é paga pelo caminho já feito.
     pub fn mudar_de_linha(&mut self, id: &str) -> bool {
         let Some(nova) = linha::achar(id).filter(|l| l.id != self.linha) else { return false };
+        self.trocar(nova);
+        self.etapas = 1;
+        self.ligacao = None;
+        self.roteiro.retain(|r| r != id);
+        self.parado = Some(PARADA);
+        self.carimbar();
+        self.anunciar();
+        true
+    }
+
+    /// Guarda a linha de agora e abre a outra onde o trem a deixou.
+    fn trocar(&mut self, nova: &'static Linha) {
+        let id = nova.id;
         for i in 0..self.trem.len() {
             if let Some(l) = self.trem[i].lote.take() {
                 self.ganhar(l.ganho.round() as u32);
@@ -262,16 +359,118 @@ impl Mundo {
             desce: self.desce,
             vilas: std::mem::take(&mut self.vilas),
             lembrancas: std::mem::take(&mut self.lembrancas),
+            carimbos: std::mem::take(&mut self.carimbos),
+            voltas: self.voltas,
         };
         self.guardadas.insert(std::mem::replace(&mut self.linha, id.into()), velha);
         let g = self.guardadas.remove(id).filter(|g| g.pos < nova.n() && g.vilas.len() == nova.n());
         let g = g.unwrap_or_else(|| Guardada { desce: true, vilas: vec![0; nova.n()], ..Guardada::default() });
         (self.pos, self.desce) = (g.pos, if g.pos == 0 { true } else { g.desce && g.pos + 1 < nova.n() });
         (self.vilas, self.lembrancas) = (g.vilas, g.lembrancas);
-        (self.feito, self.vel) = (0.0, 0.0);
-        self.parado = Some(PARADA);
-        self.anunciar();
+        (self.carimbos, self.voltas) = (g.carimbos, g.voltas);
+        self.origem = self.pos;
+        self.feito = 0.0;
+        self.ofertas.clear();
+    }
+
+    // ---- grande viagem ----------------------------------------------------
+
+    fn ponta(&self) -> bool {
+        self.pos == 0 || self.pos + 1 == self.n()
+    }
+
+    pub fn voltas_em(&self, id: &str) -> u32 {
+        if id == self.linha { self.voltas } else { self.guardadas.get(id).map_or(0, |g| g.voltas) }
+    }
+
+    pub fn carimbos_em(&self, id: &str) -> usize {
+        if id == self.linha { self.carimbos.len() } else { self.guardadas.get(id).map_or(0, |g| g.carimbos.len()) }
+    }
+
+    /// A linha que virá depois desta: a do roteiro ou, sem ele, a menos rodada e mais perto,
+    /// com mudança de ares depois de algumas na mesma região.
+    pub fn linha_seguinte(&self) -> Option<&'static Linha> {
+        if let Some(l) = self.roteiro.iter().find_map(|id| linha::achar(id).filter(|l| l.id != self.linha)) {
+            return Some(l);
+        }
+        let aqui = self.aqui();
+        linha::linhas().iter().filter(|l| l.id != self.linha).min_by_key(|l| {
+            let muda = self.etapas >= ETAPAS;
+            // Mudando de ares, vai para a região menos conhecida.
+            let vistas = linha::linhas().iter().filter(|q| q.regiao == l.regiao && self.voltas_em(q.id) > 0).count();
+            let fora = match (muda, l.regiao == self.l().regiao) {
+                (false, mesma) => usize::from(!mesma),
+                (true, true) => usize::MAX,
+                (true, false) => vistas,
+            };
+            let km = aqui.longe(&l.estacoes[0]).min(aqui.longe(&l.estacoes[l.n() - 1]));
+            (self.voltas_em(l.id), fora, km as i32)
+        })
+    }
+
+    /// Para onde o trem vai ao sair desta parada, se a linha acaba aqui.
+    /// Com alguém de nome a bordo ou com reserva, ele não abandona a linha.
+    pub fn segue(&self) -> Option<&'static Linha> {
+        let livre =
+            self.reservas.is_empty() && self.trem.iter().filter_map(|c| c.lote.as_ref()).all(|l| l.quem.is_none());
+        if self.seguir && livre && self.ponta() && self.origem != self.pos { self.linha_seguinte() } else { None }
+    }
+
+    /// Mudou a decisão de seguir com o trem parado: as ofertas desta parada também mudam.
+    fn rever(&mut self) {
+        if self.parado.is_some() && self.ponta() && self.origem != self.pos {
+            self.anunciar();
+        }
+    }
+
+    pub fn alternar_viagem(&mut self) {
+        self.seguir = !self.seguir;
+        self.rever();
+    }
+
+    /// Põe a linha no fim do roteiro, ou a tira dele.
+    pub fn pedir_linha(&mut self, id: &str) -> bool {
+        if let Some(k) = self.roteiro.iter().position(|r| r == id) {
+            self.roteiro.remove(k);
+        } else if id != self.linha && linha::achar(id).is_some() && self.roteiro.len() < 9 {
+            self.roteiro.push(id.into());
+            if !self.seguir {
+                self.alternar_viagem();
+            }
+        } else {
+            return false;
+        }
         true
+    }
+
+    /// Distâncias da passagem entre duas linhas, em pixels: até o meio do túnel e dali à primeira parada.
+    pub fn passagem(&self) -> (f32, f32) {
+        (self.largura + 120.0, self.largura + 500.0)
+    }
+
+    /// Dentro do túnel, com a faixa toda no escuro, uma linha vira a outra.
+    fn baldear(&mut self) {
+        let Some(nova) = self.ligacao.take().and_then(|id| linha::achar(&id)) else { return };
+        let aqui = self.aqui();
+        let fim = nova.n() - 1;
+        let volta = aqui.longe(&nova.estacoes[fim]) < aqui.longe(&nova.estacoes[0]);
+        let mesma = nova.regiao == self.l().regiao;
+        self.trocar(nova);
+        (self.pos, self.desce) = if volta { (fim, false) } else { (0, true) };
+        self.origem = self.pos;
+        self.etapas = if mesma { self.etapas + 1 } else { 1 };
+        self.feito = -self.passagem().1 / self.px_km();
+        self.roteiro.retain(|r| r != nova.id);
+        let de = self.aqui().nome;
+        self.anotar(format!("Nova ferrovia: {}, a partir de {de}.", nova.nome));
+        self.eventos.push(Evento::Baldeou);
+    }
+
+    pub fn anotar(&mut self, texto: String) {
+        // A mesma coisa duas vezes no dia não é novidade
+        if self.dia.notas.len() < 60 && !self.dia.notas.iter().any(|n| n.texto == texto) {
+            self.dia.notas.push(Nota { hora: self.hora, texto });
+        }
     }
 
     /// Lembranças já guardadas de uma linha qualquer.
@@ -284,31 +483,40 @@ impl Mundo {
         self.linha == PARANA
     }
 
+    /// A próxima parada. Recém-chegado de outra linha, com `feito` negativo, é a própria ponta.
     pub fn proxima(&self) -> usize {
+        if self.feito < 0.0 { self.pos } else { self.vizinha() }
+    }
+    fn vizinha(&self) -> usize {
         if self.desce { self.pos + 1 } else { self.pos - 1 }
     }
     pub fn trecho(&self) -> usize {
-        self.pos.min(self.proxima())
+        self.pos.min(self.vizinha())
     }
     pub fn trecho_km(&self) -> f32 {
-        self.l().km_entre(self.pos, self.proxima())
+        self.l().km_entre(self.pos, self.vizinha())
     }
     pub fn serra(&self) -> bool {
         self.adiante().vista.zona() == Zona::Serra || self.aqui().vista.zona() == Zona::Serra
     }
     pub fn falta_km(&self) -> f32 {
-        (self.trecho_km() - self.feito).max(0.0)
+        if self.feito < 0.0 { -self.feito } else { (self.trecho_km() - self.feito).max(0.0) }
     }
     /// Segundos até a próxima parada no ritmo de repouso.
     pub fn falta_s(&self) -> f32 {
-        self.falta_km() * self.px_km() / (60.0 * self.ritmo())
+        let (sai, entra) = self.passagem();
+        let px = match self.ligacao {
+            Some(_) => (sai + entra - self.feito * self.px_km()).max(0.0),
+            None => self.falta_km() * self.px_km(),
+        };
+        px / (60.0 * self.ritmo())
     }
     /// O relevo dá o andamento: a subida pesa, o viaduto pede para olhar, o litoral solta.
     pub fn ritmo(&self) -> f32 {
         self.vista().ritmo(self.sobe())
     }
     fn sobe(&self) -> bool {
-        self.l().sobe(self.pos, self.proxima())
+        self.l().sobe(self.pos, self.vizinha())
     }
     /// Quanto a máquina sofre, de 0 a 1.
     pub fn esforco(&self) -> f32 {
@@ -343,10 +551,10 @@ impl Mundo {
             }
             return;
         }
-        let px = self.falta_km() * self.px_km();
+        let px = if self.ligacao.is_some() { f32::MAX } else { self.falta_km() * self.px_km() };
         let alvo = self.cruzeiro(cpu).min((2.0 * FREIO * px).sqrt().max(5.0));
         self.vel += (alvo - self.vel) * (dt * if alvo < self.vel { 6.0 } else { 0.8 }).min(1.0);
-        let dkm = (self.vel * dt / self.px_km()).min(self.falta_km());
+        let dkm = (self.vel * dt / self.px_km()).min(px / self.px_km());
         self.feito += dkm;
         self.km += dkm;
         self.dia.km += dkm;
@@ -359,7 +567,11 @@ impl Mundo {
                 }
             }
         }
-        if self.falta_km() * self.px_km() < 0.6 {
+        if self.ligacao.is_some() {
+            if self.feito * self.px_km() >= self.passagem().0 {
+                self.baldear();
+            }
+        } else if self.falta_km() * self.px_km() < 0.6 {
             self.chegar();
         }
     }
@@ -368,8 +580,14 @@ impl Mundo {
         self.pos = self.proxima();
         self.feito = 0.0;
         self.vel = 0.0;
-        if self.pos == 0 || self.pos == self.n() - 1 {
+        self.carimbar();
+        if self.ponta() {
             self.desce = self.pos == 0;
+            if self.origem.abs_diff(self.pos) + 1 == self.n() {
+                self.voltas += 1;
+                let l = self.l();
+                self.anotar(format!("{}: {:.0} km de ponta a ponta.", l.nome, l.km()));
+            }
         }
         self.parado = Some(PARADA);
         self.eventos.push(Evento::Chegou);
@@ -418,9 +636,26 @@ impl Mundo {
     }
 
     pub fn partir(&mut self) {
-        if self.parado.take().is_some() {
+        if self.parado.is_some() {
+            self.ligacao = self.segue().map(|l| l.id.into());
+            if self.ponta() {
+                self.origem = self.pos;
+            }
+            self.parado = None;
             self.ofertas.clear();
-            self.eventos.push(Evento::Partiu);
+            self.eventos.push(if self.ligacao.is_some() { Evento::Seguiu } else { Evento::Partiu });
+        }
+    }
+
+    /// Bate o carimbo desta estação no diário.
+    fn carimbar(&mut self) {
+        let nova = !self.carimbos.contains(&(self.pos as u8));
+        if nova {
+            self.carimbos.push(self.pos as u8);
+        }
+        if nova || !self.dia.paradas.iter().any(|p| p.pos == self.pos && p.linha == self.linha) {
+            let (linha, pos, hora) = (self.linha.clone(), self.pos, self.hora);
+            self.dia.paradas.push(Passagem { linha, pos, hora, nova });
         }
     }
 
@@ -462,7 +697,8 @@ impl Mundo {
             .collect();
         self.ofertas.extend(pessoas);
         let n = 3 + usize::from(self.nivel(self.pos) >= 1) + usize::from(self.nivel(self.pos) >= 3);
-        let n = n.min(5 - self.ofertas.len().min(2));
+        // Quem vai seguir por outra linha não leva carga desta.
+        let n = if self.segue().is_some() { 0 } else { n.min(5 - self.ofertas.len().min(2)) };
         let mut usados: Vec<&str> = Vec::new();
         for k in 0..n {
             // As duas primeiras ofertas sempre servem a algum vagão deste trem.
@@ -571,6 +807,8 @@ impl Mundo {
         let nova = self.parado.is_some() && !self.lembrancas.contains(&i);
         if nova {
             self.lembrancas.push(i);
+            let e = self.aqui();
+            self.anotar(format!("Lembrança de {}: {}.", e.nome, e.parada.lembranca.to_lowercase()));
         }
         nova
     }
@@ -589,12 +827,14 @@ impl Mundo {
     pub fn reservar(&mut self, q: Quem) -> bool {
         if self.reservado(q) {
             self.reservas.retain(|r| *r != q);
+            self.rever();
             return true;
         }
         if self.capitulo(q).is_none() || self.a_bordo(q) {
             return false;
         }
         self.reservas.push(q);
+        self.rever();
         self.atender(false);
         true
     }
@@ -697,7 +937,24 @@ impl Mundo {
 
     /// Sem ninguém no painel, o condutor cuida da carga comum. Pessoas esperam por você.
     fn condutor(&mut self) {
-        while let Some(k) = (0..self.ofertas.len())
+        while let Some(k) = self.preferida() {
+            self.embarcar(k);
+        }
+    }
+
+    /// Quem o condutor vai embarcar aqui, e em que vagão: é onde essa gente espera.
+    pub fn previsao(&self) -> Vec<(usize, Especie, u32)> {
+        let mut m = Self { album: Vec::new(), ..self.clone() };
+        let mut v = Vec::new();
+        while let Some((k, i)) = m.preferida().and_then(|k| Some((k, m.lugar(&m.ofertas[k])?.0))) {
+            v.push((i, m.ofertas[k].especie, m.ofertas[k].quantos));
+            m.embarcar(k);
+        }
+        v
+    }
+
+    fn preferida(&self) -> Option<usize> {
+        (0..self.ofertas.len())
             .filter(|k| self.ofertas[*k].quem.is_none())
             .filter_map(|k| {
                 let (i, n) = self.lugar(&self.ofertas[k])?;
@@ -705,9 +962,6 @@ impl Mundo {
             })
             .max_by(|a, b| a.1.total_cmp(&b.1))
             .map(|x| x.0)
-        {
-            self.embarcar(k);
-        }
     }
 
     // ---- oficina ----------------------------------------------------------
@@ -814,8 +1068,10 @@ impl Mundo {
         }
         self.dia.formacao = self.trem.iter().map(|c| c.tipo).collect();
         self.dia.maquina = Some(self.maquina);
-        let velho = std::mem::replace(&mut self.dia, Dia::novo(data));
+        self.lidas = 0;
+        let mut velho = std::mem::replace(&mut self.dia, Dia::novo(data));
         if velho.km > 0.5 {
+            velho.paradas.truncate(60);
             self.album.push(velho);
         }
     }

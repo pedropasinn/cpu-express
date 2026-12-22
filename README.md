@@ -36,10 +36,12 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 ![A plataforma de Curitiba no painel](ferrovia/assets/plataforma.png)
 
 - **Ferrovias.** São 77, com 840 paradas: 16 no Brasil, 33 na Europa e 28 nos Estados Unidos. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado. No norte, neva no inverno.
-- **Paradas.** Cada uma tem placa, prédio, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
+- **Grande viagem.** No fim de uma linha, o trem entra num túnel e sai em outra ferrovia. O condutor escolhe o caminho e alterna os continentes; no atlas, `r` monta o seu roteiro e `v` faz o trem ficar na linha. Com alguém de nome a bordo ou com reserva, ele não vai embora.
+- **Paradas.** O trem encosta na plataforma, e quem vai embarcar espera na porta do seu vagão. Cada parada tem placa, prédio, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
 - **Moradores.** São 840 pessoas, cada uma vestida para o seu ofício, com ferramenta, chapéu e jeito próprios.
 - **Trem.** A posição de cada vagão conta. O correio quer a locomotiva, o tanque quer a cauda, o dormitório quer distância do barulho.
 - **Pessoas.** Cinco personagens, com quatro viagens cada, na linha de Curitiba a Paranaguá. Reserve um lugar e o condutor embarca a pessoa quando passar por ela. No fim da história, ela deixa uma locomotiva.
+- **Diário.** O que aconteceu enquanto você trabalhava, com um carimbo de cada parada e um passaporte das 77 ferrovias.
 - **Cartão-postal.** O jogo guarda sozinho a vista mais bonita de cada dia.
 - **Surpresas.** Alguns acontecimentos são raros e chegam sem aviso.
 
@@ -58,6 +60,7 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 | `Espaço` | partir |
 | `a` | apitar |
 | `H` e `L` | mover o vagão escolhido |
+| `r`, `v` | no atlas: pôr a linha no roteiro; seguir viagem ou ficar na linha |
 | `p` | pausar |
 | `m`, `n` | calar tudo; ligar o som também com o painel fechado |
 | `Esc` | fechar o painel |

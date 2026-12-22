@@ -596,6 +596,96 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, est: &Estacao, espera: &Esper
     }
 }
 
+/// A plataforma do lado de cá da via, onde o trem encosta: `de` e `ate` são as pontas.
+pub fn cais(t: &mut Tela, de: i32, ate: i32, trilho: i32, est: &Estacao) {
+    let y = trilho + 4;
+    let semente = est.semente();
+    let (piso, junta) = [(0xb8ae9a, 0x968c7c), (0xc4a088, 0xa07e6a), (0xa8aaa6, 0x868a88)][semente as usize % 3];
+    let alto = (t.h - y).min(3);
+    for x in de.max(0)..ate.min(t.w) {
+        // As pontas descem em rampa
+        let rampa = (3 - (x - de).min(ate - 1 - x)).max(0);
+        for k in rampa..t.h - y {
+            let c = match k {
+                0 => 0xe9e0c8,
+                k if k < alto => {
+                    if (x - de + k * 3) % 9 == 0 {
+                        junta
+                    } else {
+                        piso
+                    }
+                }
+                // Só o painel tem altura para mostrar a mureta
+                k if k == alto => 0x5c554c,
+                k => {
+                    if (k - alto) % 3 == 0 || (x - de + (k - alto) / 3 * 4) % 8 == 0 {
+                        0x6e665a
+                    } else {
+                        0x877d6e
+                    }
+                }
+            };
+            t.p(x, y + k, c);
+        }
+    }
+    let base = y + 2;
+    // Um vão entre vagões a cada 62 pixels: ali cabem os lampiões, sem tapar o trem.
+    for k in 0..(ate - de) / 62 {
+        let x = de + 38 + k * 62;
+        let r = hash(semente, i64::from(k) + 8801);
+        if k % 2 == 0 {
+            t.r(x, base - 25, 1, 25, 0x2c3c44);
+            t.r(x - 1, base - 1, 3, 1, 0x2c3c44);
+            t.r(x - 1, base - 28, 3, 3, if t.escuro() { 0xffffff } else { 0xe6dcb8 });
+            t.r(x - 2, base - 29, 5, 1, 0x2c3c44);
+            if t.escuro() {
+                for dy in 0..3 {
+                    t.cru(x, base - 28 + dy, 0xffe8a8);
+                }
+                t.brilho(x, base - 26, 12, 0.5);
+            }
+        }
+        let x = x + 12 + (r % 14) as i32;
+        match (r >> 6) % 7 {
+            0 => {
+                // Banco
+                t.r(x, base - 4, 12, 1, 0x9a6a48);
+                t.r(x, base - 6, 12, 1, 0xb07c54);
+                t.r(x + 1, base - 3, 1, 3, 0x40505a);
+                t.r(x + 10, base - 3, 1, 3, 0x40505a);
+            }
+            1 => {
+                // Malas empilhadas
+                t.r(x, base - 4, 8, 4, 0x8a5238);
+                t.r(x, base - 3, 8, 1, 0xc08a5c);
+                t.r(x + 1, base - 7, 6, 3, 0x4c6a7c);
+                t.r(x + 3, base - 8, 2, 1, 0x2c3c44);
+            }
+            2 => {
+                // Floreira
+                t.r(x, base - 3, 9, 3, 0x9c5a3c);
+                for i in 0..5 {
+                    t.r(x + i * 2, base - 5 + i % 2, 1, 2, 0x5a9450);
+                    t.p(x + i * 2, base - 5 + i % 2, [0xe0607c, 0xf0c050, 0xf4ecdc][(r >> 12) as usize % 3]);
+                }
+            }
+            q @ (3 | 4) => {
+                // Alguém que veio só ver o trem
+                Figura::qualquer((r >> 9) as i64 % 9000).mini(t, x, base, Pose::Parado, t.t);
+                if q == 4 {
+                    Figura::qualquer((r >> 15) as i64 % 9000).mini(t, x + 7, base, Pose::Parado, t.t + 1.3);
+                }
+            }
+            _ => {}
+        }
+    }
+    // Travessia de tábuas entre a estação e a plataforma
+    let x = ate - PLATAFORMA - 8;
+    for k in 0..5 {
+        t.r(x + k * 2, trilho - 1 + k, 7, 1, if k % 2 == 0 { 0x9a7a5c } else { 0x826448 });
+    }
+}
+
 /// O que acontece ao lado do prédio: banca, banco, bicho, semáforo e o chefe da estação.
 fn anexo(o: &mut Obra, est: &Estacao, e: &Espera) {
     let p = &est.parada;

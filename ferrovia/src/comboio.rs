@@ -734,6 +734,32 @@ pub fn vagao(t: &mut Tela, x: i32, trilho: i32, i: usize, c: &Carro, m: Marcha) 
     }
 }
 
+/// Centro da porta por onde se embarca, a partir da esquerda do vagão.
+pub fn porta_de(t: Tipo) -> i32 {
+    match t {
+        Tipo::Passageiros | Tipo::Restaurante | Tipo::Panoramico => 53,
+        Tipo::Dormitorio => 3,
+        _ => 29,
+    }
+}
+
+/// Trem parado: a porta aberta, com a luz de dentro e o estribo.
+pub fn porta_aberta(t: &mut Tela, x: i32, trilho: i32, c: Tipo) {
+    if c.carga() {
+        return;
+    }
+    let x = x + porta_de(c) - 2;
+    t.r(x, trilho - 17, 5, 12, 0x2a2024);
+    t.r(x + 1, trilho - 16, 3, 10, 0x6a4a34);
+    for y in 0..10 {
+        t.mistura(x + 1, trilho - 16 + y, 0xffd27a, 0.5);
+        t.mistura(x + 2, trilho - 16 + y, 0xffd27a, 0.65);
+        t.mistura(x + 3, trilho - 16 + y, 0xffd27a, 0.5);
+    }
+    t.r(x - 1, trilho - 4, 7, 1, 0xb8bcb4);
+    t.r(x, trilho - 2, 5, 1, 0x8d999c);
+}
+
 /// Onde fica a janela de quem tem nome.
 fn janela_de(t: Tipo) -> i32 {
     if t == Tipo::Dormitorio { 15 } else { 23 }

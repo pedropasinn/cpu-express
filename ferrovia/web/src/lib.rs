@@ -45,6 +45,8 @@ pub extern "C" fn nasce(semente: u32, ano: u32, mes: u32, dia: u32, hora: f32) {
     j.cena.hora = hora;
     j.cena.cpu = 0.2;
     j.cena.assentar(&j.mundo);
+    // A página tem o seu próprio mapa: o trem fica na linha que a pessoa escolheu.
+    j.mundo.seguir = false;
     j.abrir(true);
     PALCO.with_borrow_mut(|p| {
         *p = Some(Palco {
@@ -144,6 +146,7 @@ pub extern "C" fn viajar(i: u32) {
         m.desce = i > 0;
         m.pos = if i == 0 { 1 } else { i - 1 };
         m.parado = None;
+        m.ligacao = None;
         m.ofertas.clear();
         for c in &mut m.trem {
             c.lote = None;

@@ -3,12 +3,13 @@ use crate::ambiente::Ambiente;
 use crate::atlas;
 use crate::camadas::Fino;
 use crate::cena::{Cena, Comando, Vista};
+use crate::diario;
 use crate::disco::{self, Disco};
 use crate::historias::{PESSOAS, Quem};
 use crate::linha::Regiao;
 use crate::mundo::{Dia, Evento, Mundo, Postal, Projeto};
 use crate::sistema;
-use crate::trem::{Carro, FICHAS, Tipo};
+use crate::trem::{FICHAS, Tipo};
 use crate::ui::{self, Alvo};
 use cpu_express::canvas::Canvas;
 use cpu_express::game::{Ask, Key, Sound};
@@ -34,7 +35,26 @@ pub enum Aba {
 impl Aba {
     pub const TODAS: [Self; 6] = [Self::Viagem, Self::Trem, Self::Mapa, Self::Pessoas, Self::Bilhete, Self::Ramais];
     pub fn nome(self) -> &'static str {
-        ["Viagem", "Trem", "Mapa", "Pessoas", "Bilhete", "Ramais"][self as usize]
+        ["Viagem", "Trem", "Mapa", "Pessoas", "Diário", "Ramais"][self as usize]
+    }
+}
+
+/// O que o diário mostra; Enter passa à seguinte.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Face {
+    Dia,
+    Postal,
+    Numeros,
+    Passaporte,
+}
+
+impl Face {
+    pub const TODAS: [Self; 4] = [Self::Dia, Self::Postal, Self::Numeros, Self::Passaporte];
+    pub fn seguinte(self) -> Self {
+        Self::TODAS[(self as usize + 1) % 4]
+    }
+    pub fn nome(self) -> &'static str {
+        ["diário", "postal", "números", "passaporte"][self as usize]
     }
 }
 
@@ -56,8 +76,9 @@ pub struct Jogo {
     pub semana: u32,
     /// Página do álbum, contada de trás para a frente; 0 é hoje.
     folha: usize,
-    /// Verso do bilhete: os números do dia.
-    pub verso: bool,
+    pub face: Face,
+    /// Notas do dia que já tinham sido lidas quando o diário se abriu.
+    pub marca: usize,
     /// Imagem do dia que está aberta no álbum.
     vista: Option<(String, Option<Canvas>)>,
     olhada: f32,
@@ -101,7 +122,8 @@ impl Jogo {
             zonas: Vec::new(),
             semana: 0,
             folha: 0,
-            verso: false,
+            face: Face::Dia,
+            marca: 0,
             vista: None,
             olhada: 0.0,
             historia_em: None,
@@ -302,7 +324,11 @@ impl Jogo {
         // Parado não há para onde se adiantar
         self.cena.adiante = self.acumulado;
         self.gravado += dt;
-        self.mundo.dia.vistos.append(&mut self.cena.vistos);
+        self.mundo.hora = self.cena.hora;
+        for v in std::mem::take(&mut self.cena.vistos) {
+            self.mundo.anotar(v.texto().into());
+            self.mundo.dia.vistos.push(v);
+        }
         self.olhada += dt;
         if self.olhada > 4.0 {
             self.olhada = 0.0;
@@ -322,7 +348,22 @@ impl Jogo {
 
     fn reagir(&mut self, e: Evento) {
         match e {
+            Evento::Seguiu => {
+                self.conversa = false;
+                self.cena.apitar(&self.mundo);
+                self.cena.sair_da_linha(&self.mundo);
+                self.sons.push(Sound::Whistle);
+                if self.aba == Aba::Viagem {
+                    self.cursor = (0, 0);
+                }
+            }
+            Evento::Baldeou => {
+                self.cena.baldear(&self.mundo);
+                let l = self.mundo.l();
+                self.cena.avisar(format!("{}: {}", l.regiao.nome(), l.nome), true);
+            }
             Evento::Chegou => {
+                self.cena.receber(&self.mundo);
                 self.conversa = false;
                 self.mundo.conversas = self.mundo.conversas.wrapping_add(1);
                 self.sons.push(Sound::Select);
@@ -360,15 +401,22 @@ impl Jogo {
             Evento::Historia { quem, capitulo, carro } => {
                 self.cena.caminha(quem, carro, false, &self.mundo);
                 self.cartas.push((quem, capitulo));
+                let g = quem.pessoa();
+                self.mundo.anotar(format!("{} chegou a {}.", g.nome, self.mundo.aqui().nome));
                 self.sons.push(Sound::Perfect);
             }
             Evento::Presente(m) => {
                 self.cena.avisar(format!("Nova locomotiva: {}", m.nome()), true);
+                self.mundo.anotar(format!("Nova locomotiva: {}.", m.nome()));
                 self.sons.push(Sound::Win);
             }
             Evento::Cresceu { estacao, nivel } => {
                 let vira = ["parada", "vila", "cidade", "cidade grande"][usize::from(nivel.min(3))];
-                self.cena.avisar(format!("{} agora é {vira}", self.mundo.estacao(estacao).nome), true);
+                let s = format!("{} agora é {vira}", self.mundo.estacao(estacao).nome);
+                if nivel > 1 {
+                    self.mundo.anotar(format!("{s}."));
+                }
+                self.cena.avisar(s, true);
                 self.sons.push(Sound::Win);
             }
             Evento::Trilho { projeto, commits } => {
@@ -396,6 +444,7 @@ impl Jogo {
         } else if self.mundo.parado.is_some() {
             let q = self.mundo.ofertas.iter().filter_map(|l| l.quem).find(|q| !self.mundo.reservado(*q));
             q.map(|q| format!("{} quer embarcar", q.pessoa().nome))
+                .or_else(|| self.mundo.segue().map(|l| format!("a seguir: {}", l.nome)))
         } else {
             // Só quando está perto: a faixa não vira quadro de horários.
             let perto = self.mundo.reservas.iter().find(|q| self.mundo.passa_em(**q).is_some_and(|s| s < 90.0));
@@ -436,7 +485,12 @@ impl Jogo {
             self.aba = Aba::Viagem;
             self.apontar();
             self.folha = 0;
-            self.verso = false;
+            let novas = self.novidades();
+            if novas > 0 {
+                let s =
+                    if novas == 1 { "1 novidade no diário".into() } else { format!("{novas} novidades no diário") };
+                self.cena.avisar(s, true);
+            }
         }
     }
 
@@ -446,6 +500,11 @@ impl Jogo {
 
     fn ir(&mut self, a: Aba) {
         self.aba = a;
+        if a == Aba::Bilhete {
+            self.face = Face::Dia;
+            self.marca = self.mundo.lidas;
+            self.mundo.lidas = self.mundo.dia.notas.len();
+        }
         self.atlas = None;
         self.folha = 0;
         self.cursor = match a {
@@ -457,6 +516,11 @@ impl Jogo {
             self.apontar();
         }
         self.sons.push(Sound::Move);
+    }
+
+    /// Notas de hoje que ainda não foram lidas.
+    pub fn novidades(&self) -> usize {
+        self.mundo.dia.notas.len().saturating_sub(self.mundo.lidas)
     }
 
     /// Começa em quem já pode embarcar.
@@ -544,6 +608,18 @@ impl Jogo {
                     }
                     self.regiao(r);
                 }
+                Some(r) if k == Key::Char('r') => {
+                    let v = atlas::da_regiao(Regiao::TODAS[r]);
+                    let id = v.get(self.cursor.1).map_or("", |l| l.id);
+                    let ok = self.mundo.pedir_linha(id);
+                    self.som(ok, Sound::Select);
+                    self.salvar();
+                }
+                _ if k == Key::Char('v') => {
+                    self.mundo.alternar_viagem();
+                    self.sons.push(Sound::Select);
+                    self.salvar();
+                }
                 _ if k == Key::Enter => self.confirmar(),
                 None if esq || dir => self.coluna(dir, self.mundo.n()),
                 _ => {}
@@ -551,12 +627,28 @@ impl Jogo {
             Aba::Pessoas if cima || baixo => self.coluna(baixo, 5),
             Aba::Pessoas if k == Key::Enter => self.confirmar(),
             Aba::Bilhete => {
-                if esq {
-                    self.folha = (self.folha + 1).min(self.mundo.album.len());
-                } else if dir {
-                    self.folha = self.folha.saturating_sub(1);
+                if self.face == Face::Passaporte && (esq || dir || cima || baixo) {
+                    let n = diario::todas().len();
+                    if cima || baixo {
+                        // Uma fileira do passaporte tem 17 casas
+                        let c = self.cursor.1;
+                        self.cursor.1 = if baixo { (c + 17).min(n - 1) } else { c.saturating_sub(17) };
+                    } else {
+                        self.coluna(dir, n);
+                    }
+                } else if esq || dir {
+                    self.folha =
+                        if esq { (self.folha + 1).min(self.mundo.album.len()) } else { self.folha.saturating_sub(1) };
+                    self.cursor.1 = 0;
+                } else if (cima || baixo) && self.face == Face::Dia {
+                    let n = diario::folhas(self.pagina());
+                    self.coluna(baixo, n);
                 } else if k == Key::Enter {
-                    self.verso = !self.verso;
+                    self.face = self.face.seguinte();
+                    self.cursor.1 = match self.face {
+                        Face::Passaporte => diario::todas().iter().position(|l| l.id == self.mundo.linha).unwrap_or(0),
+                        _ => 0,
+                    };
                 } else if k == Key::Char('s') {
                     self.imagem();
                 }
@@ -628,6 +720,7 @@ impl Jogo {
                     let mudou = self.mundo.mudar_de_linha(id);
                     if mudou {
                         self.cena.assentar(&self.mundo);
+                        self.cena.receber(&self.mundo);
                         self.cena.avisar(self.mundo.l().nome.to_string(), true);
                         self.pausado = false;
                     }
@@ -746,19 +839,14 @@ impl Jogo {
 
     fn imagem(&mut self) {
         let mut c = Canvas::new(ui::BILHETE.0, ui::BILHETE.1);
-        let dia = self.pagina_cheia();
-        if self.verso || dia.postal.is_none() {
-            let trem: Vec<Carro> = dia.formacao.iter().map(|t| Carro::novo(*t)).collect();
-            ui::bilhete(&mut c, 0, 0, &dia, dia.maquina.unwrap_or_default(), &trem);
-        } else {
-            ui::postal(&mut c, 0, 0, &dia, self.vista());
-        }
-        let arq: PathBuf = disco::pasta_imagens().join(format!("bilhete-{}.png", dia.data));
+        ui::face(self, &mut c, 0, 0);
+        let nome = ["diario", "postal", "bilhete", "passaporte"][self.face as usize];
+        let arq: PathBuf = disco::pasta_imagens().join(format!("{nome}-{}.png", self.pagina().data));
         match disco::png(&arq, &c, 4) {
             Ok(()) => {
                 self.sons.push(Sound::Perfect);
                 let _ = std::process::Command::new("notify-send")
-                    .args(["CPU Express", &format!("Bilhete salvo em {}", arq.display())])
+                    .args(["CPU Express", &format!("Imagem salva em {}", arq.display())])
                     .spawn()
                     .map(|mut f| std::thread::spawn(move || f.wait()));
             }
@@ -780,7 +868,7 @@ impl Jogo {
         let dica = if m.parado.is_some() {
             format!("CPU Express: em {}", m.aqui().nome)
         } else {
-            format!("CPU Express: rumo a {}", m.adiante().nome)
+            format!("CPU Express: rumo a {}", m.rumo())
         };
         serde_json::json!({ "text": texto, "tooltip": dica, "class": classe }).to_string()
     }

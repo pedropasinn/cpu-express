@@ -85,7 +85,7 @@ dependencies = [
 
 [[package]]
 name = "cpu-express-ferrovia"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "cpu-express-omarchy",
  "png",

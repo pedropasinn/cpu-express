@@ -62,9 +62,10 @@ impl Disco {
             self.travado = true;
             return None;
         }
-        if let Ok(a) = serde_json::from_str::<Arquivo>(&texto)
+        if let Ok(mut a) = serde_json::from_str::<Arquivo>(&texto)
             && a.mundo.valido()
         {
+            a.mundo.recuperar();
             return Some(a.mundo);
         }
         let s = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());

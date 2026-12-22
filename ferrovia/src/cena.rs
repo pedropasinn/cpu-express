@@ -52,6 +52,14 @@ enum Figura {
     Carga(Especie),
 }
 
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Papel {
+    Sobe,
+    Desce,
+    /// Vai até a porta do vagão e aguarda o embarque desta espécie.
+    Espera(Especie),
+}
+
 /// Alguém a pé entre a plataforma e o vagão. Posições contadas a partir da cauda do trem.
 struct Andante {
     quem: Figura,
@@ -59,14 +67,14 @@ struct Andante {
     de: f32,
     para: f32,
     t: f32,
-    sobe: bool,
+    papel: Papel,
     /// Onde estava o mundo: depois da partida, quem ficou fica preso ao chão.
     chao: f64,
 }
 
 impl Andante {
     fn x(&self) -> f32 {
-        let anda = (self.t.max(0.0) * 38.0).min((self.para - self.de).abs());
+        let anda = (self.t.max(0.0) * 44.0).min((self.para - self.de).abs());
         self.de + anda * (self.para - self.de).signum()
     }
     fn chegou(&self) -> bool {
@@ -211,16 +219,18 @@ fn espera(m: &Mundo, i: usize) -> Espera {
         resta: m.parado.filter(|_| i == m.pos),
         lembranca: m.lembrancas.contains(&(i as u8)),
     };
-    if m.parado.is_some() && i == m.pos {
-        for l in m.ofertas.iter().filter(|l| l.quem.is_none()) {
-            if l.especie.gente() {
-                e.gente += 1 + l.quantos / 9;
-            } else {
-                e.cargas.push(l.especie);
-            }
-        }
+    // Um pouco de carga encostada, sempre a mesma: quem embarca sai do prédio quando o trem chega.
+    let r = hash(m.estacao(i).semente(), 733);
+    if r.is_multiple_of(2) {
+        e.cargas.push([Especie::Caixas, Especie::Malote, Especie::Granel, Especie::Liquido][(r >> 4) as usize % 4]);
     }
     e
+}
+
+/// A porta de embarque de um vagão, contada da cauda.
+fn porta(m: &Mundo, carro: usize) -> f32 {
+    let dx = m.trem.get(carro).map_or(29, |c| comboio::porta_de(c.tipo));
+    (carro as i32 * PASSO + dx) as f32
 }
 
 pub fn comprimento(m: &Mundo) -> i32 {
@@ -273,8 +283,14 @@ impl Cena {
 
     /// Abre já na paisagem certa, sem travessia.
     pub fn assentar(&mut self, m: &Mundo) {
+        self.tunel = None;
+        self.baldear(m);
+    }
+
+    /// Outra linha, sem travessia: de surpresa, ou no escuro do túnel.
+    pub fn baldear(&mut self, m: &Mundo) {
         self.andantes.clear();
-        (self.tunel, self.cruza, self.momento) = (None, None, None);
+        (self.cruza, self.momento) = (None, None);
         for q in &mut self.marcos {
             q.0 = usize::MAX;
         }
@@ -301,10 +317,13 @@ impl Cena {
             a.t += dt;
         }
         let (dist, parado) = (self.dist, m.parado.is_some());
-        // Só quem tem nome fica na plataforma depois de descer, para acenar.
-        self.andantes.retain(|a| match a.quem {
-            Figura::Quem(_) if !a.sobe => dist - a.chao < 1500.0,
-            _ => parado && !a.chegou(),
+        // Quem tem nome fica na plataforma depois de descer, para acenar; quem não embarcou, também.
+        self.andantes.retain(|a| {
+            let fica = a.papel != Papel::Desce || matches!(a.quem, Figura::Quem(_));
+            match a.papel {
+                Papel::Sobe => parado && !a.chegou(),
+                _ => dist - a.chao < 1500.0 && (fica || !a.chegou()),
+            }
         });
         self.marcar(m);
         if m.vel > 20.0 {
@@ -399,6 +418,9 @@ impl Cena {
 
     /// De tempos em tempos se decide o que o caminho vai mostrar.
     fn sortear(&mut self, m: &Mundo) {
+        if m.ligacao.is_some() || m.feito < 0.0 {
+            return;
+        }
         let l = self.lugar[1];
         let falta = m.falta_km() * m.px_km();
         let longo = self.rng.range(520.0, 860.0);
@@ -423,33 +445,82 @@ impl Cena {
         self.proximo = self.proximo.max(60.0);
     }
 
+    /// O túnel entre duas linhas: começa logo depois da beira da tela e a cobre inteira na troca.
+    pub fn sair_da_linha(&mut self, m: &Mundo) {
+        let largo = f64::from(m.largura);
+        let a = self.dist + largo + 90.0;
+        self.tunel = Some((a, a + largo + 110.0));
+        self.cruza = None;
+        self.proximo = 90.0;
+    }
+
     pub fn no_tunel(&self) -> bool {
         self.tunel.is_some_and(|(a, b)| a < self.dist + 700.0 && b > self.dist + 300.0)
     }
 
     /// Alguém vai da plataforma ao vagão, ou desce e volta para ela.
     pub fn caminha(&mut self, quem: Quem, carro: usize, sobe: bool, m: &Mundo) {
-        self.anda(Figura::Quem(quem), carro, sobe, 1.0, if sobe { 5 } else { 30 }, m);
+        let papel = if sobe { Papel::Sobe } else { Papel::Desce };
+        self.anda(Figura::Quem(quem), carro, papel, 1.0, if sobe { 5 } else { 30 }, m);
     }
 
-    fn anda(&mut self, quem: Figura, carro: usize, sobe: bool, espera: f32, lugar: i32, m: &Mundo) {
-        let porta = (carro as i32 * PASSO + 29) as f32;
+    fn anda(&mut self, quem: Figura, carro: usize, papel: Papel, espera: f32, lugar: i32, m: &Mundo) {
+        let porta = porta(m, carro);
         let banco = (comprimento(m) + 8 + lugar) as f32;
-        let (de, para) = if sobe { (banco, porta) } else { (porta, banco) };
-        self.andantes.push(Andante { quem, carro, de, para, t: -espera, sobe, chao: self.dist });
+        let (de, para) = match papel {
+            Papel::Desce => (porta, banco),
+            _ => (banco, porta),
+        };
+        self.andantes.push(Andante { quem, carro, de, para, t: -espera, papel, chao: self.dist });
+    }
+
+    /// O trem encostou: cada grupo sai do prédio e vai esperar na porta do vagão que o levará.
+    pub fn receber(&mut self, m: &Mundo) {
+        for (n, (carro, especie, quantos)) in m.previsao().into_iter().enumerate() {
+            let k = self.rng.range(0.0, 9000.0) as i64;
+            let gente = if especie.gente() { 2 + (quantos / 8).min(3) as i64 } else { 1 };
+            for i in 0..gente {
+                let quem = if especie.gente() { Figura::Gente(k + i) } else { Figura::Carga(especie) };
+                let quando = 1.2 + n as f32 * 1.1 + i as f32 * 0.35;
+                self.anda(quem, carro, Papel::Espera(especie), quando, 22 + n as i32 * 7 + i as i32 * 5, m);
+                if let Some(a) = self.andantes.last_mut() {
+                    // Em fila ao lado da porta, sem tapá-la
+                    a.para += if especie.gente() { 6.0 + i as f32 * 7.0 } else { 4.0 };
+                }
+            }
+        }
     }
 
     /// Um grupo ou uma carga comum entre a plataforma e o vagão, um atrás do outro.
     pub fn movimento(&mut self, especie: Especie, carro: usize, sobe: bool, m: &Mundo) {
+        if sobe {
+            // Quem já esperava na porta sobe dali mesmo.
+            let fila = |a: &Andante| a.papel == Papel::Espera(especie) && a.chao == self.dist;
+            let de_quem = |a: &Andante| fila(a) && a.carro == carro;
+            let certo = self.andantes.iter().any(de_quem);
+            let vagao = if certo { Some(carro) } else { self.andantes.iter().find(|a| fila(a)).map(|a| a.carro) };
+            if let Some(v) = vagao {
+                let (dist, porta, mut n) = (self.dist, porta(m, carro), 0.0);
+                for a in &mut self.andantes {
+                    if a.papel == Papel::Espera(especie) && a.chao == dist && a.carro == v {
+                        (a.de, a.para, a.t) = (a.x(), porta, -n * 0.45);
+                        (a.papel, a.carro) = (Papel::Sobe, carro);
+                        n += 1.0;
+                    }
+                }
+                return;
+            }
+        }
+        let papel = if sobe { Papel::Sobe } else { Papel::Desce };
         if especie.gente() {
             let k = self.rng.range(0.0, 9000.0) as i64;
             for i in 0..4 {
                 let quando = 0.4 + i as f32 * 0.55;
-                self.anda(Figura::Gente(k + i), carro, sobe, quando, 20 + i as i32 * 9, m);
+                self.anda(Figura::Gente(k + i), carro, papel, quando, 20 + i as i32 * 9, m);
             }
         } else {
             for i in 0..2 {
-                self.anda(Figura::Carga(especie), carro, sobe, 0.4 + i as f32 * 1.6, 66 - i * 18, m);
+                self.anda(Figura::Carga(especie), carro, papel, 0.4 + i as f32 * 1.6, 66 - i * 18, m);
             }
         }
     }
@@ -584,6 +655,10 @@ impl Cena {
         for (k, (i, dx)) in
             [(m.pos, -m.feito * m.px_km()), (m.proxima(), m.falta_km() * m.px_km())].into_iter().enumerate()
         {
+            // Entre duas linhas só existe a ponta: a de onde se sai ou a de onde se chega.
+            if k == 1 && (m.ligacao.is_some() || m.feito < 0.0) {
+                continue;
+            }
             // A estação é um ponto fixo do mundo, preso ao mesmo chão que a via.
             let fixo = self.marcos.iter().find(|q| q.0 == i).map_or(self.dist + f64::from(dx), |q| q.1);
             let ponto = fixo.round() as i64 + i64::from(plataforma);
@@ -600,15 +675,6 @@ impl Cena {
             });
         }
         self.momento_ao_fundo(&mut alvo, &o, dist);
-        for a in self.andantes.iter().filter(|_| m.parado.is_none()) {
-            let Figura::Quem(quem) = a.quem else { continue };
-            // O trem foi embora; quem desceu ficou na plataforma, acenando.
-            let x = passo(f64::from(cam) + f64::from(a.x()) + a.chao - dist, v.esc);
-            let molde = o.molde();
-            alvo.peca(&molde, x - i64::from(8 * v.esc), v.trilho - 20, 24, 18, |t| {
-                Pessoa::de(quem).mini(t, 8, 17, Pose::Acena, tempo);
-            });
-        }
         let dentro =
             self.tunel.map(|(a, b)| ((a - dist) as i32, (b - dist) as i32)).filter(|(a, b)| *b > 0 && *a < v.w);
         if let Some((a, b)) = self.tunel.filter(|_| self.tunel.is_some_and(|(a, _)| a - dist < f64::from(v.w + 90))) {
@@ -627,6 +693,9 @@ impl Cena {
                 }
             }
         }
+        alvo.cobre(&frente, v.w);
+        self.cais(&mut alvo, v, m, &o, dist, cam, comp);
+        frente.fill(0);
         let mut t2 = Tela::nova(&mut frente, v.w, v.h, *terra, tempo, self.hora);
         {
             let c = &mut t2;
@@ -659,6 +728,52 @@ impl Cena {
         alvo
     }
 
+    /// Na frente do trem: a plataforma onde ele encosta e quem anda por ela, presos ao chão.
+    #[allow(clippy::too_many_arguments)]
+    fn cais(&self, alvo: &mut Fino, v: &Vista, m: &Mundo, o: &Olhar, dist: f64, cam: i32, comp: i32) {
+        for (k, (i, x)) in self.marcos.into_iter().enumerate() {
+            if i >= m.n() || k == 1 && (m.ligacao.is_some() || m.feito < 0.0) {
+                continue;
+            }
+            let ate = x.round() as i64 + i64::from(cam + comp + 8 + PLATAFORMA + 8);
+            let de = ate - i64::from(comp + PLATAFORMA + 16 + 40);
+            let tela = |q: i64| (q - dist as i64) as i32;
+            if tela(ate) < 0 || tela(de) > v.w + 80 {
+                continue;
+            }
+            o.camada(alvo, 200 + k as u32 + 2 * i as u32, dist, 0.1, |t, w| {
+                estacoes::cais(&mut t.realcada(), (de - w) as i32, (ate - w) as i32, v.trilho, m.estacao(i));
+            });
+        }
+        let molde = o.molde().realce();
+        // Vão entre os trilhos do prédio e a plataforma: a travessia é uma descida suave.
+        let piso = |x: f32| {
+            let k = ((x - comp as f32 + 4.0) / 16.0).clamp(0.0, 1.0);
+            v.trilho + 6 - (k * 9.0) as i32
+        };
+        for a in self.andantes.iter().filter(|a| a.t > 0.0) {
+            let x = passo(f64::from(cam) + f64::from(a.x()) + a.chao - dist, v.esc);
+            let y = piso(a.x());
+            let andando = !a.chegou();
+            alvo.peca(&molde, x - i64::from(16 * v.esc), y - 23, 48, 24, |t| match a.quem {
+                Figura::Quem(q) => {
+                    Pessoa::de(q).mini(t, 16, 23, if andando { Pose::Anda } else { Pose::Acena }, o.tempo)
+                }
+                Figura::Gente(k) => {
+                    let pose = match (andando, m.parado.is_some()) {
+                        (true, _) => Pose::Anda,
+                        (_, true) => Pose::Parado,
+                        _ => Pose::Acena,
+                    };
+                    Pessoa::qualquer(k).mini(t, 16, 23, pose, o.tempo + k as f32 * 0.13);
+                }
+                Figura::Carga(e) => {
+                    gente::carrinho(t, 16, 23, e, if andando { o.tempo } else { 0.0 });
+                }
+            });
+        }
+    }
+
     /// O trem e tudo o que está na frente da paisagem.
     #[allow(clippy::too_many_arguments)]
     fn trem(&self, v: &Vista, m: &Mundo, o: &Olhar, dist: f64, cam: i32, comp: i32, tunel: bool) -> Vec<Rgb> {
@@ -681,8 +796,11 @@ impl Cena {
             if x < v.w && x + PASSO > 0 {
                 // Enquanto a carga atravessa a plataforma, o vagão ainda está vazio.
                 let vazio = Carro::novo(carro.tipo);
-                let a_caminho = self.andantes.iter().any(|a| a.sobe && a.carro == i);
+                let a_caminho = self.andantes.iter().any(|a| a.papel == Papel::Sobe && a.carro == i);
                 comboio::vagao(&mut t2, x, v.trilho, i, if a_caminho { &vazio } else { carro }, marcha);
+                if m.parado.is_some() {
+                    comboio::porta_aberta(&mut t2, x, v.trilho, carro.tipo);
+                }
             }
         }
         let cauda = cam - self.comandos.len().min(3) as i32 * PASSO;
@@ -717,22 +835,6 @@ impl Cena {
                             );
                         }
                     }
-                }
-            }
-        }
-        if m.parado.is_some() {
-            for a in self.andantes.iter().filter(|a| a.t > 0.0) {
-                let base = if a.x() > (comp + 4) as f32 { v.trilho - 3 } else { v.trilho + 4 };
-                let x = cam + a.x() as i32;
-                match a.quem {
-                    Figura::Quem(q) => {
-                        let pose = if a.chegou() { Pose::Acena } else { Pose::Anda };
-                        Pessoa::de(q).mini(&mut t2, x, base, pose, o.tempo);
-                    }
-                    Figura::Gente(k) => {
-                        Pessoa::qualquer(k).mini(&mut t2, x, base, Pose::Anda, o.tempo + k as f32 * 0.13)
-                    }
-                    Figura::Carga(e) => gente::carrinho(&mut t2, x, base, e, o.tempo),
                 }
             }
         }
@@ -938,7 +1040,7 @@ impl Cena {
         } else {
             let s = m.falta_s().ceil() as i32;
             let falta = if s >= 60 { format!("{} min", (s + 30) / 60) } else { format!("{s}s") };
-            format!("→ {} {falta}", m.adiante().nome)
+            format!("→ {} {falta}", m.rumo())
         };
         etiqueta(c, 5, 4, &rumo, t.white, t.ink);
         let bolso = format!("{}◆", m.moedas);

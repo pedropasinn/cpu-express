@@ -2,10 +2,11 @@
 use crate::atlas;
 use crate::cena::Vista;
 use crate::comboio;
+use crate::diario;
 use crate::figura::{Figura, Pose};
 use crate::gente;
 use crate::historias::{MAQUINAS, Maquina, PESSOAS, Quem};
-use crate::jogo::{Aba, Jogo, PAINEL_H, PAINEL_W};
+use crate::jogo::{Aba, Face, Jogo, PAINEL_H, PAINEL_W};
 use crate::linha::{self, Estacao, PARANA};
 use crate::mundo::{CRESCE, Dia, Mundo, Projeto};
 use crate::placas;
@@ -101,12 +102,8 @@ pub fn desenhar(j: &mut Jogo, c: &mut Canvas) {
         Aba::Mapa => mapa(j, &mut p),
         Aba::Pessoas => pessoas(j, &mut p),
         Aba::Bilhete => {
-            let dia = j.pagina_cheia();
-            if j.verso || dia.postal.is_none() {
-                let trem: Vec<Carro> = dia.formacao.iter().map(|t| Carro::novo(*t)).collect();
-                bilhete(p.c, 12, 20, &dia, dia.maquina.unwrap_or_default(), &trem);
-            } else {
-                postal(p.c, 12, 20, &dia, j.vista());
+            for (i, (x, y, w, h)) in face(j, p.c, 12, 20).into_iter().enumerate() {
+                p.zona(x, y, w, h, Alvo::Item(0, i));
             }
         }
         Aba::Ramais => ramais(j, &mut p),
@@ -119,12 +116,35 @@ pub fn desenhar(j: &mut Jogo, c: &mut Canvas) {
     j.zonas = p.zonas;
 }
 
+/// A face aberta do diário; do passaporte, volta onde está cada ferrovia.
+pub fn face(j: &mut Jogo, c: &mut Canvas, x: i32, y: i32) -> Vec<(i32, i32, i32, i32)> {
+    let d = j.pagina_cheia();
+    match j.face {
+        Face::Dia => {
+            let lidas = if d.data == j.mundo.dia.data { j.marca } else { usize::MAX };
+            let folha = j.cursor.1;
+            let vista = if d.postal.is_some() { j.vista() } else { None };
+            diario::dia(c, x, y, &d, vista, lidas, folha);
+        }
+        Face::Postal => postal(c, x, y, &d, j.vista()),
+        Face::Numeros => {
+            let trem: Vec<Carro> = d.formacao.iter().map(|t| Carro::novo(*t)).collect();
+            bilhete(c, x, y, &d, d.maquina.unwrap_or_default(), &trem);
+        }
+        Face::Passaporte => return diario::passaporte(c, x, y, &j.mundo, j.cursor.1),
+    }
+    Vec::new()
+}
+
 fn abas(j: &Jogo, p: &mut Pincel) {
     let mut x = 6;
     for (i, a) in Aba::TODAS.into_iter().enumerate() {
         let x0 = x;
         x = p.c.text(x, 4, &(i + 1).to_string(), if a == j.aba { p.t.accent } else { p.t.muted });
         x = p.c.text(x + 2, 4, a.nome(), if a == j.aba { p.t.fg } else { p.leve });
+        if a == Aba::Bilhete && j.novidades() > 0 && a != j.aba {
+            p.c.rect(x + 1, 3, 3, 3, p.t.orange);
+        }
         p.zona(x0 - 3, 0, x - x0 + 6, 13, Alvo::Aba(a));
         x += 10;
     }
@@ -149,16 +169,27 @@ fn rodape(j: &Jogo, p: &mut Pincel) {
             }
             Aba::Trem => vec![("Enter", "comprar/engatar", Enter), ("t", "locomotiva", Char('t'))],
             Aba::Mapa if j.atlas.is_some() => {
-                vec![("←→", "região", Right), ("Enter", "viajar por ela", Enter), ("Esc", "voltar", Esc)]
-            }
-            Aba::Mapa => vec![("Enter", "outras linhas", Enter)],
-            Aba::Bilhete => {
+                let viagem = if j.mundo.seguir { "ficar na linha" } else { "seguir viagem" };
                 vec![
-                    ("←", "anterior", Left),
-                    ("→", "seguinte", Right),
-                    ("Enter", "virar", Enter),
-                    ("s", "salvar", Char('s')),
+                    ("←→", "região", Right),
+                    ("Enter", "ir já", Enter),
+                    ("r", "pôr no roteiro", Char('r')),
+                    ("v", viagem, Char('v')),
+                    ("Esc", "voltar", Esc),
                 ]
+            }
+            Aba::Mapa => vec![
+                ("Enter", "outras linhas", Enter),
+                ("v", if j.mundo.seguir { "ficar na linha" } else { "seguir viagem" }, Char('v')),
+            ],
+            Aba::Bilhete => {
+                let (a, b) = if j.face == Face::Passaporte { ("ferrovia", "") } else { ("dia anterior", "seguinte") };
+                let mut v = vec![("←", a, Left), ("→", b, Right)];
+                if j.face == Face::Dia && diario::folhas(j.pagina()) > 1 {
+                    v.push(("↓", "carimbos", Key::Down));
+                }
+                v.extend([("Enter", j.face.seguinte().nome(), Enter), ("s", "salvar", Char('s'))]);
+                v
             }
             _ => Vec::new(),
         };
@@ -167,7 +198,9 @@ fn rodape(j: &Jogo, p: &mut Pincel) {
             v.extend([("a", "apito", Char('a')), ("n", faixa, Char('n'))]);
         }
         if j.aba == Aba::Mapa && j.atlas.is_some() {
-            v.truncate(3);
+            v.truncate(5);
+        } else if j.aba == Aba::Bilhete {
+            v.push(("Esc", "fechar", Esc));
         } else {
             v.extend([
                 ("p", "pausa", Char('p')),
@@ -205,7 +238,12 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
         Some(s) if !m.ha_embarque() => format!("sai em {}s", s.ceil() as i32),
         _ => "à sua espera".to_string(),
     };
-    p.c.text_right(PAINEL_W - 8, CORPO + 7, &format!("rumo a {}, {resta}", m.adiante().nome), p.leve);
+    p.c.text_right(
+        PAINEL_W - 8,
+        CORPO + 7,
+        &format!("rumo a {}, {resta}", m.segue().map_or(m.adiante().nome, |l| l.nome)),
+        p.leve,
+    );
 
     // Parede da estação, com rodapé de madeira, e o piso de pedra
     let topo = CORPO + 20;
@@ -252,7 +290,8 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
         }
     }
     if n == 0 {
-        p.c.text_center(livre / 2, PISO - 34, "Todos a bordo.", p.t.ink);
+        let s = m.segue().map_or("Todos a bordo.".into(), |l| format!("Fim da linha. A seguir: {}.", l.nome));
+        p.c.text_center(livre / 2, PISO - 34, &s, p.t.ink);
     }
 
     let nova = !m.lembrancas.contains(&(m.pos as u8));
@@ -314,8 +353,13 @@ fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
                 p.c.text(x, y + 2 * LINE_H, s, cor);
             }
             _ => {
-                let s = format!("Tocar o sino e partir para {}.", m.adiante().nome);
+                let outra = m.segue();
+                let s = format!("Tocar o sino e partir para {}.", outra.map_or(m.adiante().nome, |l| l.nome));
                 p.c.text(x, y, &s, p.t.fg);
+                if let Some(l) = outra {
+                    p.c.paragraph(x, y + LINE_H, w, l.rota, p.leve);
+                    return;
+                }
                 let km = format!("São {:.0} km, uns {:.0} minutos.", m.trecho_km(), (m.falta_s() / 60.0).max(1.0));
                 p.c.text(x, y + LINE_H, &km, p.leve);
             }
@@ -382,7 +426,7 @@ fn tempo_de(s: f32) -> String {
 
 fn a_bordo(j: &Jogo, p: &mut Pincel) {
     let m = &j.mundo;
-    p.c.text(8, CORPO + 5, &format!("Rumo a {}", m.adiante().nome), p.t.fg);
+    p.c.text(8, CORPO + 5, &format!("Rumo a {}", m.rumo()), p.t.fg);
     p.c.text_right(COL - 6, CORPO + 5, &tempo_de(m.falta_s()), p.leve);
     let cur = j.cursor.1.min(m.trem.len() - 1);
     // Da locomotiva para a cauda, como se lê o trem andando.
@@ -514,7 +558,7 @@ fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
     let v = atlas::da_regiao(r);
     let cur = j.cursor.1.min(v.len().saturating_sub(1));
     let trem = (m.l().regiao == r).then(|| {
-        let (a, b, k) = (m.aqui(), m.adiante(), m.feito / m.trecho_km());
+        let (a, b, k) = (m.aqui(), m.adiante(), (m.feito / m.trecho_km()).clamp(0.0, 1.0));
         (a.lon + (b.lon - a.lon) * k, a.lat + (b.lat - a.lat) * k)
     });
     let alto = PE - 14;
@@ -551,6 +595,11 @@ fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
             p.leve
         };
         p.c.text(X, y, l.nome, cor);
+        if let Some(k) = m.roteiro.iter().position(|r| r == l.id) {
+            p.c.text_right(PAINEL_W - 9, y, &(k + 1).to_string(), p.t.orange);
+        } else if m.voltas_em(l.id) > 0 {
+            p.c.text_right(PAINEL_W - 9, y, "✓", p.leve);
+        }
         p.zona(X - 3, y - 2, PAINEL_W - X + 1, passo, Alvo::Item(0, i));
     }
     if v.len() > cabem {
@@ -565,6 +614,11 @@ fn linhas(j: &Jogo, p: &mut Pincel, regiao: usize) {
     y += p.c.paragraph(X, y + 1, w, l.rota, p.t.fg) * LINE_H + 3;
     p.c.paragraph(X, y + 1, w, l.nota, p.leve);
     // Números no canto do mapa, onde sempre há mar ou vizinho
+    let depois = m.linha_seguinte().filter(|_| m.seguir).map(|l| format!("a seguir: {}", l.nome));
+    if let Some(s) = depois {
+        p.c.rect(4, PE - 39, width(&s) + 10, 11, p.t.bg);
+        p.c.text(9, PE - 36, &s, p.t.orange);
+    }
     p.c.rect(4, PE - 28, 124, 24, p.t.bg);
     p.c.text(9, PE - 24, &format!("{:.0} km, {} paradas", l.km(), l.n()), p.t.fg);
     p.c.text(9, PE - 14, &format!("{} de {} lembranças", m.estante(l.id), l.n()), p.leve);
@@ -626,7 +680,7 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
             c.disc(xs(i), ys(i), r, n.ink);
             c.disc(xs(i), ys(i), r - 1, if i == cur { n.yellow } else { n.white });
         }
-        let k = m.feito / m.trecho_km();
+        let k = (m.feito / m.trecho_km()).clamp(0.0, 1.0);
         let tx = xs(m.pos) as f32 + (xs(m.proxima()) - xs(m.pos)) as f32 * k;
         let ty = altura(tx as i32) as i32;
         c.rect(tx as i32 - 7, ty - 11, 15, 9, n.ink);
@@ -974,7 +1028,7 @@ pub fn bilhete(c: &mut Canvas, x: i32, y: i32, d: &Dia, maq: Maquina, trem: &[Ca
     });
 }
 
-fn data_extenso(d: &str) -> String {
+pub fn data_extenso(d: &str) -> String {
     const MES: [&str; 12] = [
         "janeiro",
         "fevereiro",

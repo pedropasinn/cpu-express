@@ -52,6 +52,7 @@ fn a_posicao_muda_a_nota() {
 #[test]
 fn sozinho_o_trem_vai_e_volta_e_rende() {
     let mut m = Mundo::novo(9);
+    m.seguir = false;
     let antes = m.moedas;
     // A linha inteira, ida e volta, com as paradas: perto de uma hora e meia.
     let ev = rodar(&mut m, 5700.0, 0.15);
@@ -98,6 +99,7 @@ fn com_o_painel_aberto_o_trem_espera_a_decisao() {
 fn todas_as_historias_chegam_ao_fim() {
     let mut m = Mundo::novo(6);
     m.vagas = 6;
+    m.seguir = false;
     for _ in 0..400 {
         if m.capitulos.iter().all(|c| *c == 4) {
             break;
@@ -231,7 +233,7 @@ fn teclas_ao_acaso_nunca_quebram() {
     let mut c = Canvas::new(480, 270);
     let mut f = Canvas::new(700, 52);
     let teclas: Vec<Key> =
-        "123456hjklHLt ".chars().map(Key::Char).chain([Key::Enter, Key::Enter, Key::Tab, Key::Up]).collect();
+        "123456hjklHLtrv ".chars().map(Key::Char).chain([Key::Enter, Key::Enter, Key::Tab, Key::Up]).collect();
     for k in 0..2500 {
         assert_eq!(j.tecla(r.pick(&teclas).unwrap()), Ask::Nothing);
         j.avancar(0.25);
@@ -358,13 +360,33 @@ fn sem_o_vagao_a_reserva_continua_de_pe() {
 fn save_de_antes_das_paradas_novas_carrega() {
     let mut v = serde_json::to_value(Mundo::novo(3)).unwrap();
     let o = v.as_object_mut().unwrap();
-    for campo in ["linha", "guardadas", "som_faixa", "reservas", "lembrancas", "conversas"] {
+    for campo in [
+        "linha",
+        "guardadas",
+        "som_faixa",
+        "reservas",
+        "lembrancas",
+        "conversas",
+        "seguir",
+        "roteiro",
+        "ligacao",
+        "origem",
+        "voltas",
+        "carimbos",
+        "etapas",
+        "lidas",
+    ] {
         assert!(o.remove(campo).is_some());
     }
-    for campo in ["vistos", "postal", "formacao", "maquina"] {
+    for campo in ["vistos", "postal", "formacao", "maquina", "paradas", "notas"] {
         assert!(o["dia"].as_object_mut().unwrap().remove(campo).is_some());
     }
-    let m: Mundo = serde_json::from_value(v).unwrap();
+    let mut m: Mundo = serde_json::from_value(v).unwrap();
+    m.vilas = vec![1; N];
+    m.vilas[3] = 0;
+    assert!(m.carimbos.is_empty(), "nenhum carimbo inventado");
+    m.recuperar();
+    assert_eq!((m.carimbos.len(), m.voltas), (N - 1, 1), "as entregas antigas contam como paradas");
     assert!(m.valido() && m.reservas.is_empty() && !m.som_faixa);
 }
 
@@ -441,6 +463,7 @@ fn todas_as_linhas_rodam() {
                 assert!(l.estacoes.windows(2).all(|w| w[0].km < w[1].km), "{}", l.id);
                 let mut m = Mundo::novo(4);
                 m.hoje("2026-12-22");
+                m.seguir = false;
                 assert!(m.mudar_de_linha(l.id) || l.id == PARANA);
                 let ev = rodar(&mut m, 5200.0, 0.15);
                 let n = ev.iter().filter(|e| **e == Evento::Chegou).count();
@@ -504,4 +527,115 @@ fn neva_so_no_inverno_do_norte() {
     for l in linha::linhas().iter().filter(|l| l.regiao == linha::Regiao::Brasil) {
         assert!((1..=12).all(|m| !quando(l.id, m)), "{}", l.id);
     }
+}
+
+/// Sozinho, o trem percorre uma linha depois da outra, sem repetir e sem deixar carga pelo caminho.
+#[test]
+fn a_grande_viagem_segue_de_linha_em_linha() {
+    let mut m = Mundo::novo(9);
+    m.hoje("2026-12-22");
+    let mut vistas = vec![m.linha.clone()];
+    let mut regioes = std::collections::BTreeSet::from([m.l().regiao as usize]);
+    for _ in 0..(8.0 * 3600.0 / DT) as usize {
+        m.passo(DT, 0.15, false);
+        for e in std::mem::take(&mut m.eventos) {
+            if e == Evento::Seguiu {
+                assert!(m.trem.iter().all(|c| c.lote.is_none()), "ninguém é levado para longe do destino");
+            }
+            if e == Evento::Baldeou {
+                assert!(m.valido() && m.feito < 0.0 && m.proxima() == m.pos);
+                assert!(m.pos == 0 || m.pos == m.n() - 1);
+                vistas.push(m.linha.clone());
+                regioes.insert(m.l().regiao as usize);
+                // O jogo pode fechar dentro do túnel
+                m = serde_json::from_str(&serde_json::to_string(&m).unwrap()).unwrap();
+            }
+        }
+    }
+    let n = vistas.len();
+    assert!(n >= 8, "{vistas:?}");
+    vistas.sort_unstable();
+    vistas.dedup();
+    assert_eq!(vistas.len(), n, "nenhuma linha se repete antes das outras");
+    assert_eq!(regioes.len(), 3, "o condutor muda de ares");
+    assert!(m.valido() && m.voltas_em(PARANA) == 1 && m.carimbos_em(PARANA) == N);
+    assert!(m.dia.paradas.len() > 80 && m.dia.notas.len() > 10);
+}
+
+/// Quem tem reserva prende o trem à linha; tirada a reserva, ele segue pelo roteiro pedido.
+#[test]
+fn a_viagem_respeita_reservas_e_roteiro() {
+    let mut m = Mundo::novo(9);
+    m.pos = N - 1;
+    m.desce = false;
+    m.parado = Some(30.0);
+    assert!(m.pedir_linha("glacier-express") && m.pedir_linha("bergen") && !m.pedir_linha(PARANA));
+    assert!(m.pedir_linha("glacier-express"), "pedir de novo tira do roteiro");
+    assert_eq!(m.roteiro, ["bergen"]);
+    assert_eq!(m.segue().unwrap().id, "bergen");
+    assert!(m.reservar(Quem::Lia));
+    assert!(m.segue().is_none() && !m.ofertas.is_empty(), "com reserva, volta pela mesma linha");
+    assert!(m.reservar(Quem::Lia));
+    assert_eq!(m.segue().unwrap().id, "bergen");
+    m.alternar_viagem();
+    assert!(m.segue().is_none());
+    m.alternar_viagem();
+    m.partir();
+    assert_eq!(m.eventos.last(), Some(&Evento::Seguiu));
+    while m.linha == PARANA {
+        m.passo(DT, 0.1, false);
+    }
+    assert!(m.linha == "bergen" && m.roteiro.is_empty() && m.valido());
+}
+
+/// Entre duas linhas, a faixa inteira está dentro do túnel no instante da troca.
+#[test]
+fn a_troca_de_linha_acontece_no_escuro() {
+    for (largura, trem_de) in [(1280, 6), (1920, 7), (683, 3)] {
+        let mut j = Jogo::novo(None, 4);
+        j.mundo.hoje("2026-12-22");
+        j.mundo.largura = largura as f32;
+        j.mundo.trem = (0..trem_de).map(|i| Carro::novo(FICHAS[i % 8].tipo)).collect();
+        j.mundo.vagas = 7;
+        j.mundo.pos = N - 1;
+        j.mundo.desce = false;
+        j.mundo.parado = Some(0.1);
+        j.cena.hora = 12.0;
+        j.cena.assentar(&j.mundo);
+        let mut antes = String::new();
+        for _ in 0..6000 {
+            antes.clone_from(&j.mundo.linha);
+            j.avancar(1.0 / 60.0);
+            if j.mundo.linha != antes {
+                break;
+            }
+        }
+        assert_ne!(j.mundo.linha, antes);
+        let f = j.faixa_fina(largura, 38, 1);
+        // Ao meio-dia, no alto da faixa, só a parede do túnel é escura. Entre um lampião e outro há 60 colunas.
+        for x in [0, largura / 2, largura - 70] {
+            let soma = |x: i32| f.px[x as usize].to_be_bytes()[1..].iter().map(|b| u32::from(*b)).sum::<u32>();
+            let escura = (x..x + 70).map(soma).min().unwrap();
+            assert!(escura < 150, "largura {largura}, coluna {x}: {escura}");
+        }
+    }
+}
+
+/// Diário, postal, números e passaporte, com qualquer sequência de teclas.
+#[test]
+fn o_diario_se_desenha_em_todas_as_faces() {
+    let mut j = Jogo::novo(None, 3);
+    j.mundo.dia = Dia::novo("2026-12-22");
+    for _ in 0..4000 {
+        j.avancar(0.25);
+    }
+    j.abrir(true);
+    let mut c = Canvas::new(480, 270);
+    j.tecla(Key::Char('5'));
+    for k in 0..60 {
+        j.desenhar_painel(&mut c);
+        j.tecla([Key::Enter, Key::Down, Key::Right, Key::Left, Key::Up, Key::Down, Key::Down][k % 7]);
+    }
+    assert_eq!(j.novidades(), 0, "abrir o diário lê as notas");
+    assert!(j.mundo.valido());
 }

@@ -4,6 +4,7 @@ pub mod atlas;
 pub mod camadas;
 pub mod cena;
 pub mod comboio;
+pub mod diario;
 pub mod disco;
 pub mod estacoes;
 pub mod figura;
