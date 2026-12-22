@@ -33,3 +33,11 @@ RC2: a faixa usa uma janela independente no retangulo da barra, na mesma altura 
 - Checkpoint v4 inclui jornada, serviço, despacho, devolução, linha e versão do catálogo (migra v1 a v3 com backup); o aplicativo restaura com load_profile e grava com save_checkpoint, que mantêm a cópia de recuperação `.previous.json`; `save` fica para exportação. O load legado não restaura serviços.
 - Não clonar Config por frame: preferências incluem strings da localização.
 - Os módulos src/app/ dividem jornada, oficina, serviços, excursões e recuperação; manter cada responsabilidade localizada.
+
+## Versão Omarchy
+
+- `omarchy/` é um crate independente (Linux, Wayland, `wlr-layer-shell`), com regras, save e versão próprios. Os contratos acima valem para a versão Windows; não compartilhe estado entre as duas.
+- `omarchy/src/art/` é o acervo original portado de `src/rendering`. Melhore-o sem trocar a direção de arte. O tema do Omarchy colore só a interface do painel (`ui.rs`), nunca o mundo.
+- `battle` e `run` são determinísticos por semente e não dependem de tela. Depois de mexer em números, rode `cargo run --release --example balance`.
+- Gates, dentro de `omarchy/`: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` e, para `install.sh`, `shellcheck -S warning`.
+- Teste em sway headless não equivale a execução no Hyprland; registre qual dos dois foi usado.

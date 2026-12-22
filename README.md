@@ -2,6 +2,8 @@
 
 Jogo ferroviário de desktop para Windows, com faixa na barra de tarefas, janela flutuante e menus independentes.
 
+**Usa Omarchy?** Há uma versão própria, com outro jogo por cima da mesma arte: [CPU Express para Omarchy](omarchy/README.md).
+
 ## Jogar a expansão em pixel art
 
 A versão principal inclui o Circuito Aurora, a linha Curitiba–Paranaguá com 14 paradas, a economia em réis e a coleção de locomotivas, vagões e pinturas. Abra **Viagem → Linhas** para escolher a ferrovia.

@@ -1,0 +1,19 @@
+//! CPU Express para Omarchy: domínio puro (batalha, viagem) separado de tela e Wayland.
+pub mod art;
+pub mod audio;
+pub mod battle;
+pub mod canvas;
+pub mod config;
+pub mod content;
+pub mod game;
+pub mod hypr;
+pub mod ipc;
+pub mod machine;
+pub mod rng;
+pub mod run;
+pub mod save;
+pub mod scene;
+pub mod sprites;
+pub mod theme;
+pub mod ui;
+pub mod wayland;
