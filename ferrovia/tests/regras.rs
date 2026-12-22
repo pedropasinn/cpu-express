@@ -492,3 +492,16 @@ fn o_atlas_leva_a_outra_linha() {
     assert_eq!(j.mundo.linha, linha::linhas()[1].id);
     assert!(j.mundo.valido() && j.atlas.is_none());
 }
+
+#[test]
+fn neva_so_no_inverno_do_norte() {
+    let quando = |id: &str, mes: u8| {
+        let l = linha::achar(id).unwrap();
+        (0..l.n() - 1).any(|t| l.neva(t, mes))
+    };
+    assert!(quando("bergen", 1) && quando("empire-builder", 1));
+    assert!(!quando("bergen", 7) && !quando("sunset", 7));
+    for l in linha::linhas().iter().filter(|l| l.regiao == linha::Regiao::Brasil) {
+        assert!((1..=12).all(|m| !quando(l.id, m)), "{}", l.id);
+    }
+}

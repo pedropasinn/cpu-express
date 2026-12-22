@@ -115,6 +115,7 @@ fn baralho(l: Lugar) -> &'static [Q] {
 fn carta(l: Lugar, b: i64, dia: i64) -> Q {
     let q = sorteio(l, b, dia);
     let q = if l.neve && matches!(q, Q::Flores | Q::Bananal | Q::Campinho) { Q::Pinheiral } else { q };
+    let q = if !l.europa && q == Q::Castelo { Q::Capela } else { q };
     let q = if l.plano && matches!(q, Q::Paredao | Q::Cascata) { Q::Bosque } else { q };
     // Na virada do baralho, um respiro no lugar de duas cartas iguais.
     if q == sorteio(l, b - 1, dia) { Q::Clareira } else { q }
@@ -221,17 +222,24 @@ fn agua(t: &mut Tela, x: i32, y: i32, w: i32, h: i32) {
 
 /// Rocha com estratos, luz de um lado e musgo no topo.
 fn rocha(t: &mut Tela, x: i32, base: i32, w: i32, h: i32, k: i64) {
+    let deserto = t.vista == Vista::Deserto;
+    let topo = match (t.neve, deserto) {
+        (true, _) => (0xf2f6f8, 0xd8e4ec),
+        (_, true) => (0xe0a878, 0xc98a60),
+        _ => (0x7fa45c, 0x568050),
+    };
     for i in 0..w {
         let b = (i.min(w - i) as f32 / (w as f32 * 0.22)).min(1.0);
         let a = (h as f32 * b.sqrt() * (0.62 + 0.38 * onda(i64::from(i), 17, k))) as i32;
         for y in 0..a {
             let bloco = hash(i64::from(i / 7) + k, i64::from((y + i / 5) / 4)) % 5;
             let c = [0x9a9a90, 0x8a8c86, 0xa8a598, 0x7b8280, 0x93938a][bloco as usize];
+            let c = if deserto { mix(c, 0xc87850, 0.6) } else { c };
             let c = if (y + i / 5) % 4 == 0 { mix(c, 0x34444c, 0.35) } else { c };
             t.p(x + i, base - a + y, if i * 3 > w * 2 { mix(c, 0x2c4048, 0.28) } else { c });
         }
         let musgo = 1 + (hash(i64::from(i / 2), k) % 4) as i32;
-        t.r(x + i, base - a, 1, musgo.min(a), if i % 3 == 0 { 0x7fa45c } else { 0x568050 });
+        t.r(x + i, base - a, 1, musgo.min(a), if i % 3 == 0 { topo.0 } else { topo.1 });
     }
 }
 

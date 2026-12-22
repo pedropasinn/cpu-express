@@ -10,7 +10,7 @@
 
 </div>
 
-O trem percorre ferrovias reais do Brasil numa faixa de 76 pixels, enquanto você trabalha: a descida da Serra do Mar, o Pantanal, o sertão, a Amazônia. O sol da paisagem é o da sua janela. Se quiser jogar, clique nele; se não quiser, o condutor cuida da carga e a viagem segue.
+O trem percorre ferrovias reais do Brasil, da Europa e dos Estados Unidos numa faixa de 76 pixels, enquanto você trabalha: a descida da Serra do Mar, o Pantanal, os Alpes, o deserto do Arizona. O sol da paisagem é o da sua janela. Se quiser jogar, clique nele; se não quiser, o condutor cuida da carga e a viagem segue.
 
 Não há combate, energia para recarregar nem nada para perder.
 
@@ -35,7 +35,7 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 
 ![A plataforma de Curitiba no painel](ferrovia/assets/plataforma.png)
 
-- **Ferrovias.** São 16, com 165 paradas. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado.
+- **Ferrovias.** São 34, com 364 paradas: 16 no Brasil, 10 na Europa e 8 nos Estados Unidos. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado. No norte, neva no inverno.
 - **Paradas.** Cada uma tem placa, prédio, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
 - **Trem.** A posição de cada vagão conta. O correio quer a locomotiva, o tanque quer a cauda, o dormitório quer distância do barulho.
 - **Pessoas.** Cinco personagens, com quatro viagens cada, na linha de Curitiba a Paranaguá. Reserve um lugar e o condutor embarca a pessoa quando passar por ela. No fim da história, ela deixa uma locomotiva.

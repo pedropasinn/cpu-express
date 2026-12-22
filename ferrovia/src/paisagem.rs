@@ -18,6 +18,10 @@ pub struct Lugar {
     pub neve: bool,
     /// Terra baixa: o mesmo rio, sem montanhas em volta.
     pub plano: bool,
+    /// Castelo na colina, só na Europa.
+    pub europa: bool,
+    /// Longe demais dos trópicos para haver palmeira na praia.
+    pub frio: bool,
     pub nivel: u8,
     pub clima: Weather,
     /// Sorteio do dia: 0 comum, 1 florada, 2 dourado, 3 verde e úmido.
@@ -637,11 +641,11 @@ pub struct Tela<'a> {
     longe: f32,
     pub t: f32,
     flora: Flora,
-    neve: bool,
+    pub(crate) neve: bool,
     /// Lugar quente o bastante para palmeiras.
     palma: bool,
     outono: bool,
-    vista: Vista,
+    pub(crate) vista: Vista,
 }
 
 impl<'a> Tela<'a> {
@@ -670,8 +674,9 @@ impl<'a> Tela<'a> {
         self.vista = l.vista;
         self.outono = outonal(l);
         self.neve = l.neve;
-        self.palma = l.flora != Flora::Temperada
-            || matches!(l.vista, Vista::Mediterraneo | Vista::Pacifico | Vista::Pantano | Vista::Deserto);
+        self.palma = !l.frio
+            && (l.flora != Flora::Temperada
+                || matches!(l.vista, Vista::Mediterraneo | Vista::Pacifico | Vista::Pantano | Vista::Deserto));
         self
     }
     /// A mesma luz, em outro quadro.
@@ -2005,6 +2010,7 @@ pub(crate) fn item(t: &mut Tela, item: Item, x: i32, base: i32, h: i32, k: u64, 
                 t.araucaria(x, base, h, k);
                 t.araucaria(x + 13, base + 1, h * 3 / 4, k >> 2);
             }
+            Ipe | Quaresmeira if t.neve => t.araucaria(x, base, h, k),
             Ipe => t.arvore(x, base, h * 3 / 4, if k & 3 == 0 { 0xd98fb0 } else { 0xe5bd4e }, k),
             Quaresmeira => t.arvore(x, base, h * 3 / 4, 0xa877b4, k),
             Arvore => t.arvore(x, base, h, folha, k),

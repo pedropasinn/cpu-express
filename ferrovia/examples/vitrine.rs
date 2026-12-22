@@ -65,7 +65,12 @@ fn main() {
     // Uma placa de cada ferrovia, em duas colunas
     let mut c = Canvas::new(284, 7 * 28 + 8);
     c.rect(0, 0, 284, 7 * 28 + 8, 0x14211f);
-    for (i, l) in ferrovia::linha::linhas().iter().take(14).enumerate() {
+    for (i, l) in ferrovia::linha::linhas()
+        .iter()
+        .step_by(5)
+        .chain(ferrovia::linha::linhas().iter().skip(3).step_by(5))
+        .enumerate()
+    {
         placas::no_papel(&mut c, 14 + (i as i32 / 7) * 140, 12 + (i as i32 % 7) * 28, &l.estacoes[l.n() / 2]);
     }
     png(&dir.join("placas.png"), &c, 3).unwrap();

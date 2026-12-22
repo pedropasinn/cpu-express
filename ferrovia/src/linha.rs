@@ -131,6 +131,8 @@ const DADOS: &[&str] = &[
     include_str!("../dados/parana.txt"),
     include_str!("../dados/brasil-1.txt"),
     include_str!("../dados/brasil-2.txt"),
+    include_str!("../dados/europa.txt"),
+    include_str!("../dados/eua.txt"),
 ];
 
 pub fn linhas() -> &'static [Linha] {
