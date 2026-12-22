@@ -1,0 +1,22 @@
+//! CPU Express, edição ferrovia: regras puras (`mundo`, `trem`) separadas de tela e Wayland.
+pub mod ambiente;
+pub mod camadas;
+pub mod cena;
+pub mod comboio;
+pub mod disco;
+pub mod estacoes;
+pub mod gente;
+pub mod historias;
+pub mod ipc;
+pub mod jogo;
+pub mod linha;
+pub mod momentos;
+pub mod mundo;
+pub mod paisagem;
+pub mod paradas;
+pub mod placas;
+pub mod quadros;
+pub mod sistema;
+pub mod trem;
+pub mod ui;
+pub mod wayland;

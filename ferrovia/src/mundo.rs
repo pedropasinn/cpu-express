@@ -1,0 +1,824 @@
+//! A viagem inteira, sem tela nem relógio próprio: recebe tempo e carga da máquina.
+use crate::historias::{Maquina, PESSOAS, Pedido, Quem};
+use crate::linha::{ESTACOES, N, Zona, km_entre};
+use crate::momentos::Momento;
+use crate::trem::{Carro, Especie, Lote, Tipo, fator, nota};
+use cpu_express::rng::Rng;
+use serde::{Deserialize, Serialize};
+
+/// Pixels do cenário por quilômetro: a 60 px/s, cerca de 17 s por km e meia hora por sentido.
+pub const PX_KM: f32 = 1000.0;
+pub const PARADA: f32 = 40.0;
+/// Quando faltam estes segundos, o condutor começa a embarcar a carga comum.
+const EMBARQUE: f32 = 22.0;
+pub const VAGAS_MAX: usize = 7;
+const FREIO: f32 = 26.0;
+/// Entregas para virar vila, cidade e cidade grande.
+pub const CRESCE: [u32; 3] = [3, 8, 16];
+/// A viagem é longa: cada frete vale por ela.
+const FRETE: f32 = 2.2;
+const PAGOS_POR_DIA: u32 = 12;
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Evento {
+    Chegou,
+    Partiu,
+    Entrega {
+        carro: usize,
+        moedas: u32,
+        especie: Especie,
+    },
+    Carregou {
+        carro: usize,
+        especie: Especie,
+    },
+    Historia {
+        quem: Quem,
+        capitulo: usize,
+        carro: usize,
+    },
+    /// Quem tinha reserva subiu; o condutor ajeitou o trem se foi preciso.
+    Embarcou {
+        quem: Quem,
+        carro: usize,
+    },
+    /// Tinha reserva, mas não houve como: fica para a próxima passagem.
+    Ficou(Quem),
+    Presente(Maquina),
+    Cresceu {
+        estacao: usize,
+        nivel: u8,
+    },
+    Trilho {
+        projeto: String,
+        commits: u32,
+    },
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Dia {
+    pub data: String,
+    pub km: f32,
+    pub entregas: u32,
+    pub pessoas: u32,
+    pub moedas: u32,
+    pub comandos: u32,
+    pub falhas: u32,
+    pub commits: u32,
+    pub historias: Vec<(Quem, u8)>,
+    /// Soma e contagem da CPU a cada quarto de hora: o relevo do bilhete.
+    pub cpu: Vec<(f32, u32)>,
+    pub vistos: Vec<Momento>,
+    pub postal: Option<Postal>,
+    /// O trem como estava quando o dia virou.
+    pub formacao: Vec<Tipo>,
+    pub maquina: Option<Maquina>,
+}
+
+/// A melhor vista do dia. A imagem fica ao lado do save.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Postal {
+    pub nota: i32,
+    pub hora: f32,
+    pub legenda: String,
+}
+
+impl Dia {
+    pub fn novo(data: &str) -> Self {
+        Self { data: data.into(), cpu: vec![(0.0, 0); 96], ..Self::default() }
+    }
+    /// CPU média do quarto de hora, se o jogo estava aberto.
+    pub fn altura(&self, q: usize) -> Option<f32> {
+        self.cpu.get(q).filter(|c| c.1 > 0).map(|c| c.0 / c.1 as f32)
+    }
+    pub fn pico(&self) -> Option<(usize, f32)> {
+        (0..96).filter_map(|q| Some((q, self.altura(q)?))).max_by(|a, b| a.1.total_cmp(&b.1))
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Projeto {
+    pub caminho: String,
+    pub nome: String,
+    pub commits: u32,
+    pub versoes: u32,
+    /// (semana desde 1970, commits).
+    pub semanas: Vec<(u32, u32)>,
+    /// Falso até a primeira leitura: histórico antigo vira mapa, não prêmio.
+    pub lido: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Mundo {
+    pub pos: usize,
+    pub desce: bool,
+    /// Quilômetros já feitos no trecho atual.
+    pub feito: f32,
+    pub parado: Option<f32>,
+    pub trem: Vec<Carro>,
+    pub patio: Vec<Tipo>,
+    pub vagas: usize,
+    pub moedas: u32,
+    pub maquina: Maquina,
+    pub maquinas: Vec<Maquina>,
+    pub vilas: Vec<u32>,
+    pub ofertas: Vec<Lote>,
+    pub capitulos: Vec<u8>,
+    pub km: f32,
+    pub dia: Dia,
+    pub album: Vec<Dia>,
+    pub projetos: Vec<Projeto>,
+    pub mudo: bool,
+    /// Som ambiente também com o painel fechado.
+    pub som_faixa: bool,
+    /// Pessoas que o condutor embarca sozinho na próxima passagem.
+    pub reservas: Vec<Quem>,
+    /// Estações cuja lembrança já está na estante.
+    pub lembrancas: Vec<u8>,
+    /// Conversas já tidas, para o morador não se repetir.
+    pub conversas: u32,
+    pub media: f32,
+    rng: Rng,
+    #[serde(skip)]
+    pub vel: f32,
+    #[serde(skip)]
+    pub eventos: Vec<Evento>,
+}
+
+impl Default for Mundo {
+    fn default() -> Self {
+        Self::novo(1)
+    }
+}
+
+impl Mundo {
+    pub fn novo(seed: u64) -> Self {
+        let mut m = Self {
+            pos: 0,
+            desce: true,
+            feito: 0.0,
+            parado: Some(PARADA * 2.0),
+            trem: [Tipo::Cargueiro, Tipo::Correio, Tipo::Passageiros].map(Carro::novo).to_vec(),
+            patio: Vec::new(),
+            vagas: 4,
+            moedas: 60,
+            maquina: Maquina::Aurora,
+            maquinas: vec![Maquina::Aurora],
+            vilas: vec![0; N],
+            ofertas: Vec::new(),
+            capitulos: vec![0; PESSOAS.len()],
+            km: 0.0,
+            dia: Dia::novo(""),
+            album: Vec::new(),
+            projetos: Vec::new(),
+            mudo: false,
+            som_faixa: false,
+            reservas: Vec::new(),
+            lembrancas: Vec::new(),
+            conversas: 0,
+            media: 0.15,
+            rng: Rng::new(seed),
+            vel: 0.0,
+            eventos: Vec::new(),
+        };
+        m.anunciar();
+        m
+    }
+
+    /// Um save editado à mão não pode derrubar o jogo.
+    pub fn valido(&self) -> bool {
+        let lote_ok = |l: &Lote| l.destino < N && l.km > 0.0 && l.base.is_finite() && l.ganho.is_finite();
+        self.pos < N
+            && (self.pos + 1 < N || !self.desce)
+            && (self.pos > 0 || self.desce)
+            && self.vilas.len() == N
+            && self.capitulos.len() == PESSOAS.len()
+            && !self.trem.is_empty()
+            && self.vagas <= VAGAS_MAX
+            && self.trem.len() <= self.vagas
+            && self.dia.cpu.len() == 96
+            && self.feito.is_finite()
+            && self.trem.iter().filter_map(|c| c.lote.as_ref()).all(lote_ok)
+            && self.ofertas.iter().all(lote_ok)
+            && self.reservas.len() <= PESSOAS.len()
+    }
+
+    pub fn proxima(&self) -> usize {
+        if self.desce { self.pos + 1 } else { self.pos - 1 }
+    }
+    pub fn trecho(&self) -> usize {
+        self.pos.min(self.proxima())
+    }
+    pub fn trecho_km(&self) -> f32 {
+        km_entre(self.pos, self.proxima())
+    }
+    pub fn serra(&self) -> bool {
+        ESTACOES[self.proxima()].zona == Zona::Serra || ESTACOES[self.pos].zona == Zona::Serra
+    }
+    pub fn falta_km(&self) -> f32 {
+        (self.trecho_km() - self.feito).max(0.0)
+    }
+    /// Segundos até a próxima parada no ritmo de repouso.
+    pub fn falta_s(&self) -> f32 {
+        self.falta_km() * PX_KM / (60.0 * self.ritmo())
+    }
+    /// O relevo dá o andamento: a subida pesa, o viaduto pede para olhar, o litoral solta.
+    pub fn ritmo(&self) -> f32 {
+        ritmo(self.trecho(), self.desce)
+    }
+    /// Quanto a máquina sofre, de 0 a 1.
+    pub fn esforco(&self) -> f32 {
+        if !self.desce && (3..=8).contains(&self.trecho()) && self.parado.is_none() { 1.0 } else { 0.0 }
+    }
+    pub fn nivel(&self, i: usize) -> u8 {
+        CRESCE.iter().filter(|n| self.vilas[i] >= **n).count() as u8
+    }
+
+    /// Velocidade de cruzeiro. A CPU conta em relação ao seu próprio costume: um pico
+    /// apressa o trem, mas deixar a máquina no máximo o dia todo não rende nada.
+    pub fn cruzeiro(&self, cpu: f32) -> f32 {
+        60.0 * self.ritmo() * (1.0 + 0.8 * (cpu - self.media).clamp(-0.25, 0.6))
+    }
+
+    /// `segura`: alguém está com o painel aberto decidindo o embarque.
+    pub fn passo(&mut self, dt: f32, cpu: f32, segura: bool) {
+        self.media += (cpu - self.media) * (dt / 600.0).min(1.0);
+        if let Some(t) = self.parado {
+            self.vel = 0.0;
+            if segura && self.ha_embarque() {
+                return;
+            }
+            if t - dt <= 0.0 {
+                self.condutor();
+                self.partir();
+            } else {
+                self.parado = Some(t - dt);
+                if !segura && t > EMBARQUE && t - dt <= EMBARQUE {
+                    self.condutor();
+                }
+            }
+            return;
+        }
+        let px = self.falta_km() * PX_KM;
+        let alvo = self.cruzeiro(cpu).min((2.0 * FREIO * px).sqrt().max(5.0));
+        self.vel += (alvo - self.vel) * (dt * if alvo < self.vel { 6.0 } else { 0.8 }).min(1.0);
+        let dkm = (self.vel * dt / PX_KM).min(self.falta_km());
+        self.feito += dkm;
+        self.km += dkm;
+        self.dia.km += dkm;
+        let serra = self.serra();
+        for i in 0..self.trem.len() {
+            if self.trem[i].lote.is_some() {
+                let f = fator(nota(&self.trem, i, serra).0);
+                if let Some(l) = &mut self.trem[i].lote {
+                    l.ganho += l.base * dkm / l.km * f;
+                }
+            }
+        }
+        if self.falta_km() * PX_KM < 0.6 {
+            self.chegar();
+        }
+    }
+
+    fn chegar(&mut self) {
+        self.pos = self.proxima();
+        self.feito = 0.0;
+        self.vel = 0.0;
+        if self.pos == 0 || self.pos == N - 1 {
+            self.desce = self.pos == 0;
+        }
+        self.parado = Some(PARADA);
+        self.eventos.push(Evento::Chegou);
+        for i in 0..self.trem.len() {
+            if self.trem[i].lote.as_ref().is_some_and(|l| l.destino == self.pos)
+                && let Some(l) = self.trem[i].lote.take()
+            {
+                self.entregar(i, l);
+            }
+        }
+        self.anunciar();
+        self.atender(true);
+    }
+
+    fn entregar(&mut self, carro: usize, l: Lote) {
+        let moedas = (l.ganho.round() as u32).max(1);
+        self.ganhar(moedas);
+        self.dia.entregas += 1;
+        if l.especie.gente() {
+            self.dia.pessoas += l.quantos;
+        }
+        self.eventos.push(Evento::Entrega { carro, moedas, especie: l.especie });
+        let antes = self.nivel(self.pos);
+        self.vilas[self.pos] += 1;
+        if self.nivel(self.pos) > antes {
+            self.eventos.push(Evento::Cresceu { estacao: self.pos, nivel: antes + 1 });
+        }
+        if let Some(q) = l.quem {
+            let k = &mut self.capitulos[q as usize];
+            let cap = usize::from(*k);
+            *k = (*k + 1).min(4);
+            self.dia.historias.push((q, cap as u8));
+            self.reservas.retain(|r| *r != q);
+            self.eventos.push(Evento::Historia { quem: q, capitulo: cap, carro });
+            let m = q.pessoa().presente;
+            if self.capitulos[q as usize] == 4 && !self.maquinas.contains(&m) {
+                self.maquinas.push(m);
+                self.eventos.push(Evento::Presente(m));
+            }
+        }
+    }
+
+    fn ganhar(&mut self, n: u32) {
+        self.moedas = self.moedas.saturating_add(n);
+        self.dia.moedas = self.dia.moedas.saturating_add(n);
+    }
+
+    pub fn partir(&mut self) {
+        if self.parado.take().is_some() {
+            self.ofertas.clear();
+            self.eventos.push(Evento::Partiu);
+        }
+    }
+
+    // ---- plataforma -------------------------------------------------------
+
+    fn a_bordo(&self, q: Quem) -> bool {
+        self.trem.iter().any(|c| c.lote.as_ref().is_some_and(|l| l.quem == Some(q)))
+    }
+
+    /// Onde cada pessoa está esperando, com o capítulo da vez.
+    pub fn esperando(&self) -> impl Iterator<Item = (Quem, usize)> + '_ {
+        PESSOAS.iter().filter_map(|p| {
+            let k = usize::from(self.capitulos[p.quem as usize]);
+            (k < 4 && !self.a_bordo(p.quem)).then(|| (p.quem, k))
+        })
+    }
+
+    fn a_frente(&self, i: usize) -> bool {
+        if self.desce { i > self.pos } else { i < self.pos }
+    }
+
+    fn anunciar(&mut self) {
+        self.ofertas.clear();
+        let pessoas: Vec<Lote> = self
+            .esperando()
+            .filter_map(|(q, k)| {
+                let cap = &q.pessoa().capitulos[k];
+                (cap.de == self.pos && self.a_frente(cap.para)).then(|| Lote {
+                    especie: Especie::Gente,
+                    nome: q.pessoa().nome.into(),
+                    quantos: 1,
+                    destino: cap.para,
+                    base: (18.0 + 8.0 * k as f32) * 1.5,
+                    km: km_entre(cap.de, cap.para),
+                    ganho: 0.0,
+                    quem: Some(q),
+                })
+            })
+            .collect();
+        self.ofertas.extend(pessoas);
+        let n = 3 + usize::from(self.nivel(self.pos) >= 1) + usize::from(self.nivel(self.pos) >= 3);
+        let n = n.min(5 - self.ofertas.len().min(2));
+        let mut usados: Vec<&str> = Vec::new();
+        for k in 0..n {
+            // As duas primeiras ofertas sempre servem a algum vagão deste trem.
+            let especie = if k < 2 {
+                let t: Vec<Tipo> = self.trem.iter().map(|c| c.tipo).filter(|t| *t != Tipo::Restaurante).collect();
+                let t = self.rng.pick(&t).unwrap_or(Tipo::Passageiros);
+                self.especie_para(t)
+            } else {
+                self.especie_da_zona()
+            };
+            let nomes: Vec<&'static str> = nomes(especie).iter().copied().filter(|n| !usados.contains(n)).collect();
+            let Some(nome) = self.rng.pick(&nomes) else { continue };
+            usados.push(nome);
+            let adiante: Vec<usize> = (0..N).filter(|i| self.a_frente(*i)).collect();
+            // Viagens curtas são mais comuns que a linha inteira.
+            let mut longe = self.rng.below(adiante.len()).min(self.rng.below(adiante.len()));
+            longe = (longe + 1).min(adiante.len() - 1);
+            let destino = if self.desce { adiante[longe] } else { adiante[adiante.len() - 1 - longe] };
+            let km = km_entre(self.pos, destino);
+            let (fixo, por_km, faixa) = match especie {
+                Especie::Gente => (4.0, 0.22, (6, 24)),
+                Especie::Turistas | Especie::Noturnos => (5.0, 0.22, (6, 16)),
+                Especie::Malote => (5.0, 0.20, (2, 9)),
+                Especie::Caixas => (4.0, 0.22, (8, 20)),
+                Especie::Liquido => (8.0, 0.28, (6, 12)),
+                Especie::Granel => (4.0, 0.22, (10, 30)),
+            };
+            let quantos = faixa.0 + self.rng.below((faixa.1 - faixa.0 + 1) as usize) as u32;
+            self.ofertas.push(Lote {
+                especie,
+                nome: nome.into(),
+                quantos,
+                destino,
+                base: (fixo + por_km * km) * FRETE,
+                km,
+                ganho: 0.0,
+                quem: None,
+            });
+        }
+    }
+
+    fn especie_para(&mut self, t: Tipo) -> Especie {
+        match t {
+            Tipo::Correio => Especie::Malote,
+            Tipo::Cargueiro => Especie::Caixas,
+            Tipo::Tanque => Especie::Liquido,
+            Tipo::Gondola => Especie::Granel,
+            Tipo::Panoramico if self.rng.chance(0.7) => Especie::Turistas,
+            Tipo::Dormitorio if self.rng.chance(0.7) => Especie::Noturnos,
+            _ => Especie::Gente,
+        }
+    }
+
+    fn especie_da_zona(&mut self) -> Especie {
+        use Especie::{Caixas, Gente, Granel, Liquido, Malote, Noturnos, Turistas};
+        let v: &[Especie] = match ESTACOES[self.pos].zona {
+            Zona::Planalto => &[Gente, Noturnos, Malote, Granel, Turistas, Caixas],
+            Zona::Serra => &[Turistas, Turistas, Granel, Gente, Caixas],
+            Zona::Litoral => &[Liquido, Caixas, Gente, Turistas, Malote, Noturnos],
+        };
+        self.rng.pick(v).unwrap_or(Gente)
+    }
+
+    /// Melhor vagão livre para a oferta, com a nota que ela teria ali.
+    pub fn lugar(&self, l: &Lote) -> Option<(usize, i32)> {
+        let serra = self.serra();
+        (0..self.trem.len())
+            .filter(|i| self.trem[*i].lote.is_none() && self.trem[*i].tipo.aceita(l.especie))
+            .filter(|i| match l.quem {
+                Some(q) => {
+                    let k = usize::from(self.capitulos[q as usize]).min(3);
+                    q.pessoa().capitulos[k].pedido.serve(&self.trem, *i)
+                }
+                None => true,
+            })
+            .map(|i| {
+                let mut t = self.trem.clone();
+                t[i].lote = Some(l.clone());
+                (i, nota(&t, i, serra).0)
+            })
+            .max_by_key(|x| x.1)
+    }
+
+    pub fn ha_embarque(&self) -> bool {
+        self.ofertas.iter().any(|l| self.lugar(l).is_some())
+    }
+
+    pub fn embarcar(&mut self, k: usize) -> bool {
+        let Some((i, _)) = self.ofertas.get(k).and_then(|l| self.lugar(l)) else {
+            return false;
+        };
+        let l = self.ofertas.remove(k);
+        self.eventos.push(match l.quem {
+            Some(quem) => Evento::Embarcou { quem, carro: i },
+            None => Evento::Carregou { carro: i, especie: l.especie },
+        });
+        self.trem[i].lote = Some(l);
+        true
+    }
+
+    /// Leva a lembrança desta parada, uma vez só.
+    pub fn lembrar(&mut self) -> bool {
+        let i = self.pos as u8;
+        let nova = self.parado.is_some() && !self.lembrancas.contains(&i);
+        if nova {
+            self.lembrancas.push(i);
+        }
+        nova
+    }
+
+    // ---- reservas ---------------------------------------------------------
+
+    pub fn capitulo(&self, q: Quem) -> Option<&'static crate::historias::Capitulo> {
+        q.pessoa().capitulos.get(usize::from(self.capitulos[q as usize]))
+    }
+
+    pub fn reservado(&self, q: Quem) -> bool {
+        self.reservas.contains(&q)
+    }
+
+    /// Marca ou desmarca. Se a pessoa está na plataforma agora, já sobe.
+    pub fn reservar(&mut self, q: Quem) -> bool {
+        if self.reservado(q) {
+            self.reservas.retain(|r| *r != q);
+            return true;
+        }
+        if self.capitulo(q).is_none() || self.a_bordo(q) {
+            return false;
+        }
+        self.reservas.push(q);
+        self.atender(false);
+        true
+    }
+
+    /// O que o condutor precisaria fazer para levar esta pessoa com o trem de agora, vazio.
+    pub fn falta(&self, q: Quem) -> Option<Tipo> {
+        let cap = self.capitulo(q)?;
+        let vazio: Vec<Carro> = self.trem.iter().map(|c| Carro::novo(c.tipo)).collect();
+        if manobra(&vazio, &self.patio, self.vagas, cap.pedido).is_some() {
+            return None;
+        }
+        Some(match cap.pedido {
+            Pedido::Panoramico => Tipo::Panoramico,
+            Pedido::Dormitorio => Tipo::Dormitorio,
+            Pedido::Restaurante if !self.tem(Tipo::Restaurante) => Tipo::Restaurante,
+            _ => Tipo::Passageiros,
+        })
+    }
+
+    fn tem(&self, t: Tipo) -> bool {
+        self.patio.contains(&t) || self.trem.iter().any(|c| c.tipo == t)
+    }
+
+    /// Segundos até o trem passar na estação da pessoa, no sentido em que ela viaja.
+    pub fn passa_em(&self, q: Quem) -> Option<f32> {
+        let cap = self.capitulo(q)?;
+        let (mut pos, mut desce) = (self.pos, self.desce);
+        let mut s = 0.0;
+        if self.parado.is_some() && pos == cap.de && desce == (cap.para > cap.de) {
+            return Some(0.0);
+        }
+        if let Some(p) = self.parado {
+            s += p;
+        }
+        for k in 0..4 * N {
+            let prox = if desce { pos + 1 } else { pos - 1 };
+            let km = if k == 0 { self.falta_km() } else { km_entre(pos, prox) };
+            s += km * PX_KM / (60.0 * ritmo(pos.min(prox), desce));
+            pos = prox;
+            if pos == 0 || pos == N - 1 {
+                desce = pos == 0;
+            }
+            if pos == cap.de && desce == (cap.para > cap.de) {
+                return Some(s);
+            }
+            s += PARADA;
+        }
+        None
+    }
+
+    /// Embarca quem reservou e está nesta plataforma.
+    fn atender(&mut self, avisa: bool) {
+        if self.parado.is_none() {
+            return;
+        }
+        for q in self.reservas.clone() {
+            let Some(k) = self.ofertas.iter().position(|l| l.quem == Some(q)) else { continue };
+            let Some(cap) = self.capitulo(q) else { continue };
+            match manobra(&self.trem, &self.patio, self.vagas, cap.pedido) {
+                Some((trem, patio, i)) => {
+                    self.trem = trem;
+                    self.patio = patio;
+                    self.trem[i].lote = Some(self.ofertas.remove(k));
+                    self.eventos.push(Evento::Embarcou { quem: q, carro: i });
+                }
+                None if avisa => self.eventos.push(Evento::Ficou(q)),
+                None => {}
+            }
+        }
+    }
+
+    /// Esta carga ainda estaria no caminho quando alguém com reserva fosse subir?
+    fn atrapalha(&self, i: usize, l: &Lote) -> bool {
+        let depois = |a: usize, b: usize| if self.desce { a > b } else { a < b };
+        self.reservas.iter().any(|q| {
+            let Some(cap) = self.capitulo(*q) else { return false };
+            if self.a_bordo(*q) || !depois(cap.de, self.pos) || !depois(cap.para, cap.de) || !depois(l.destino, cap.de)
+            {
+                return false;
+            }
+            let mut t = self.trem.clone();
+            for c in &mut t {
+                if c.lote.as_ref().is_some_and(|x| !depois(x.destino, cap.de)) {
+                    c.lote = None;
+                }
+            }
+            let antes = manobra(&t, &self.patio, self.vagas, cap.pedido).is_some();
+            t[i].lote = Some(l.clone());
+            antes && manobra(&t, &self.patio, self.vagas, cap.pedido).is_none()
+        })
+    }
+
+    /// Sem ninguém no painel, o condutor cuida da carga comum. Pessoas esperam por você.
+    fn condutor(&mut self) {
+        while let Some(k) = (0..self.ofertas.len())
+            .filter(|k| self.ofertas[*k].quem.is_none())
+            .filter_map(|k| {
+                let (i, n) = self.lugar(&self.ofertas[k])?;
+                (!self.atrapalha(i, &self.ofertas[k])).then(|| (k, self.ofertas[k].base * fator(n)))
+            })
+            .max_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|x| x.0)
+        {
+            self.embarcar(k);
+        }
+    }
+
+    // ---- oficina ----------------------------------------------------------
+
+    pub fn mover(&mut self, i: usize, frente: bool) -> bool {
+        let Some(j) = (if frente { Some(i + 1) } else { i.checked_sub(1) }) else {
+            return false;
+        };
+        if i >= self.trem.len() || j >= self.trem.len() {
+            return false;
+        }
+        self.trem.swap(i, j);
+        true
+    }
+
+    pub fn guardar(&mut self, i: usize) -> bool {
+        if self.trem.len() < 2 || self.trem.get(i).is_none_or(|c| c.lote.is_some()) {
+            return false;
+        }
+        self.patio.push(self.trem.remove(i).tipo);
+        true
+    }
+
+    pub fn engatar(&mut self, t: Tipo) -> bool {
+        let Some(k) = self.patio.iter().position(|p| *p == t) else { return false };
+        if self.trem.len() >= self.vagas {
+            return false;
+        }
+        self.patio.remove(k);
+        self.trem.insert(0, Carro::novo(t));
+        true
+    }
+
+    pub fn comprar(&mut self, t: Tipo) -> bool {
+        let p = t.ficha().preco;
+        if self.moedas < p {
+            return false;
+        }
+        self.moedas -= p;
+        self.patio.push(t);
+        self.engatar(t);
+        true
+    }
+
+    pub fn preco_vaga(&self) -> Option<u32> {
+        [90, 200, 380].get(self.vagas.saturating_sub(4)).copied()
+    }
+
+    pub fn ampliar(&mut self) -> bool {
+        let Some(p) = self.preco_vaga().filter(|p| *p <= self.moedas) else { return false };
+        self.moedas -= p;
+        self.vagas += 1;
+        true
+    }
+
+    // ---- o computador -----------------------------------------------------
+
+    /// Comando real que terminou. Só os longos rendem, com teto diário.
+    pub fn comando(&mut self, segundos: f32, ok: bool) -> u32 {
+        if !ok {
+            self.dia.falhas += 1;
+            return 0;
+        }
+        if segundos < 5.0 {
+            return 0;
+        }
+        self.dia.comandos += 1;
+        if self.dia.comandos > PAGOS_POR_DIA {
+            return 0;
+        }
+        let n = 5 + (segundos / 30.0).min(15.0) as u32;
+        self.ganhar(n);
+        n
+    }
+
+    /// Leitura nova de um repositório.
+    pub fn projeto(&mut self, novo: Projeto) {
+        let Some(p) = self.projetos.iter_mut().find(|p| p.caminho == novo.caminho) else { return };
+        let feitos = if p.lido { novo.commits.saturating_sub(p.commits) } else { 0 };
+        let nome = novo.nome.clone();
+        *p = novo;
+        if feitos > 0 {
+            let pagos = PAGOS_POR_DIA.saturating_sub(self.dia.commits).min(feitos);
+            self.dia.commits += feitos;
+            self.ganhar(pagos * 3);
+            self.eventos.push(Evento::Trilho { projeto: nome, commits: feitos });
+        }
+    }
+
+    pub fn amostra(&mut self, cpu: f32, hora: f32) {
+        let q = ((hora * 4.0) as usize).min(95);
+        self.dia.cpu[q].0 += cpu;
+        self.dia.cpu[q].1 += 1;
+    }
+
+    /// Vira a página do álbum quando a data muda.
+    pub fn hoje(&mut self, data: &str) {
+        if self.dia.data == data {
+            return;
+        }
+        if self.dia.data.is_empty() {
+            self.dia.data = data.into();
+            return;
+        }
+        self.dia.formacao = self.trem.iter().map(|c| c.tipo).collect();
+        self.dia.maquina = Some(self.maquina);
+        let velho = std::mem::replace(&mut self.dia, Dia::novo(data));
+        if velho.km > 0.5 {
+            self.album.push(velho);
+        }
+    }
+}
+
+fn ritmo(trecho: usize, desce: bool) -> f32 {
+    match (trecho, desce) {
+        (6, _) => 0.62,
+        (3..=8, false) => 0.72,
+        (3..=8, true) => 0.92,
+        (9.., _) => 1.12,
+        _ => 1.0,
+    }
+}
+
+type Manobra = (Vec<Carro>, Vec<Tipo>, usize);
+
+/// A menor mudança que abre lugar para o pedido: primeiro nada, depois um vagão de lugar,
+/// depois o pátio, depois dois vagões. Carga a bordo viaja junto com o seu vagão.
+fn manobra(trem: &[Carro], patio: &[Tipo], vagas: usize, pedido: Pedido) -> Option<Manobra> {
+    // Número do vagão no trem atual, ou `trem.len() + k` para o que vem do pátio.
+    let de = |i: usize| trem.get(i).cloned().unwrap_or_else(|| Carro::novo(patio[i - trem.len()]));
+    let serve = |o: &[usize]| {
+        let t: Vec<Carro> = o
+            .iter()
+            .map(|i| Carro::novo(if *i < trem.len() { trem[*i].tipo } else { patio[i - trem.len()] }))
+            .collect();
+        (0..o.len()).rev().find(|k| trem.get(o[*k]).is_none_or(|c| c.lote.is_none()) && pedido.serve(&t, *k))
+    };
+    let muda = |o: &[usize]| {
+        let mut v = Vec::new();
+        for a in 0..o.len() {
+            for b in (0..o.len()).filter(|b| *b != a) {
+                let mut n = o.to_vec();
+                let x = n.remove(a);
+                n.insert(b, x);
+                v.push(n);
+            }
+        }
+        v
+    };
+    let base: Vec<usize> = (0..trem.len()).collect();
+    let mut com_patio = Vec::new();
+    for k in 0..patio.len() {
+        if patio[..k].contains(&patio[k]) {
+            continue;
+        }
+        if trem.len() < vagas {
+            let mut n = base.clone();
+            n.insert(0, trem.len() + k);
+            com_patio.push(n);
+        }
+        for i in (0..trem.len()).filter(|i| trem[*i].lote.is_none()) {
+            let mut n = base.clone();
+            n[i] = trem.len() + k;
+            com_patio.push(n);
+        }
+    }
+    let um = muda(&base);
+    let ordem = std::iter::once(base)
+        .chain(um.iter().cloned())
+        .chain(com_patio.iter().cloned())
+        .chain(um.iter().flat_map(|o| muda(o)))
+        .chain(com_patio.iter().flat_map(|o| muda(o)));
+    for o in ordem {
+        if let Some(i) = serve(&o) {
+            let mut resto: Vec<Tipo> =
+                (0..patio.len()).filter(|k| !o.contains(&(trem.len() + k))).map(|k| patio[k]).collect();
+            resto.extend((0..trem.len()).filter(|k| !o.contains(k)).map(|k| trem[k].tipo));
+            return Some((o.iter().map(|k| de(*k)).collect(), resto, i));
+        }
+    }
+    None
+}
+
+fn nomes(e: Especie) -> &'static [&'static str] {
+    match e {
+        Especie::Gente => &[
+            "feirantes",
+            "estudantes",
+            "um time de futsal",
+            "um coral",
+            "famílias",
+            "ferroviários de folga",
+            "uma excursão de avós",
+        ],
+        Especie::Turistas => &["turistas", "fotógrafos", "observadores de aves", "recém-casados", "trilheiros"],
+        Especie::Noturnos => &["enfermeiras do plantão", "padeiros", "músicos da noite", "vigias"],
+        Especie::Malote => &["cartas", "cartões-postais", "jornais", "um telegrama urgente", "revistas"],
+        Especie::Caixas => {
+            &["erva-mate", "bananas", "pinhão", "cerâmica", "livros usados", "balas de banana", "bicicletas"]
+        }
+        Especie::Liquido => &["leite", "querosene", "cachaça de Morretes", "água mineral"],
+        Especie::Granel => &["areia", "brita", "carvão", "sal", "milho"],
+    }
+}

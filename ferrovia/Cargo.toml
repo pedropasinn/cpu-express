@@ -1,0 +1,32 @@
+[package]
+name = "cpu-express-ferrovia"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "CPU Express: uma ferrovia tranquila que acompanha o seu dia no computador"
+license = "MIT"
+publish = false
+
+[lib]
+name = "ferrovia"
+
+[[bin]]
+name = "ferrovia"
+path = "src/main.rs"
+
+[dependencies]
+# Arte, tela de pixels, tema, som e Hyprland vêm da edição Omarchy.
+cpu-express-omarchy = { path = "../omarchy" }
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smithay-client-toolkit = { version = "0.20", default-features = false, features = ["calloop", "xkbcommon"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+codegen-units = 4
+strip = true
+
+[workspace]

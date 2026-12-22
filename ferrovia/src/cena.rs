@@ -1,0 +1,1048 @@
+//! A paisagem em movimento, igual na faixa e no painel.
+use crate::ambiente::Ambiente;
+use crate::camadas::{Fino, Olhar, passo};
+use crate::comboio::{self, Marcha};
+pub use crate::comboio::{MAQUINA, PASSO};
+use crate::estacoes::{self, Espera, PLATAFORMA};
+use crate::gente::{self, Pose};
+use crate::historias::Quem;
+use crate::linha::{ESTACOES, N, trecho};
+use crate::momentos::{MOMENTOS, Momento};
+use crate::mundo::{Mundo, PARADA, PX_KM};
+use crate::paisagem::{self, Lugar, Tela, dupla, onda, sol_baixo};
+use crate::placas::letras;
+use crate::trem::{Carro, Especie};
+use cpu_express::art::{Biome, Land, Weather};
+use cpu_express::canvas::{Canvas, width};
+use cpu_express::rng::{Rng, hash};
+use cpu_express::sprites::natural;
+use cpu_express::theme::{Rgb, Theme, mix};
+
+struct Fumo {
+    x: f32,
+    y: f32,
+    vx: f32,
+    vy: f32,
+    vida: f32,
+    max: f32,
+    r: f32,
+    cor: Rgb,
+}
+
+struct Selo {
+    x: f32,
+    y: f32,
+    texto: String,
+    cor: Rgb,
+    vida: f32,
+}
+
+/// Comando real em andamento, engatado na cauda.
+pub struct Comando {
+    pub id: u64,
+    pub nome: String,
+    pub desde: std::time::Instant,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Figura {
+    Quem(Quem),
+    Gente(i64),
+    Carga(Especie),
+}
+
+/// Alguém a pé entre a plataforma e o vagão. Posições contadas a partir da cauda do trem.
+struct Andante {
+    quem: Figura,
+    carro: usize,
+    de: f32,
+    para: f32,
+    t: f32,
+    sobe: bool,
+    /// Onde estava o mundo: depois da partida, quem ficou fica preso ao chão.
+    chao: f64,
+}
+
+impl Andante {
+    fn x(&self) -> f32 {
+        let anda = (self.t.max(0.0) * 38.0).min((self.para - self.de).abs());
+        self.de + anda * (self.para - self.de).signum()
+    }
+    fn chegou(&self) -> bool {
+        (self.x() - self.para).abs() < 0.5
+    }
+}
+
+pub struct Cena {
+    pub hora: f32,
+    pub cpu: f32,
+    pub memoria: f32,
+    pub tempo: f32,
+    /// Segundos entre o último passo da simulação e o quadro que vai para a tela.
+    pub adiante: f32,
+    dist: f64,
+    parado: f32,
+    agora: Land,
+    depois: Land,
+    troca: f32,
+    /// Lugares correspondentes a `agora` e `depois`, para o fundo.
+    lugar: [Lugar; 2],
+    fumo: Vec<Fumo>,
+    folga: f32,
+    selos: Vec<Selo>,
+    pub aviso: Option<(String, Rgb, f32)>,
+    pub comandos: Vec<Comando>,
+    rng: Rng,
+    cor: Theme,
+    /// Trem que vem no sentido contrário: posição na tela e sorteio.
+    cruza: Option<(f32, u64)>,
+    proximo: f32,
+    andantes: Vec<Andante>,
+    /// O que está acontecendo, e há quanto tempo; negativo enquanto não começa.
+    pub momento: Option<(Momento, f32)>,
+    /// Raridades que acabaram de passar, para o diário.
+    pub vistos: Vec<Momento>,
+    /// Boca e saída, em pixels do mundo.
+    tunel: Option<(f64, f64)>,
+    /// As duas estações do trecho e o ponto do mundo em que cada uma está fincada.
+    marcos: [(usize, f64); 2],
+    sorteio: f32,
+}
+
+pub struct Vista {
+    pub w: i32,
+    pub h: i32,
+    pub trilho: i32,
+    pub painel: bool,
+    /// Vagão que a câmera do painel acompanha quando o trem não cabe inteiro.
+    pub foco: Option<usize>,
+    /// Pixels da tela por pixel do jogo.
+    pub esc: i32,
+    /// Placar da faixa: pausado e quem chama.
+    pub placar: Option<(bool, Option<String>)>,
+}
+
+const SECO: Land = Land { biome: Biome::GreenValley, tags: &[], weather: Weather::Clear, seed: 1 };
+
+impl Default for Cena {
+    fn default() -> Self {
+        Self {
+            hora: 12.0,
+            cpu: 0.0,
+            memoria: 0.0,
+            tempo: 0.0,
+            adiante: 0.0,
+            dist: 0.0,
+            parado: 9.0,
+            agora: SECO,
+            depois: SECO,
+            troca: 1.0,
+            lugar: [Lugar { trecho: 0, nivel: 0, clima: Weather::Clear, var: 0, mes: 12 }; 2],
+            fumo: Vec::new(),
+            folga: 0.0,
+            selos: Vec::new(),
+            aviso: None,
+            comandos: Vec::new(),
+            rng: Rng::new(5),
+            cor: natural(),
+            cruza: None,
+            proximo: 25.0,
+            andantes: Vec::new(),
+            momento: None,
+            vistos: Vec::new(),
+            tunel: None,
+            marcos: [(usize::MAX, 0.0); 2],
+            sorteio: 7.0,
+        }
+    }
+}
+
+/// O mesmo trecho muda de humor a cada dia.
+fn lugar_do_dia(m: &Mundo, trecho: usize, perto: usize) -> Lugar {
+    let dia = m.dia.data.bytes().fold(3i64, |a, b| a * 31 + i64::from(b));
+    let mes = m.dia.data.get(5..7).and_then(|s| s.parse().ok()).unwrap_or(12);
+    // Viagem longa, humor que muda: três partes por trecho, nunca duas iguais seguidas.
+    let parte = (m.feito / m.trecho_km() * 3.0).clamp(0.0, 2.0) as i64;
+    let parte = if m.desce { parte } else { 2 - parte };
+    let var = ((hash(dia, 500 + trecho as i64) as i64 % 4 + parte * [1, 3][(hash(dia, 540) % 2) as usize]) % 4) as u8;
+    Lugar { trecho, nivel: m.nivel(perto), clima: Weather::Clear, var, mes }
+}
+
+fn espera(m: &Mundo, i: usize) -> Espera {
+    let mut e = Espera {
+        pessoas: m.esperando().filter(|(q, k)| q.pessoa().capitulos[*k].de == i).map(|x| x.0).collect(),
+        reservas: m.reservas.clone(),
+        gente: 2 + u32::from(m.nivel(i)),
+        cargas: Vec::new(),
+        resta: m.parado.filter(|_| i == m.pos),
+        lembranca: m.lembrancas.contains(&(i as u8)),
+    };
+    if m.parado.is_some() && i == m.pos {
+        for l in m.ofertas.iter().filter(|l| l.quem.is_none()) {
+            if l.especie.gente() {
+                e.gente += 1 + l.quantos / 9;
+            } else {
+                e.cargas.push(l.especie);
+            }
+        }
+    }
+    e
+}
+
+pub fn comprimento(m: &Mundo) -> i32 {
+    m.trem.len() as i32 * PASSO + MAQUINA
+}
+
+/// Onde começa a cauda do trem numa janela de largura `w`.
+fn camera(w: i32, comp: i32, foco: Option<usize>) -> i32 {
+    if comp + 100 <= w {
+        (w - comp - 92) / 2
+    } else {
+        // Trem maior que a janela: mostra a frente, ou o vagão escolhido.
+        let frente = w - comp - 100;
+        foco.map_or(frente, |i| (w / 2 - i as i32 * PASSO - PASSO / 2).clamp(frente, 6))
+    }
+}
+
+impl Cena {
+    /// Vagões visíveis no painel: índice, posição e largura.
+    pub fn vagoes(&self, w: i32, m: &Mundo) -> Vec<(usize, i32, i32)> {
+        let cam = camera(w, comprimento(m), None);
+        (0..m.trem.len()).map(|i| (i, cam + i as i32 * PASSO, PASSO - 4)).collect()
+    }
+    fn paisagem(&self, m: &Mundo) -> Land {
+        let i = m.trecho();
+        let perto = if m.feito < m.trecho_km() / 2.0 { m.pos } else { m.proxima() };
+        let (biome, tags) = trecho(i, m.nivel(perto));
+        let dia = m.dia.data.bytes().fold(7i64, |a, b| a * 31 + i64::from(b));
+        // Memória no limite vira tempestade; fora isso, o tempo muda por trecho e por dia.
+        let weather = if self.memoria > 0.90 || matches!(self.momento, Some((Momento::Temporal, t)) if t >= 0.0) {
+            Weather::Thunderstorm
+        } else {
+            match (biome, hash(dia, i as i64 * 3 + i64::from(m.feito > m.trecho_km() * 0.55) + 90) % 12) {
+                (Biome::Forest, 0..=3) => Weather::Fog,
+                (Biome::Forest | Biome::Coast, 4..=5) => Weather::Rain,
+                (_, 6..=7) => Weather::Cloudy,
+                _ => Weather::Clear,
+            }
+        };
+        Land { biome, tags, weather, seed: 40 + i as u64 }
+    }
+
+    fn lugar(&self, m: &Mundo) -> Lugar {
+        let perto = if m.feito < m.trecho_km() / 2.0 { m.pos } else { m.proxima() };
+        Lugar { clima: self.paisagem(m).weather, ..lugar_do_dia(m, m.trecho(), perto) }
+    }
+
+    /// Abre já na paisagem certa, sem travessia.
+    pub fn assentar(&mut self, m: &Mundo) {
+        self.depois = self.paisagem(m);
+        self.agora = self.depois;
+        self.lugar = [self.lugar(m); 2];
+        self.troca = 1.0;
+    }
+
+    pub fn passo(&mut self, dt: f32, m: &Mundo) {
+        self.tempo += dt;
+        self.dist += f64::from(m.vel * dt);
+        self.parado = if m.parado.is_some() { self.parado + dt } else { 0.0 };
+        let alvo = self.paisagem(m);
+        let lugar = self.lugar(m);
+        if self.troca >= 1.0 && (alvo != self.depois || lugar != self.lugar[1]) {
+            self.agora = self.depois;
+            self.depois = alvo;
+            self.lugar = [self.lugar[1], lugar];
+            self.troca = 0.0;
+        }
+        self.troca = (self.troca + dt / 5.0).min(1.0);
+        for a in &mut self.andantes {
+            a.t += dt;
+        }
+        let (dist, parado) = (self.dist, m.parado.is_some());
+        // Só quem tem nome fica na plataforma depois de descer, para acenar.
+        self.andantes.retain(|a| match a.quem {
+            Figura::Quem(_) if !a.sobe => dist - a.chao < 1500.0,
+            _ => parado && !a.chegou(),
+        });
+        self.marcar(m);
+        if m.vel > 20.0 {
+            self.sorteio -= dt;
+            if self.sorteio <= 0.0 {
+                self.sorteio = 45.0;
+                self.sortear(m);
+            }
+        }
+        if let Some((q, t)) = &mut self.momento {
+            let antes = *t;
+            *t += dt;
+            if antes < 3.0 && *t >= 3.0 {
+                self.vistos.push(*q);
+            }
+            if *t > q.dura() {
+                // Depois do temporal, se ainda é dia, vem o arco.
+                self.momento = (*q == Momento::Temporal && !self.noite()).then_some((Momento::ArcoIris, -3.0));
+            }
+        }
+        if self.tunel.is_some_and(|(_, b)| b < self.dist - 200.0) {
+            self.tunel = None;
+        }
+        self.proximo -= dt;
+        if let Some((x, _)) = &mut self.cruza {
+            *x -= (m.vel + 62.0) * dt;
+            if *x < -1400.0 {
+                self.cruza = None;
+                self.proximo = self.rng.range(70.0, 160.0);
+            }
+        } else if self.proximo <= 0.0 && self.tunel.is_none() && dupla(self.lugar[1].trecho) {
+            self.cruza = Some((1500.0, self.rng.range(1.0, 60000.0) as u64));
+        }
+        if let Some(a) = &mut self.aviso {
+            a.2 -= dt;
+            if a.2 <= 0.0 {
+                self.aviso = None;
+            }
+        }
+        if let Some((cx, cy)) = m.maquina.chamine() {
+            // Fumaça segue a CPU: em repouso, um fio; compilando, uma nuvem.
+            // Na subida da serra a máquina bufa, com CPU ou sem.
+            self.folga += dt * (2.0 + 26.0 * self.cpu + 9.0 * m.esforco()) * (0.35 + m.vel / 90.0);
+            let x = (cx + m.trem.len() as i32 * PASSO) as f32;
+            while self.folga >= 1.0 {
+                self.folga -= 1.0;
+                let (vx, vy) = (-m.vel * 0.62 + self.rng.range(-4.0, 2.0), self.rng.range(1.0, 7.0));
+                let cor = mix(0xfff8e6, 0x6a6866, self.cpu * self.rng.range(0.2, 0.9));
+                let vida = self.rng.range(1.8, 4.2);
+                self.solta(x, cy as f32, vx, vy, vida, cor);
+                if self.cpu > 0.75 && self.rng.chance(0.5) {
+                    let v = self.rng.range(-16.0, 16.0);
+                    self.solta(x, cy as f32, v, 26.0, 0.5, self.cor.orange);
+                }
+            }
+        }
+        for f in &mut self.fumo {
+            f.vida -= dt;
+            f.x += f.vx * dt;
+            f.y += f.vy * dt;
+            f.vx *= 1.0 - 0.25 * dt;
+            f.r = (f.r + 2.1 * dt).min(6.5);
+        }
+        self.fumo.retain(|f| f.vida > 0.0);
+        for s in &mut self.selos {
+            s.vida -= dt;
+            s.y += 9.0 * dt;
+        }
+        self.selos.retain(|s| s.vida > 0.0);
+    }
+
+    fn solta(&mut self, x: f32, y: f32, vx: f32, vy: f32, vida: f32, cor: Rgb) {
+        if self.fumo.len() < 260 {
+            self.fumo.push(Fumo { x, y, vx, vy, vida, max: vida, r: 1.0, cor });
+        }
+    }
+
+    fn noite(&self) -> bool {
+        !(5.8..19.4).contains(&self.hora)
+    }
+
+    /// Fixa as estações no chão uma vez só: somar passos miúdos as faria escorregar um pixel.
+    fn marcar(&mut self, m: &Mundo) {
+        let alvo = [(m.pos, -m.feito * PX_KM), (m.proxima(), m.falta_km() * PX_KM)];
+        for (marco, (i, dx)) in self.marcos.iter_mut().zip(alvo) {
+            let x = self.dist + f64::from(dx);
+            if marco.0 != i || (marco.1 - x).abs() > 3.0 {
+                *marco = (i, x.round());
+            }
+        }
+    }
+
+    /// De tempos em tempos se decide o que o caminho vai mostrar.
+    fn sortear(&mut self, m: &Mundo) {
+        let t = m.trecho();
+        let falta = m.falta_km() * PX_KM;
+        let longo = self.rng.range(520.0, 860.0);
+        if matches!(t, 3 | 4 | 5 | 7 | 8)
+            && falta > 1000.0 + longo
+            && self.cruza.is_none()
+            && self.tunel.is_none()
+            && self.rng.chance(0.40)
+        {
+            self.entrar_no_tunel(longo);
+        } else if self.momento.is_none() && self.rng.chance(0.015) {
+            let noite = self.noite();
+            let v: Vec<Momento> = MOMENTOS.into_iter().filter(|q| q.cabe(t, noite)).collect();
+            self.momento = self.rng.pick(&v).map(|q| (q, -9.0));
+        }
+    }
+
+    pub fn entrar_no_tunel(&mut self, longo: f32) {
+        let a = self.dist + 1320.0;
+        self.tunel = Some((a, a + f64::from(longo)));
+        self.proximo = self.proximo.max(60.0);
+    }
+
+    pub fn no_tunel(&self) -> bool {
+        self.tunel.is_some_and(|(a, b)| a < self.dist + 700.0 && b > self.dist + 300.0)
+    }
+
+    /// Alguém vai da plataforma ao vagão, ou desce e volta para ela.
+    pub fn caminha(&mut self, quem: Quem, carro: usize, sobe: bool, m: &Mundo) {
+        self.anda(Figura::Quem(quem), carro, sobe, 1.0, if sobe { 5 } else { 30 }, m);
+    }
+
+    fn anda(&mut self, quem: Figura, carro: usize, sobe: bool, espera: f32, lugar: i32, m: &Mundo) {
+        let porta = (carro as i32 * PASSO + 29) as f32;
+        let banco = (comprimento(m) + 8 + lugar) as f32;
+        let (de, para) = if sobe { (banco, porta) } else { (porta, banco) };
+        self.andantes.push(Andante { quem, carro, de, para, t: -espera, sobe, chao: self.dist });
+    }
+
+    /// Um grupo ou uma carga comum entre a plataforma e o vagão, um atrás do outro.
+    pub fn movimento(&mut self, especie: Especie, carro: usize, sobe: bool, m: &Mundo) {
+        if especie.gente() {
+            let k = self.rng.range(0.0, 9000.0) as i64;
+            for i in 0..4 {
+                let quando = 0.4 + i as f32 * 0.55;
+                self.anda(Figura::Gente(k + i), carro, sobe, quando, 20 + i as i32 * 9, m);
+            }
+        } else {
+            for i in 0..2 {
+                self.anda(Figura::Carga(especie), carro, sobe, 0.4 + i as f32 * 1.6, 66 - i * 18, m);
+            }
+        }
+    }
+
+    /// O maquinista puxa a corda: uma nuvem branca sai da chaminé.
+    pub fn apitar(&mut self, m: &Mundo) {
+        let (cx, cy) = m.maquina.chamine().unwrap_or((60, 26));
+        let x = (cx + m.trem.len() as i32 * PASSO) as f32;
+        for _ in 0..22 {
+            let (vx, vy) = (self.rng.range(-14.0, 14.0) - m.vel * 0.4, self.rng.range(6.0, 24.0));
+            let vida = self.rng.range(0.7, 1.9);
+            self.solta(x, cy as f32, vx, vy, vida, 0xffffff);
+        }
+    }
+
+    /// O que se ouve daqui.
+    pub fn ambiente(&self, m: &Mundo, volume: f32) -> Ambiente {
+        let t = self.lugar[1].trecho;
+        let liga = |b: bool| if b { 1.0 } else { 0.0 };
+        Ambiente {
+            volume,
+            vel: m.vel,
+            vapor: if m.maquina.a_vapor() { 1.0 } else { 0.25 },
+            esforco: m.esforco(),
+            chuva: match self.depois.weather {
+                Weather::Rain => 0.7,
+                Weather::Thunderstorm => 1.2,
+                _ => 0.0,
+            },
+            agua: liga(matches!(t, 4 | 5 | 8 | 9)),
+            mar: liga(t >= 11),
+            mata: if (3..=9).contains(&t) { 1.0 } else { 0.5 },
+            noite: liga(self.noite()),
+            tunel: liga(self.no_tunel()),
+        }
+    }
+
+    /// Quanto vale guardar esta vista, e o que escrever embaixo dela.
+    pub fn beleza(&self, m: &Mundo) -> (i32, String) {
+        if self.troca < 1.0 || self.no_tunel() || self.memoria > 0.90 {
+            return (0, String::new());
+        }
+        let onde = if m.parado.is_some() {
+            ESTACOES[m.pos].nome.to_string()
+        } else {
+            format!("Entre {} e {}", ESTACOES[m.trecho()].nome, ESTACOES[m.trecho() + 1].nome)
+        };
+        let mut nota = 1 + [1, 0, 1, 1, 2, 3, 4, 2, 2, 1, 1, 2, 3][m.trecho().min(N - 2)];
+        if m.parado.is_some() && !self.andantes.is_empty() {
+            nota += 1;
+        }
+        let mut s = format!("{onde}, {}h{:02}.", self.hora as i32, (self.hora.fract() * 60.0) as i32);
+        nota += (sol_baixo(self.hora, self.lugar[1].clima) * 3.0) as i32;
+        if self.cruza.is_some_and(|(x, _)| x > -700.0 && x < 700.0) {
+            nota -= 3;
+        }
+        if let Some(q) = m.trem.iter().filter_map(|c| c.lote.as_ref()).find_map(|l| l.quem) {
+            nota += 2;
+            s += &format!(" {} a bordo.", q.pessoa().nome);
+        }
+        if let Some((q, t)) = self.momento
+            && t > 5.0
+            && t < q.dura() - 5.0
+        {
+            nota += 6;
+            s += &format!(" {}", q.texto());
+        }
+        (nota, s)
+    }
+
+    pub fn moedas(&mut self, carro: usize, n: u32) {
+        self.selos.push(Selo {
+            x: carro as f32 * PASSO as f32 + 29.0,
+            y: 26.0,
+            texto: format!("+{n}◆"),
+            cor: self.cor.yellow,
+            vida: 2.2,
+        });
+    }
+
+    pub fn avisar(&mut self, texto: String, bom: bool) {
+        self.aviso = Some((texto, if bom { self.cor.green } else { self.cor.red }, 7.0));
+    }
+
+    pub fn desenhar(&self, c: &mut Canvas, v: &Vista, m: &Mundo) {
+        let f = self.compor(v, m);
+        for y in 0..v.h {
+            for x in 0..v.w {
+                c.set(x, y, f.px[(y * f.w + x * f.esc) as usize] & 0xff_ffff);
+            }
+        }
+    }
+
+    /// Nada corre pela janela: o trem está parado e nenhum outro passa.
+    pub fn quieta(&self, m: &Mundo) -> bool {
+        m.vel.abs() < 0.01 && self.cruza.is_none()
+    }
+
+    pub fn compor(&self, v: &Vista, m: &Mundo) -> Fino {
+        let t = &self.cor;
+        let terra = if self.troca < 0.5 { &self.agora } else { &self.depois };
+        let k = self.troca;
+        let k = k * k * (3.0 - 2.0 * k);
+        // A simulação anda em passos; o quadro mostra o instante exato entre dois deles.
+        let resto = f64::from(m.vel * self.adiante);
+        let dist = self.dist + resto;
+        let tempo = self.tempo + self.adiante;
+        let olhar =
+            |l: Lugar, clima: Weather| Olhar { w: v.w, h: v.h, trilho: v.trilho, l, clima, tempo, hora: self.hora };
+        let destino = self.lugar[usize::from(k > 0.0)];
+        let o = olhar(destino, terra.weather);
+        o.comeca();
+        let mut alvo = Fino::novo(v.w, v.h, v.esc);
+        paisagem::compor(&mut alvo, &olhar(destino, destino.clima), dist);
+        if k > 0.0 && k < 1.0 {
+            let mut antes = Fino::novo(v.w, v.h, v.esc);
+            paisagem::compor(&mut antes, &olhar(self.lugar[0], self.lugar[0].clima), dist);
+            alvo.mistura(&antes, 1.0 - k);
+        }
+        let comp = comprimento(m);
+        // A estação fica logo à frente da máquina parada.
+        let cam = camera(v.w, comp, v.foco);
+        let plataforma = cam + comp + 8;
+        if let Some((x, s)) = self.cruza.filter(|_| dupla(self.lugar[1].trecho)) {
+            let x = f64::from(x - (m.vel + 62.0) * self.adiante) - f64::from((1280 - v.w).max(0) / 2);
+            let andou = f64::from(tempo) * -62.0;
+            o.camada(&mut alvo, 20, -x, 0.05, |t, de| {
+                let mut t = t.realcada();
+                comboio::cruzando(&mut t, -de as i32, v.trilho - 3, s, Marcha { dist: andou, vel: 62.0, cpu: 0.4 });
+            });
+        }
+        for (k, (i, dx)) in [(m.pos, -m.feito * PX_KM), (m.proxima(), m.falta_km() * PX_KM)].into_iter().enumerate() {
+            // A estação é um ponto fixo do mundo, preso ao mesmo chão que a via.
+            let fixo = self.marcos.iter().find(|q| q.0 == i).map_or(self.dist + f64::from(dx), |q| q.1);
+            let ponto = fixo.round() as i64 + i64::from(plataforma);
+            let x = (ponto - dist as i64) as i32;
+            if x < -330 || x > v.w + 80 {
+                continue;
+            }
+            let id = 30 + k as u32 + 2 * i as u32;
+            let mut e = espera(m, i);
+            // Quem está a pé não está também no banco.
+            e.pessoas.retain(|q| !self.andantes.iter().any(|a| a.quem == Figura::Quem(*q)));
+            o.camada(&mut alvo, id, dist, 0.1, |t, de| estacoes::desenhar(t, (ponto - de) as i32, v.trilho, i, &e));
+        }
+        self.momento_ao_fundo(&mut alvo, &o, dist);
+        for a in self.andantes.iter().filter(|_| m.parado.is_none()) {
+            let Figura::Quem(quem) = a.quem else { continue };
+            // O trem foi embora; quem desceu ficou na plataforma, acenando.
+            let x = passo(f64::from(cam) + f64::from(a.x()) + a.chao - dist, v.esc);
+            let molde = o.molde();
+            alvo.peca(&molde, x - i64::from(8 * v.esc), v.trilho - 20, 24, 18, |t| {
+                gente::corpo(t, 8, 17, quem, Pose::Acena, tempo);
+            });
+        }
+        let dentro =
+            self.tunel.map(|(a, b)| ((a - dist) as i32, (b - dist) as i32)).filter(|(a, b)| *b > 0 && *a < v.w);
+        if let Some((a, b)) = self.tunel.filter(|_| self.tunel.is_some_and(|(a, _)| a - dist < f64::from(v.w + 90))) {
+            o.camada(&mut alvo, 52, dist, 5.0, |t, de| tunel(t, v.trilho, de, a as i64, b as i64));
+        }
+        let mut frente = self.trem(v, m, &o, dist, cam, comp, false);
+        if let Some((a, b)) = dentro {
+            // Lá dentro é noite, coluna por coluna, conforme a boca engole o trem.
+            let noite = self.trem(v, m, &Olhar { hora: 0.0, clima: Weather::Clear, ..o }, dist, cam, comp, true);
+            for y in 0..v.h {
+                let (de, ate) = (a.max(0), b.min(v.w));
+                if de < ate {
+                    let i = (y * v.w) as usize;
+                    frente[i + de as usize..i + ate as usize]
+                        .copy_from_slice(&noite[i + de as usize..i + ate as usize]);
+                }
+            }
+        }
+        let mut t2 = Tela::nova(&mut frente, v.w, v.h, terra.weather, tempo, self.hora);
+        {
+            let c = &mut t2;
+            for s in &self.selos {
+                let x = cam + s.x as i32 - width(&s.texto) / 2;
+                contorno(c, x, (v.trilho - s.y as i32 - 8).max(1), &s.texto, s.cor, t.ink);
+            }
+            for (k, e) in self.comandos.iter().take(3).enumerate() {
+                let s = e.desde.elapsed().as_secs();
+                let texto = format!("{} {}:{:02}", e.nome, s / 60, s % 60);
+                let x = (cam - 4 - width(&texto)).max(4);
+                etiqueta(c, x, v.trilho - 34 + k as i32 * 11 - 11, &texto, t.yellow, t.ink);
+            }
+            if terra.weather == Weather::Thunderstorm && hash((self.tempo * 7.0) as i64, 17).is_multiple_of(61) {
+                sombra(c, 0, 0, v.w, v.h, t.white, 0.25);
+            }
+            if let Some((texto, cor, resta)) = &self.aviso {
+                let w = width(texto) + 14;
+                let y = 3 - ((0.3 - resta).max(0.0) * 60.0) as i32;
+                let x = (v.w - w) / 2;
+                sombra(c, x, y, w, 13, *cor, 1.0);
+                sombra(c, x + 1, y + 1, w - 2, 11, t.ink, 1.0);
+                letras(c, x + 7, y + 3, texto, t.white);
+            }
+            if let Some((pausado, chama)) = &v.placar {
+                self.placar(c, v, m, *pausado, chama.as_deref());
+            }
+        }
+        alvo.cobre(&frente, v.w);
+        alvo
+    }
+
+    /// O trem e tudo o que está na frente da paisagem.
+    #[allow(clippy::too_many_arguments)]
+    fn trem(&self, v: &Vista, m: &Mundo, o: &Olhar, dist: f64, cam: i32, comp: i32, tunel: bool) -> Vec<Rgb> {
+        let marcha = Marcha { dist, vel: m.vel, cpu: self.cpu };
+        let mut px = vec![0; (v.w * v.h) as usize];
+        let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).realce();
+        let aceso = t2.escuro();
+        self.fumaca(&mut t2, cam, v.trilho);
+        // Sombra do trem no lastro
+        for x in cam..cam + comp - 3 {
+            for y in 1..4 {
+                t2.mistura(x, v.trilho + y, 0x1c2a28, 0.42 - y as f32 * 0.09);
+            }
+        }
+        for k in 0..self.comandos.len().min(3) as i32 {
+            comboio::servico(&mut t2, cam - (k + 1) * PASSO, v.trilho, marcha);
+        }
+        for (i, carro) in m.trem.iter().enumerate() {
+            let x = cam + i as i32 * PASSO;
+            if x < v.w && x + PASSO > 0 {
+                // Enquanto a carga atravessa a plataforma, o vagão ainda está vazio.
+                let vazio = Carro::novo(carro.tipo);
+                let a_caminho = self.andantes.iter().any(|a| a.sobe && a.carro == i);
+                comboio::vagao(&mut t2, x, v.trilho, i, if a_caminho { &vazio } else { carro }, marcha);
+            }
+        }
+        let cauda = cam - self.comandos.len().min(3) as i32 * PASSO;
+        t2.r(cauda - 1, v.trilho - 12, 2, 3, 0xd8382c);
+        if aceso {
+            t2.cru(cauda - 1, v.trilho - 11, 0xff7060);
+        }
+        comboio::maquina(&mut t2, cam + m.trem.len() as i32 * PASSO, v.trilho, m.maquina, marcha);
+        let agua = t2.cor(0x7fb4bc);
+        let sol = if tunel { 0.0 } else { sol_baixo(o.hora, o.clima) };
+        if sol > 0.05 {
+            contraluz(&mut px, v, cam, comp, sol);
+        }
+        if !tunel && matches!(self.lugar[1].trecho, 4 | 8 | 11 | 12) && self.troca >= 1.0 {
+            espelho(&mut px, v, dist as i64, agua, o.tempo);
+        }
+        let mut t2 = Tela::nova(&mut px, v.w, v.h, o.clima, o.tempo, o.hora).realce();
+        if sol > 0.05 {
+            // O sol atravessa as janelas e se deita no lastro
+            let lado = if o.hora < 12.0 { -1 } else { 1 };
+            for (i, _) in m.trem.iter().enumerate().filter(|(_, c)| !c.tipo.carga()) {
+                for j in 0..6 {
+                    let x = cam + i as i32 * PASSO + 6 + j * 8;
+                    for y in 1..6 {
+                        for k in 0..5 {
+                            t2.mistura(
+                                x + k + y * lado * 2,
+                                v.trilho + y,
+                                0xffc060,
+                                0.38 * sol * (1.0 - y as f32 * 0.12),
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        if m.parado.is_some() {
+            for a in self.andantes.iter().filter(|a| a.t > 0.0) {
+                let base = if a.x() > (comp + 4) as f32 { v.trilho - 3 } else { v.trilho + 4 };
+                let x = cam + a.x() as i32;
+                match a.quem {
+                    Figura::Quem(q) => {
+                        let pose = if a.chegou() { Pose::Acena } else { Pose::Anda };
+                        gente::corpo(&mut t2, x, base, q, pose, o.tempo);
+                    }
+                    Figura::Gente(k) => gente::passageiro(&mut t2, x, base, k, o.tempo),
+                    Figura::Carga(e) => gente::carrinho(&mut t2, x, base, e, o.tempo),
+                }
+            }
+        }
+        if let Some((Momento::Cachorro, t)) = self.momento {
+            cachorro(&mut t2, cam + comp, v.trilho + 5, t);
+        }
+        if !tunel && matches!(o.clima, Weather::Rain | Weather::Thunderstorm) {
+            paisagem::chuva(&mut t2, o.clima == Weather::Thunderstorm);
+        }
+        self.luzes(&mut t2, v, m, cam, comp, aceso, o.clima == Weather::Fog && !tunel);
+        px
+    }
+
+    /// As raridades que moram na paisagem.
+    fn momento_ao_fundo(&self, alvo: &mut Fino, o: &Olhar, dist: f64) {
+        let Some((q, t)) = self.momento.filter(|x| x.1 > 0.0) else { return };
+        let (w, chao) = (o.w, o.trilho - (2 + o.trilho / 9));
+        let entra = (t / 4.0).min((q.dura() - t) / 4.0).clamp(0.0, 1.0);
+        let molde = o.molde();
+        let fino = f64::from(alvo.esc);
+        match q {
+            Momento::ArcoIris => o.camada(alvo, 50, 0.0, 0.2, |tela, _| {
+                let (cx, cy) = (w * 7 / 10, chao + chao / 3);
+                let raio = chao as f32 * 1.22;
+                const CORES: [Rgb; 6] = [0xe8584c, 0xf09a48, 0xf4d85c, 0x6cbc6c, 0x5c94d0, 0x8c6cc0];
+                let faixa = (chao as f32 / 34.0).max(1.0);
+                for y in 0..chao {
+                    for x in 0..w {
+                        let d = raio - (((x - cx) * (x - cx)) as f32 / 2.6 + ((y - cy) * (y - cy)) as f32).sqrt();
+                        if d >= 0.0 && d < faixa * 6.0 {
+                            let some = 1.0 - y as f32 / chao as f32 * 0.6;
+                            tela.mistura(x, y, CORES[(d / faixa) as usize], 0.42 * entra * some);
+                        }
+                    }
+                }
+            }),
+            Momento::Botos => {
+                for k in 0..3 {
+                    let volta = (t * 0.55 - k as f32 * 0.22).rem_euclid(1.8);
+                    if volta > 1.0 {
+                        continue;
+                    }
+                    let alto = (volta * std::f32::consts::PI).sin() * (4.0 + chao as f32 * 0.06);
+                    let x = f64::from(w) * 0.62 + f64::from(k * 22) + f64::from(volta) * 20.0 - f64::from(t) * 6.0;
+                    alvo.peca(&molde, (x * fino) as i64, chao - 14, 16, 14, |p| {
+                        let y = 11 - alto as i32;
+                        let cai = if volta < 0.4 { -1 } else { i32::from(volta > 0.6) };
+                        for i in 0..11i32 {
+                            let arco = (i - 5) * (i - 5) / 9 + (i - 5) * cai / 3;
+                            let grosso = if (2..8).contains(&i) { 3 } else { 1 };
+                            if y + arco < 13 {
+                                p.r(2 + i, y + arco, 1, grosso, 0x4c6474);
+                                p.r(2 + i, y + arco + grosso - 1, 1, 1, 0xb8c8cc);
+                            }
+                        }
+                        p.r(7, y - 1, 2, 2, 0x4c6474);
+                        for i in 0..4 {
+                            p.r(1 + i * 4, 13 - (i + (t * 6.0) as i32) % 2, 2, 1, 0xeaf6f4);
+                        }
+                    });
+                }
+            }
+            Momento::Guaras => {
+                for k in 0..15i32 {
+                    let fila = (k + 1) / 2 * if k % 2 == 0 { 1 } else { -1 };
+                    let x = f64::from(w + 60) - f64::from(t) * f64::from(w + 200) / 20.0 + f64::from(fila.abs() * 9);
+                    let y = chao / 3 + fila * (chao / 24).max(1) + ((t * 1.3 + k as f32).sin() * 1.4) as i32;
+                    let asa = ((t * 7.0 + k as f32 * 0.7).sin() * 2.4) as i32;
+                    alvo.peca(&molde, (x * fino) as i64, y - 4, 9, 9, |p| {
+                        p.r(1, 4, 7, 1, 0xe8402c);
+                        p.r(0, 4, 1, 1, 0x3a2c30);
+                        p.r(4, 4 - asa.max(0), 2, asa.abs() + 1, 0xf0603c);
+                        p.r(5, 4 - asa.max(0), 1, 1, 0x3a2c30);
+                    });
+                }
+            }
+            Momento::Cadente => {
+                for k in 0..7 {
+                    let s = t - 1.0 - k as f32 * 2.0;
+                    if !(0.0..0.9).contains(&s) {
+                        continue;
+                    }
+                    let r = hash(k, 733);
+                    let x = f64::from(w) * (0.15 + 0.7 * (r % 100) as f64 / 100.0) + f64::from(s) * 90.0;
+                    let y = 1 + (r >> 8) as i32 % (chao / 4).max(1) + (s * chao as f32 * 0.4) as i32;
+                    alvo.peca(&molde, (x * fino) as i64, y - 12, 34, 14, |p| {
+                        for i in 0..30 {
+                            p.mistura(30 - i, 12 - i / 3, 0xf4f8ff, (1.0 - i as f32 / 30.0) * (1.0 - s * 0.7));
+                        }
+                    });
+                }
+            }
+            Momento::Vagalumes => o.camada(alvo, 51, dist * 0.8, 0.1, |tela, de| {
+                for c in de.div_euclid(9)..(de + i64::from(tela.w)).div_euclid(9) + 1 {
+                    let r = hash(c, 741);
+                    let brilha = (t * (0.9 + (r & 7) as f32 * 0.1) + (r >> 4 & 63) as f32).sin();
+                    if brilha < 0.35 {
+                        continue;
+                    }
+                    let x = (c * 9 - de) as i32 + ((t * 0.7 + (r & 15) as f32).sin() * 3.0) as i32;
+                    let y = o.trilho - 4 - (r >> 12) as i32 % (o.trilho * 2 / 5).max(6);
+                    let k = (brilha - 0.35) * entra;
+                    for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+                        tela.mistura(x + dx, y + dy, 0xc8f060, k * 0.6);
+                    }
+                    tela.mistura(x, y, 0xf4ffa0, (k * 2.0).min(1.0));
+                }
+            }),
+            Momento::Cachorro | Momento::Temporal => {}
+        }
+    }
+
+    /// Cartão-postal de uma estação, para o mapa.
+    pub fn postal(&self, c: &mut Canvas, w: i32, h: i32, m: &Mundo, i: usize) {
+        let trecho = if m.desce { i.min(N - 2) } else { i.saturating_sub(1) };
+        let mut l = lugar_do_dia(m, trecho, i);
+        if self.lugar[1].trecho == trecho {
+            l.clima = self.lugar[1].clima;
+        }
+        let trilho = h - 13;
+        let dist = i as f64 * 2300.0 + f64::from(self.tempo) * 5.0;
+        let o = Olhar { w, h, trilho, l, clima: l.clima, tempo: self.tempo, hora: self.hora };
+        let mut f = Fino::novo(w, h, 1);
+        o.comeca();
+        paisagem::compor(&mut f, &o, dist);
+        let mut t = Tela::nova(&mut f.px, w, h, l.clima, self.tempo, self.hora);
+        estacoes::desenhar(&mut t, (w - PLATAFORMA) / 2, trilho, i, &espera(m, i));
+        for y in 0..h {
+            for x in 0..w {
+                c.set(x, y, f.px[(y * w + x) as usize] & 0xff_ffff);
+            }
+        }
+    }
+
+    /// A pluma corre por trás do trem e se desfaz sobre os vagões.
+    fn fumaca(&self, t: &mut Tela, cam: i32, trilho: i32) {
+        for f in &self.fumo {
+            let k = (f.vida / f.max).clamp(0.0, 1.0);
+            let (x, y, r) = (cam + f.x as i32, trilho - f.y as i32, f.r as i32);
+            let sombra = mix(f.cor, 0x56646c, 0.35);
+            for yy in -r..=r {
+                for xx in -r..=r {
+                    if xx * xx + yy * yy <= r * r + 1 {
+                        let c = t.cor(if yy + xx / 2 > r / 3 { sombra } else { f.cor });
+                        t.mistura(x + xx, y + yy, c, k * 0.42);
+                    }
+                }
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn luzes(&self, c: &mut Tela, v: &Vista, m: &Mundo, cam: i32, comp: i32, aceso: bool, neblina: bool) {
+        let brilho = |c: &mut Tela, cx: i32, cy: i32, r: i32, a: f32, cor: Rgb| {
+            for y in -r..=r {
+                for x in -r..=r {
+                    let d = ((x * x + y * y) as f32).sqrt() / r as f32;
+                    if d < 1.0 {
+                        c.mistura(cx + x, cy + y, cor, a * (1.0 - d));
+                    }
+                }
+            }
+        };
+        if m.maquina.a_vapor() {
+            let brasa = 0.12 + 0.30 * self.cpu + 0.05 * (self.tempo * 9.0).sin();
+            brilho(c, cam + comp - MAQUINA + 41, v.trilho - 6, 11, brasa, 0xffa040);
+        }
+        if !aceso && !neblina {
+            return;
+        }
+        // Na neblina o facho ganha corpo
+        let nariz = cam + comp - 5;
+        let forca = if neblina { 0.46 } else { 0.30 };
+        for i in 0..150i32 {
+            let abre = 1 + i / 8;
+            for dy in -abre..=abre {
+                let borda = 1.0 - (dy.abs() as f32 / (abre + 1) as f32) * 0.6;
+                c.mistura(nariz + i, v.trilho - 21 + dy + i / 9, 0xfff0b8, forca * (1.0 - i as f32 / 150.0) * borda);
+            }
+        }
+        if !aceso {
+            return;
+        }
+        for (i, carro) in m.trem.iter().enumerate() {
+            if !carro.tipo.carga() {
+                let x = cam + i as i32 * PASSO + 29;
+                brilho(c, x, v.trilho - 13, 28, 0.14, 0xffdc92);
+                sombra(c, x - 25, v.trilho + 1, 50, 3, 0xffdc92, 0.14);
+            }
+        }
+    }
+
+    /// O que a faixa conta de relance: para onde vai, o que tem no bolso e se alguém espera.
+    fn placar(&self, c: &mut Tela, v: &Vista, m: &Mundo, pausado: bool, chama: Option<&str>) {
+        let t = &self.cor;
+        let rumo = if pausado {
+            "pausado".to_string()
+        } else if let Some(s) = m.parado {
+            format!("{} {}s", ESTACOES[m.pos].nome, s.ceil().min(PARADA * 2.0) as i32)
+        } else {
+            let s = m.falta_s().ceil() as i32;
+            let falta = if s >= 60 { format!("{} min", (s + 30) / 60) } else { format!("{s}s") };
+            format!("→ {} {falta}", ESTACOES[m.proxima()].nome)
+        };
+        etiqueta(c, 5, 4, &rumo, t.white, t.ink);
+        let bolso = format!("{}◆", m.moedas);
+        etiqueta(c, v.w - 5 - width(&bolso), 4, &bolso, t.yellow, t.ink);
+        if let Some(s) = chama {
+            etiqueta(c, 5, 16, s, mix(t.orange, t.white, 0.35), t.ink);
+        }
+    }
+}
+
+fn sombra(t: &mut Tela, x: i32, y: i32, w: i32, h: i32, c: Rgb, k: f32) {
+    for yy in y..y + h {
+        for xx in x..x + w {
+            t.mistura(xx, yy, c, k);
+        }
+    }
+}
+
+fn contorno(t: &mut Tela, x: i32, y: i32, s: &str, c: Rgb, ink: Rgb) {
+    for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
+        letras(t, x + dx, y + dy, s, ink);
+    }
+    letras(t, x, y, s, c);
+}
+
+/// Etiqueta escura translúcida: legível sobre qualquer paisagem.
+fn etiqueta(t: &mut Tela, x: i32, y: i32, s: &str, c: Rgb, ink: Rgb) {
+    sombra(t, x - 3, y - 2, width(s) + 5, 11, ink, 0.68);
+    letras(t, x, y, s, c);
+}
+
+/// A luz rasante acende o contorno do trem.
+fn contraluz(px: &mut [Rgb], v: &Vista, cam: i32, comp: i32, sol: f32) {
+    for x in cam.max(0)..(cam + comp).min(v.w) {
+        let mut achou = 0;
+        for y in 0..v.trilho {
+            let p = &mut px[(y * v.w + x) as usize];
+            if *p >> 24 == 255 {
+                *p = mix(*p, 0xffcf70, [0.62, 0.30, 0.14][achou] * sol) | 0xff00_0000;
+                achou += 1;
+                if achou == 3 {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+/// Água rasa entre a via e a janela: o trem passa também de cabeça para baixo.
+fn espelho(px: &mut [Rgb], v: &Vista, dist: i64, agua: Rgb, tempo: f32) {
+    let de = v.trilho + 4;
+    // Numa faixa baixa sobram poucas linhas: cada uma resume mais trem.
+    let salto = (24 / (v.h - de).max(1)).max(2);
+    for x in 0..v.w {
+        let k = onda(dist + i64::from(x), 260, 777);
+        if k < 0.46 {
+            continue;
+        }
+        let margem = ((k - 0.46) * 60.0) as i32;
+        for y in de..v.h.min(de + 1 + margem) {
+            let treme = ((y as f32 * 1.9 + tempo * 2.2).sin() * 1.6) as i32;
+            let origem = v.trilho - 1 - (y - de) * salto;
+            let visto = if origem >= 0 { px[(origem * v.w + (x + treme).clamp(0, v.w - 1)) as usize] } else { 0 };
+            let onda = hash((dist + i64::from(x)).div_euclid(6), i64::from(y) + (tempo * 1.5) as i64 * 40) % 17 == 0;
+            let mut c = if visto >> 24 == 255 { mix(agua, visto, 0.62) } else { agua };
+            if onda {
+                c = mix(c, 0xffffff, 0.35);
+            }
+            px[(y * v.w + x) as usize] = c | 0xff00_0000;
+        }
+    }
+}
+
+/// O morro, a boca de pedra e a galeria com lampiões.
+fn tunel(t: &mut Tela, trilho: i32, de: i64, a: i64, b: i64) {
+    const MORRO: i64 = 86;
+    for x in 0..t.w {
+        let wx = de + i64::from(x);
+        let fora = (a - wx).max(wx - b);
+        if fora >= MORRO {
+            continue;
+        }
+        if fora > 0 {
+            let k = 1.0 - fora as f32 / MORRO as f32;
+            let alto = (k * k * (3.0 - 2.0 * k) * (trilho + 6) as f32 + onda(wx, 9, 751) * 3.0 * k) as i32;
+            for y in (trilho - alto).max(0)..trilho - 1 {
+                let fundo = y - (trilho - alto);
+                let c = if fundo < 2 {
+                    0x7fae62
+                } else if hash(wx / 2, i64::from(y / 2) + 760) % 5 == 0 {
+                    0x3c6a4c
+                } else {
+                    0x4c8056
+                };
+                t.p(x, y, c);
+            }
+            continue;
+        }
+        let boca = (wx - a).min(b - wx);
+        for y in 0..trilho {
+            if boca < 7 {
+                let junta = y % 5 == 0 || (boca + i64::from(y / 5 % 2) * 3) % 6 == 0;
+                t.p(x, y, if junta { 0x6e685e } else { 0xa79f8e });
+            } else {
+                let junta = y % 6 == 0 || (wx + i64::from(y / 6 % 2) * 7) % 14 == 0;
+                t.cru(x, y, if junta { 0x14181d } else { 0x20262d });
+            }
+        }
+        for y in trilho..t.h {
+            t.mistura(x, y, 0x0a0e14, 0.66);
+        }
+        // Lampiões presos na abóbada
+        let q = (wx - a).rem_euclid(120) - 60;
+        if boca > 40 && q.abs() < 26 {
+            let ly = (trilho - 34).max(3);
+            for y in 0..trilho {
+                let d = ((q * q) as f32 + ((y - ly) * (y - ly)) as f32).sqrt() / 26.0;
+                if d < 1.0 {
+                    t.mistura(x, y, 0xffb860, 0.42 * (1.0 - d));
+                }
+            }
+            if q.abs() < 2 {
+                for y in ly - 1..=ly + 1 {
+                    t.cru(x, y, 0xffe6a0);
+                }
+            }
+        }
+    }
+}
+
+/// Alcança a máquina, corre um tempo ao lado dela e cansa.
+fn cachorro(t: &mut Tela, nariz: i32, base: i32, s: f32) {
+    if s < 0.0 {
+        return;
+    }
+    let meta = (nariz - 70) as f32;
+    let x = if s < 5.0 {
+        let k = s / 5.0;
+        -20.0 + (meta + 20.0) * k * (2.0 - k)
+    } else {
+        meta + ((s - 5.0) * 0.9).sin() * 16.0 - (s - 12.0).max(0.0).powi(2) * 45.0
+    } as i32;
+    let q = (s * 11.0) as i32 % 4;
+    let pulo = i32::from(q == 1);
+    let y = base - pulo;
+    let c = 0xb8703c;
+    t.r(x, y - 6, 8, 3, c);
+    t.r(x + 2, y - 6, 3, 2, 0xf4ecdc);
+    t.r(x + 8, y - 8, 4, 3, c);
+    t.r(x + 12, y - 7, 1, 1, 0x263738);
+    t.r(x + 8, y - 9, 1, 2, 0x6a3c20);
+    t.r(x + 10, y - 8, 1, 1, 0x263738);
+    t.r(x + 11, y - 5, 1, 1, 0xe87080);
+    t.r(x - 2, y - 8 + q % 2, 2, 1, c);
+    t.r(x - 1, y - 7, 1, 2, c);
+    let (a, b) = [(0, 7), (-1, 8), (1, 6), (2, 5)][q as usize];
+    for dx in [a, a + 2, b - 1, b + 1] {
+        t.r(x + dx, y - 3, 1, 3 - pulo, 0x8a5028);
+    }
+}

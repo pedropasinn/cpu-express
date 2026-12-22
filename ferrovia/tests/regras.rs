@@ -1,0 +1,400 @@
+use cpu_express::canvas::Canvas;
+use cpu_express::game::{Ask, Key};
+use ferrovia::disco::{Config, Disco};
+use ferrovia::historias::{PESSOAS, Pedido, Quem};
+use ferrovia::ipc::Request;
+use ferrovia::jogo::Jogo;
+use ferrovia::linha::{ESTACOES, N};
+use ferrovia::mundo::{Dia, Evento, Mundo, Projeto};
+use ferrovia::trem::{Carro, FICHAS, Tipo, nota};
+
+const DT: f32 = 1.0 / 30.0;
+
+fn trem(t: &[Tipo]) -> Vec<Carro> {
+    t.iter().map(|t| Carro::novo(*t)).collect()
+}
+
+fn rodar(m: &mut Mundo, segundos: f32, cpu: f32) -> Vec<Evento> {
+    for _ in 0..(segundos / DT) as usize {
+        m.passo(DT, cpu, false);
+    }
+    std::mem::take(&mut m.eventos)
+}
+
+#[test]
+fn fichas_na_ordem_dos_tipos_e_estacoes_em_ordem() {
+    for (i, f) in FICHAS.iter().enumerate() {
+        assert_eq!(f.tipo as usize, i);
+    }
+    for (i, p) in PESSOAS.iter().enumerate() {
+        assert_eq!(p.quem as usize, i);
+    }
+    assert!(ESTACOES.windows(2).all(|w| w[0].km < w[1].km));
+}
+
+#[test]
+fn a_posicao_muda_a_nota() {
+    use Tipo::*;
+    let n = |t: &[Tipo], i| nota(&trem(t), i, false).0;
+    assert_eq!(n(&[Passageiros, Restaurante, Passageiros], 0), 2);
+    assert_eq!(n(&[Cargueiro, Passageiros], 1), -1);
+    assert_eq!(n(&[Cargueiro, Correio], 1), 3);
+    assert_eq!(n(&[Correio, Cargueiro], 0), 0);
+    assert_eq!(n(&[Tanque, Cargueiro], 0), 3);
+    assert_eq!(n(&[Cargueiro, Tanque], 1), -3);
+    assert_eq!(n(&[Gondola, Gondola, Gondola], 1), 4);
+    assert_eq!(n(&[Dormitorio, Restaurante, Passageiros, Correio], 0), 5);
+    assert_eq!(nota(&trem(&[Panoramico]), 0, true).0, 3);
+}
+
+#[test]
+fn sozinho_o_trem_vai_e_volta_e_rende() {
+    let mut m = Mundo::novo(9);
+    let antes = m.moedas;
+    // A linha inteira, ida e volta, com as paradas: perto de uma hora e meia.
+    let ev = rodar(&mut m, 5700.0, 0.15);
+    let chegadas = ev.iter().filter(|e| **e == Evento::Chegou).count();
+    assert!(chegadas >= 2 * (N - 1), "{chegadas}");
+    assert!(m.moedas > antes + 200 && m.moedas < antes + 2500, "{}", m.moedas);
+    assert!(m.valido());
+    assert!(m.capitulos.iter().all(|c| *c == 0), "pessoas esperam pelo jogador");
+}
+
+#[test]
+fn cpu_no_maximo_o_dia_todo_nao_e_estrategia() {
+    let km = |cpu| {
+        let mut m = Mundo::novo(4);
+        rodar(&mut m, 4.0 * 3600.0, cpu);
+        m.km
+    };
+    let (calmo, cheio) = (km(0.1), km(1.0));
+    assert!(cheio / calmo < 1.05, "{calmo} {cheio}");
+    let mut m = Mundo::novo(4);
+    m.media = 0.1;
+    assert!(m.cruzeiro(0.9) > m.cruzeiro(0.1) * 1.3, "um pico precisa ser sentido");
+}
+
+#[test]
+fn com_o_painel_aberto_o_trem_espera_a_decisao() {
+    let mut m = Mundo::novo(2);
+    for _ in 0..20_000 {
+        m.passo(DT, 0.1, true);
+    }
+    assert!(m.parado.is_some());
+    while m.ha_embarque() {
+        let k = (0..m.ofertas.len()).find(|k| m.lugar(&m.ofertas[*k]).is_some()).unwrap();
+        assert!(m.embarcar(k));
+    }
+    for _ in 0..3000 {
+        m.passo(DT, 0.1, true);
+    }
+    assert!(m.parado.is_none() || m.km > 0.0);
+}
+
+/// Toda história precisa ser possível, com um trem que o jogo permite montar.
+#[test]
+fn todas_as_historias_chegam_ao_fim() {
+    let mut m = Mundo::novo(6);
+    m.vagas = 6;
+    for _ in 0..400 {
+        if m.capitulos.iter().all(|c| *c == 4) {
+            break;
+        }
+        if m.parado.is_some() {
+            for k in (0..m.ofertas.len()).rev() {
+                let Some(q) = m.ofertas[k].quem else { continue };
+                use Tipo::*;
+                let livre = m.trem.iter().all(|c| c.lote.is_none());
+                if livre {
+                    let cap = &q.pessoa().capitulos[usize::from(m.capitulos[q as usize])];
+                    m.trem = trem(match cap.pedido {
+                        Pedido::Dormitorio => &[Dormitorio, Correio],
+                        Pedido::Restaurante => &[Restaurante, Passageiros],
+                        _ => &[Panoramico],
+                    });
+                    assert!(m.embarcar(k), "{} não embarcou", q.pessoa().nome);
+                }
+            }
+            m.partir();
+        }
+        while m.parado.is_none() {
+            m.passo(DT, 0.1, false);
+        }
+    }
+    assert_eq!(m.capitulos, vec![4; 5]);
+    assert_eq!(m.maquinas.len(), 6);
+    assert_eq!(m.esperando().count(), 0);
+}
+
+#[test]
+fn comandos_rapidos_ou_falhos_nao_rendem_e_ha_teto() {
+    let mut m = Mundo::novo(1);
+    assert_eq!(m.comando(1.0, true), 0);
+    assert_eq!(m.comando(900.0, false), 0);
+    assert_eq!(m.comando(30.0, true), 6);
+    let total: u32 = (0..100).map(|_| m.comando(9999.0, true)).sum();
+    assert_eq!(total, 11 * 20);
+}
+
+#[test]
+fn historico_antigo_nao_paga_so_commit_novo() {
+    let mut m = Mundo::novo(1);
+    m.eventos.clear();
+    let p = |commits, lido| Projeto { caminho: "/a".into(), nome: "a".into(), commits, lido, ..Projeto::default() };
+    m.projetos.push(p(0, false));
+    let antes = m.moedas;
+    m.projeto(p(500, true));
+    assert_eq!(m.moedas, antes);
+    m.projeto(p(502, true));
+    assert_eq!(m.moedas, antes + 6);
+    assert_eq!(m.eventos.len(), 1);
+    // Reescrever o histórico para menos não quebra nem cobra.
+    m.projeto(p(10, true));
+    assert_eq!(m.moedas, antes + 6);
+}
+
+#[test]
+fn oficina_nao_perde_vagao_nem_carga() {
+    let mut m = Mundo::novo(1);
+    m.moedas = 1000;
+    assert!(m.comprar(Tipo::Tanque));
+    assert_eq!(m.trem.len(), 4);
+    assert!(m.comprar(Tipo::Gondola));
+    assert_eq!(m.patio, vec![Tipo::Gondola], "sem vaga, vai para o pátio");
+    assert!(!m.engatar(Tipo::Gondola));
+    assert!(m.ampliar() && m.engatar(Tipo::Gondola));
+    while m.ampliar() {}
+    assert_eq!(m.vagas, 7);
+    let k = (0..m.ofertas.len()).find(|k| m.lugar(&m.ofertas[*k]).is_some()).unwrap();
+    m.embarcar(k);
+    let i = m.trem.iter().position(|c| c.lote.is_some()).unwrap();
+    assert!(!m.guardar(i), "vagão carregado não sai do trem");
+    m.trem = trem(&[Tipo::Correio]);
+    assert!(!m.guardar(0), "o trem nunca fica vazio");
+}
+
+#[test]
+fn save_volta_igual_e_arquivo_ruim_e_guardado() {
+    let dir = std::env::temp_dir().join(format!("ferrovia-teste-{}", std::process::id()));
+    let mut m = Mundo::novo(8);
+    rodar(&mut m, 200.0, 0.2);
+    let mut d = Disco::novo(&dir);
+    assert!(d.ler().is_none());
+    d.gravar(&m).unwrap();
+    let v = d.ler().unwrap();
+    assert_eq!(serde_json::to_string(&v).unwrap(), serde_json::to_string(&m).unwrap());
+    std::fs::write(dir.join("save.json"), r#"{"versao":1,"mundo":{"pos":99}}"#).unwrap();
+    assert!(d.ler().is_none());
+    assert!(std::fs::read_dir(&dir).unwrap().flatten().any(|e| e.file_name().to_string_lossy().contains("danificado")));
+    std::fs::write(dir.join("save.json"), r#"{"versao":9}"#).unwrap();
+    assert!(d.ler().is_none());
+    d.gravar(&m).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("save.json")).unwrap(), r#"{"versao":9}"#);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_data_vira_a_pagina_do_album() {
+    let mut m = Mundo::novo(1);
+    m.hoje("2026-12-22");
+    m.dia.km = 12.0;
+    m.hoje("2026-12-22");
+    assert!(m.album.is_empty());
+    m.hoje("2026-12-23");
+    assert_eq!((m.album.len(), m.dia.km), (1, 0.0));
+}
+
+#[test]
+fn protocolo_e_configuracao() {
+    for r in [
+        Request::Project { add: true, path: "/home/a b/c".into() },
+        Request::Project { add: false, path: "/x".into() },
+        Request::ParcelEnd { id: 4, code: -1 },
+        Request::Status,
+    ] {
+        assert_eq!(Request::decode(&r.encode()), Some(r));
+    }
+    let c = Config::parse("posicao = \"topo\"\nfps = 999\n");
+    assert!(c.topo && c.fps == 60 && c.som);
+}
+
+/// Teclas ao acaso em todas as telas: nada pode derrubar o jogo.
+#[test]
+fn teclas_ao_acaso_nunca_quebram() {
+    let mut j = Jogo::novo(None, 11);
+    j.mundo.dia = Dia::novo("2026-12-22");
+    j.mundo.moedas = 2000;
+    j.abrir(true);
+    let mut r = cpu_express::rng::Rng::new(1);
+    let mut c = Canvas::new(480, 270);
+    let mut f = Canvas::new(700, 52);
+    let teclas: Vec<Key> =
+        "123456hjklHLt ".chars().map(Key::Char).chain([Key::Enter, Key::Enter, Key::Tab, Key::Up]).collect();
+    for k in 0..2500 {
+        assert_eq!(j.tecla(r.pick(&teclas).unwrap()), Ask::Nothing);
+        j.avancar(0.25);
+        if k % 5 == 0 {
+            j.desenhar_painel(&mut c);
+            j.desenhar_faixa(&mut f);
+        }
+        if k % 3 == 0 {
+            j.clique(r.below(480) as i32, r.below(255) as i32);
+        }
+        if k % 400 == 0 {
+            j.cartas.push((Quem::Lia, 3));
+        }
+    }
+    assert!(j.mundo.valido());
+}
+
+/// Desenha todos os trechos, horas e locomotivas, em faixas de vários tamanhos.
+#[test]
+fn a_cena_inteira_se_desenha() {
+    use cpu_express::canvas::Canvas;
+    use ferrovia::historias::MAQUINAS;
+    use ferrovia::trem::FICHAS;
+    for k in 0..52 {
+        let mut j = ferrovia::jogo::Jogo::novo(None, 3);
+        j.mundo.pos = k % 13;
+        j.mundo.vilas = vec![[0, 5, 14, 40][k % 4]; 14];
+        j.mundo.maquina = MAQUINAS[k % 6];
+        j.mundo.trem = (0..1 + k % 7).map(|i| Carro::novo(FICHAS[(k + i) % 8].tipo)).collect();
+        j.cena.hora = (k * 5 % 24) as f32;
+        j.cena.cpu = 0.9;
+        j.cena.assentar(&j.mundo);
+        let mut f = Canvas::new(320 + k as i32 * 31, 34 + (k as i32 * 7) % 31);
+        for _ in 0..40 {
+            j.cena.passo(1.7, &j.mundo);
+            j.desenhar_faixa(&mut f);
+        }
+    }
+}
+
+/// Em velocidade constante, o chão anda o mesmo tanto a cada quadro, com folga de um pixel da tela,
+/// mesmo quando os quadros chegam em 16 ou 17 ms.
+#[test]
+fn o_cenario_nao_treme() {
+    let mut j = ferrovia::jogo::Jogo::novo(None, 3);
+    j.mundo.pos = 1;
+    j.partir_ja();
+    for _ in 0..400 {
+        j.avancar(0.05);
+    }
+    let linha = |j: &ferrovia::jogo::Jogo| {
+        let f = j.faixa_fina(1280, 38, 2);
+        f.px[(37 * f.w) as usize..].to_vec()
+    };
+    let mut antes = linha(&j);
+    let mut passos = Vec::new();
+    for k in 0..240 {
+        j.avancar(if k % 3 == 0 { 0.016 } else { 0.017 });
+        let agora = linha(&j);
+        let n = (0..12).find(|n| antes[*n..] == agora[..agora.len() - n]).expect("o chão mudou de desenho");
+        passos.push(n);
+        antes = agora;
+    }
+    let (a, b) = (*passos.iter().min().unwrap(), *passos.iter().max().unwrap());
+    assert!(a > 0 && b - a <= 1, "passos entre {a} e {b}");
+}
+
+/// Chega à estação `de` no sentido certo, com a pessoa esperando.
+fn com_reserva(q: Quem, composicao: &[Tipo], patio: &[Tipo]) -> (Mundo, Vec<Evento>) {
+    let mut m = Mundo::novo(5);
+    m.trem = trem(composicao);
+    m.patio = patio.to_vec();
+    m.vagas = 6;
+    let cap = &q.pessoa().capitulos[0];
+    let desce = cap.para > cap.de;
+    // Um trecho antes, para as ofertas nascerem na chegada
+    m.pos = if desce { cap.de.saturating_sub(1) } else { (cap.de + 1).min(N - 1) };
+    m.desce = desce;
+    if m.pos == cap.de {
+        // Ponta da linha: vem do vizinho e vira ali.
+        m.pos = if desce { 1 } else { N - 2 };
+        m.desce = !desce;
+    }
+    m.parado = None;
+    m.feito = 0.0;
+    m.ofertas.clear();
+    assert!(m.reservar(q));
+    let mut ev = Vec::new();
+    for _ in 0..40_000 {
+        m.passo(DT, 0.1, false);
+        ev.append(&mut m.eventos);
+        if ev.contains(&Evento::Partiu) {
+            break;
+        }
+    }
+    (m, ev)
+}
+
+#[test]
+fn quem_reservou_embarca_sozinho_e_nada_se_perde() {
+    use Tipo::*;
+    let todos = [Tanque, Cargueiro, Restaurante, Passageiros, Dormitorio];
+    for p in &PESSOAS {
+        let (m, ev) = com_reserva(p.quem, &todos, &[Panoramico, Correio]);
+        assert!(ev.iter().any(|e| matches!(e, Evento::Embarcou { quem, .. } if *quem == p.quem)), "{}: {ev:?}", p.nome);
+        assert!(m.trem.iter().any(|c| c.lote.as_ref().is_some_and(|l| l.quem == Some(p.quem))));
+        let mut tenho: Vec<usize> = m.trem.iter().map(|c| c.tipo).chain(m.patio.clone()).map(|t| t as usize).collect();
+        let mut tinha: Vec<usize> = todos.into_iter().chain([Panoramico, Correio]).map(|t| t as usize).collect();
+        tenho.sort_unstable();
+        tinha.sort_unstable();
+        assert_eq!(tenho, tinha);
+        assert!(m.valido());
+    }
+}
+
+#[test]
+fn sem_o_vagao_a_reserva_continua_de_pe() {
+    let (m, ev) = com_reserva(Quem::Teo, &[Tipo::Tanque], &[]);
+    assert!(ev.contains(&Evento::Ficou(Quem::Teo)));
+    assert!(m.reservado(Quem::Teo) && m.falta(Quem::Teo).is_some());
+}
+
+#[test]
+fn save_de_antes_das_paradas_novas_carrega() {
+    let mut v = serde_json::to_value(Mundo::novo(3)).unwrap();
+    let o = v.as_object_mut().unwrap();
+    for campo in ["som_faixa", "reservas", "lembrancas", "conversas"] {
+        assert!(o.remove(campo).is_some());
+    }
+    for campo in ["vistos", "postal", "formacao", "maquina"] {
+        assert!(o["dia"].as_object_mut().unwrap().remove(campo).is_some());
+    }
+    let m: Mundo = serde_json::from_value(v).unwrap();
+    assert!(m.valido() && m.reservas.is_empty() && !m.som_faixa);
+}
+
+#[test]
+fn a_plataforma_responde() {
+    let mut j = Jogo::novo(None, 3);
+    j.mundo.dia = Dia::novo("2026-12-22");
+    j.abrir(true);
+    let mut c = Canvas::new(480, 270);
+    let n = j.mundo.ofertas.len();
+    j.cursor.1 = n;
+    j.tecla(Key::Enter);
+    assert!(j.conversa);
+    j.desenhar_painel(&mut c);
+    j.cursor.1 = n + 1;
+    j.tecla(Key::Enter);
+    j.tecla(Key::Enter);
+    assert_eq!(j.mundo.lembrancas, [0], "uma lembrança por parada");
+    j.cursor.1 = n + 2;
+    j.tecla(Key::Enter);
+    assert!(j.mundo.parado.is_none(), "o sino parte");
+    // Cada uma das paradas se desenha, no painel e na faixa
+    let mut f = Canvas::new(1280, 38);
+    for i in 0..N {
+        j.mundo.pos = i;
+        j.mundo.desce = i == 0 || i < N - 1;
+        j.mundo.parado = Some(30.0);
+        j.mundo.feito = 0.0;
+        for _ in 0..4 {
+            j.avancar(0.1);
+            j.desenhar_painel(&mut c);
+            j.desenhar_faixa(&mut f);
+        }
+    }
+}
