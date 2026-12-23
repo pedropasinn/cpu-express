@@ -1,6 +1,7 @@
 use cpu_express::canvas::Canvas;
 use cpu_express::game::{Ask, Key};
 use ferrovia::disco::{Config, Disco};
+use ferrovia::epoca::{self, Epoca};
 use ferrovia::historias::{PESSOAS, Pedido, Quem};
 use ferrovia::ipc::Request;
 use ferrovia::jogo::Jogo;
@@ -375,6 +376,11 @@ fn save_de_antes_das_paradas_novas_carrega() {
         "carimbos",
         "etapas",
         "lidas",
+        "epoca",
+        "ano_fixo",
+        "outro_ano",
+        "no_ano",
+        "anos",
     ] {
         assert!(o.remove(campo).is_some());
     }
@@ -388,6 +394,7 @@ fn save_de_antes_das_paradas_novas_carrega() {
     m.recuperar();
     assert_eq!((m.carimbos.len(), m.voltas), (N - 1, 1), "as entregas antigas contam como paradas");
     assert!(m.valido() && m.reservas.is_empty() && !m.som_faixa);
+    assert_eq!((m.ano(), m.anos_em(0), m.anos_em(3)), (Epoca::Hoje, 8, 0), "o que já tinha carimbo é de hoje");
 }
 
 #[test]
@@ -638,4 +645,76 @@ fn o_diario_se_desenha_em_todas_as_faces() {
     }
     assert_eq!(j.novidades(), 0, "abrir o diário lê as notas");
     assert!(j.mundo.valido());
+}
+
+/// A Serra do Mar em quatro anos: o túnel muda o ano no escuro, sem que a troca apareça na tela.
+#[test]
+fn o_ano_muda_no_escuro() {
+    for largura in [683, 1280, 1920] {
+        let mut j = Jogo::novo(None, 4);
+        j.mundo.hoje("2026-12-22");
+        j.mundo.largura = largura as f32;
+        j.mundo.seguir = false;
+        j.mundo.fixar_ano(Some(Epoca::Abertura));
+        j.mundo.parado = Some(0.1);
+        j.cena.hora = 12.0;
+        j.cena.assentar(&j.mundo);
+        let mut n = 0;
+        while j.mundo.ano() == Epoca::Hoje {
+            j.avancar(1.0 / 60.0);
+            n += 1;
+            assert!(n < 200_000, "largura {largura}: o ano nunca mudou");
+        }
+        let f = j.faixa_fina(largura, 38, 1);
+        for x in [0, largura / 2, largura - 70] {
+            let soma = |x: i32| f.px[x as usize].to_be_bytes()[1..].iter().map(|b| u32::from(*b)).sum::<u32>();
+            let escura = (x..x + 70).map(soma).min().unwrap();
+            assert!(escura < 150, "largura {largura}, coluna {x}: {escura}");
+        }
+        // A próxima parada só chega depois de o trem sair do túnel.
+        while j.mundo.parado.is_none() {
+            j.avancar(1.0 / 60.0);
+        }
+        assert!(!j.cena.no_tunel(), "largura {largura}: parou dentro do túnel");
+        assert_eq!(j.mundo.anos_em(j.mundo.pos), 1);
+    }
+}
+
+/// Sozinho, o condutor mostra os quatro anos; escolhido um, fica nele; com reserva, volta a hoje.
+#[test]
+fn o_condutor_passeia_pelos_anos() {
+    let mut m = Mundo::novo(5);
+    m.seguir = false;
+    let mut vistos = std::collections::BTreeSet::new();
+    for _ in 0..60 * 60 * 60 * 3 {
+        m.passo(DT, 0.1, false);
+        vistos.insert(m.ano());
+    }
+    assert_eq!(vistos.len(), 4, "em três horas passou por {vistos:?}");
+    assert!(m.valido());
+
+    m.fixar_ano(Some(Epoca::Trinta));
+    rodar(&mut m, 1500.0, 0.1);
+    assert_eq!(m.ano(), Epoca::Trinta);
+    rodar(&mut m, 5000.0, 0.1);
+    assert_eq!(m.ano(), Epoca::Trinta, "ano fixado não muda sozinho");
+
+    let q = PESSOAS.iter().map(|p| p.quem).find(|q| m.capitulo(*q).is_some()).expect("alguém ainda viaja");
+    assert!(m.reservar(q) && m.ano_fixo.is_none());
+    rodar(&mut m, 1500.0, 0.1);
+    assert_eq!(m.ano(), Epoca::Hoje, "a reserva traz o trem ao presente");
+}
+
+/// Toda parada da linha tem quem fale em cada ano, e fora dela nada muda.
+#[test]
+fn cada_ano_tem_o_seu_morador() {
+    for e in &linha::achar(PARANA).unwrap().estacoes {
+        for ano in Epoca::TODAS {
+            assert_eq!(epoca::morador(e, ano).is_some(), ano != Epoca::Hoje, "{}", e.nome);
+        }
+    }
+    let mut m = Mundo::novo(2);
+    m.fixar_ano(Some(Epoca::Abertura));
+    assert!(m.mudar_de_linha("bergen") && m.ano() == Epoca::Hoje);
+    assert!(m.mudar_de_linha(PARANA) && m.ano() == Epoca::Abertura);
 }

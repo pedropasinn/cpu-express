@@ -1,4 +1,5 @@
 //! Quem viaja junto, o que espera na plataforma e quem aparece na janela do vagão.
+use crate::epoca::Epoca;
 use crate::figura::{Baixo, Chapeu, Corte, Figura, Objeto, Pose, Roupa, Traje};
 use crate::historias::Quem;
 use crate::paisagem::Tela;
@@ -249,7 +250,7 @@ fn do_grupo(nome: &str, k: i32, s: i64) -> Figura {
 }
 
 /// O grupo ou a carga de uma oferta, de pé na plataforma. `x` é o centro da vaga de largura `w`.
-pub fn grupo(c: &mut Canvas, x: i32, base: i32, w: i32, l: &Lote, t: f32) {
+pub fn grupo(c: &mut Canvas, x: i32, base: i32, w: i32, l: &Lote, t: f32, ano: Epoca) {
     let nome = l.nome.as_str();
     let s = nome.bytes().fold(7i64, |a, b| a * 31 + i64::from(b)) + l.destino as i64;
     if l.especie.gente() {
@@ -259,7 +260,11 @@ pub fn grupo(c: &mut Canvas, x: i32, base: i32, w: i32, l: &Lote, t: f32) {
         let passo = passo.min(27);
         for k in 0..n {
             let meio = x - (n - 1) * passo / 2 + k * passo - 2;
-            do_grupo(nome, k, s).inteira(c, meio, base - (k & 1), Pose::Parado, t + k as f32 * 1.3);
+            let f = do_grupo(nome, k, s);
+            // Noiva, padeiro e enfermeira se vestem do mesmo jeito em qualquer ano.
+            let oficio = matches!(nome, "recém-casados" | "padeiros" | "enfermeiras do plantão" | "um coral");
+            let f = if oficio { f } else { f.na_epoca(ano) };
+            f.inteira(c, meio, base - (k & 1), Pose::Parado, t + k as f32 * 1.3);
         }
         return;
     }

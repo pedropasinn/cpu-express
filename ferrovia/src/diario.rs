@@ -1,5 +1,6 @@
 //! O diário de viagem: o que aconteceu no dia, os carimbos das paradas e o passaporte das ferrovias.
 use crate::atlas;
+use crate::epoca::Epoca;
 use crate::linha::{self, Estacao, Regiao};
 use crate::mundo::{Dia, Mundo, Passagem};
 use crate::ui::{BILHETE, data_extenso};
@@ -63,9 +64,11 @@ fn carimbo(c: &mut Canvas, x: i32, y: i32, e: &Estacao, regiao: Regiao, p: &Pass
             }
         }
     }
-    let hora = relogio(p.hora);
+    let hora = if p.epoca == Epoca::Hoje { relogio(p.hora) } else { p.epoca.curto().into() };
     c.text(x + w - 7 - width(&hora), y + 8, &hora, tinta);
-    let nome = wrap(e.curto, 10);
+    let antigo = crate::placas::nome_antigo(e, p.epoca);
+    let mudou = p.epoca != Epoca::Hoje && antigo != e.nome.to_uppercase();
+    let nome = wrap(if mudou { &antigo } else { e.curto }, 10);
     let topo = if nome.len() > 1 { 20 } else { 25 };
     for (i, s) in nome.iter().take(2).enumerate() {
         c.text_center(x + w / 2, y + topo + i as i32 * 9, &clip_text(s, 10), tinta);
@@ -234,6 +237,10 @@ pub fn passaporte(c: &mut Canvas, x: i32, y: i32, m: &Mundo, cur: usize) -> Vec<
             l.km()
         );
         c.text(14, y0 + 38, &s, n.ink);
+        if let Some(v) = m.anos.get(l.id) {
+            let tem: u32 = v.iter().map(|b| b.count_ones()).sum();
+            c.text_right(w - 14, y0 + 38, &format!("{tem} de {} nos quatro anos", l.n() * 4), n.brown);
+        }
     });
     zonas
 }

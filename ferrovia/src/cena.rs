@@ -3,6 +3,7 @@ use crate::ambiente::Ambiente;
 use crate::camadas::{Fino, Olhar, passo};
 use crate::comboio::{self, Marcha};
 pub use crate::comboio::{MAQUINA, PASSO};
+use crate::epoca::Epoca;
 use crate::estacoes::{self, Espera, PLATAFORMA};
 use crate::figura::{Figura as Pessoa, Pose};
 use crate::gente;
@@ -146,6 +147,7 @@ impl Default for Cena {
             troca: 1.0,
             lugar: [Lugar {
                 vista: vista::Vista::Metropole,
+                epoca: Epoca::Hoje,
                 semente: 0,
                 flora: Flora::Sul,
                 neve: false,
@@ -196,6 +198,7 @@ fn lugar_do_dia(m: &Mundo, trecho: usize, perto: usize) -> Lugar {
     let var = ((hash(dia, 500 + semente) as i64 % 4 + parte * [1, 3][(hash(dia, 540) % 2) as usize]) % 4) as u8;
     Lugar {
         vista: l.vista(trecho),
+        epoca: m.ano(),
         semente,
         flora: l.flora(trecho),
         neve: l.neva(trecho, mes),
@@ -363,7 +366,7 @@ impl Cena {
                 self.aviso = None;
             }
         }
-        if let Some((cx, cy)) = m.maquina.chamine() {
+        if let Some((cx, cy)) = m.tracao().chamine() {
             // Fumaça segue a CPU: em repouso, um fio; compilando, uma nuvem.
             // Na subida da serra a máquina bufa, com CPU ou sem.
             self.folga += dt * (2.0 + 26.0 * self.cpu + 9.0 * m.esforco()) * (0.35 + m.vel / 90.0);
@@ -527,7 +530,7 @@ impl Cena {
 
     /// O maquinista puxa a corda: uma nuvem branca sai da chaminé.
     pub fn apitar(&mut self, m: &Mundo) {
-        let (cx, cy) = m.maquina.chamine().unwrap_or((60, 26));
+        let (cx, cy) = m.tracao().chamine().unwrap_or((60, 26));
         let x = (cx + m.trem.len() as i32 * PASSO) as f32;
         for _ in 0..22 {
             let (vx, vy) = (self.rng.range(-14.0, 14.0) - m.vel * 0.4, self.rng.range(6.0, 24.0));
@@ -543,7 +546,7 @@ impl Cena {
         Ambiente {
             volume,
             vel: m.vel,
-            vapor: if m.maquina.a_vapor() { 1.0 } else { 0.25 },
+            vapor: if m.tracao().a_vapor() { 1.0 } else { 0.25 },
             esforco: m.esforco(),
             chuva: match self.depois {
                 Weather::Rain => 0.7,
@@ -555,6 +558,8 @@ impl Cena {
             mata: if v.mata() { 1.0 } else { 0.5 },
             noite: liga(self.noite()),
             tunel: liga(self.no_tunel()),
+            diesel: liga(m.tracao() == crate::historias::Maquina::Porto),
+            madeira: liga(m.ano() < Epoca::Sessenta),
         }
     }
 
@@ -572,6 +577,7 @@ impl Cena {
         if m.parado.is_some() && !self.andantes.is_empty() {
             nota += 1;
         }
+        let onde = if m.ano() == Epoca::Hoje { onde } else { format!("{onde}, {}", m.ano().nome()) };
         let mut s = format!("{onde}, {}h{:02}.", self.hora as i32, (self.hora.fract() * 60.0) as i32);
         nota += (sol_baixo(self.hora, self.lugar[1].clima) * 3.0) as i32;
         if self.cruza.is_some_and(|(x, _)| x > -700.0 && x < 700.0) {
@@ -808,7 +814,7 @@ impl Cena {
         if aceso {
             t2.cru(cauda - 1, v.trilho - 11, 0xff7060);
         }
-        comboio::maquina(&mut t2, cam + m.trem.len() as i32 * PASSO, v.trilho, m.maquina, marcha);
+        comboio::maquina(&mut t2, cam + m.trem.len() as i32 * PASSO, v.trilho, m.tracao(), marcha);
         let agua = t2.cor(0x7fb4bc);
         let sol = if tunel { 0.0 } else { sol_baixo(o.hora, o.clima) };
         if sol > 0.05 {
@@ -1001,7 +1007,7 @@ impl Cena {
                 }
             }
         };
-        if m.maquina.a_vapor() {
+        if m.tracao().a_vapor() {
             let brasa = 0.12 + 0.30 * self.cpu + 0.05 * (self.tempo * 9.0).sin();
             brilho(c, cam + comp - MAQUINA + 41, v.trilho - 6, 11, brasa, 0xffa040);
         }
@@ -1033,14 +1039,15 @@ impl Cena {
     /// O que a faixa conta de relance: para onde vai, o que tem no bolso e se alguém espera.
     fn placar(&self, c: &mut Tela, v: &Vista, m: &Mundo, pausado: bool, chama: Option<&str>) {
         let t = &self.cor;
+        let ano = if m.ano() == Epoca::Hoje { String::new() } else { format!("{} ", m.ano().curto()) };
         let rumo = if pausado {
             "pausado".to_string()
         } else if let Some(s) = m.parado {
-            format!("{} {}s", m.aqui().nome, s.ceil().min(PARADA * 2.0) as i32)
+            format!("{ano}{} {}s", m.aqui().nome, s.ceil().min(PARADA * 2.0) as i32)
         } else {
             let s = m.falta_s().ceil() as i32;
             let falta = if s >= 60 { format!("{} min", (s + 30) / 60) } else { format!("{s}s") };
-            format!("→ {} {falta}", m.rumo())
+            format!("{ano}→ {} {falta}", m.rumo())
         };
         etiqueta(c, 5, 4, &rumo, t.white, t.ink);
         let bolso = format!("{}◆", m.moedas);

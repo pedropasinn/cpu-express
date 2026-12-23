@@ -25,6 +25,10 @@ pub struct Ambiente {
     pub mata: f32,
     pub noite: f32,
     pub tunel: f32,
+    /// Motor a óleo: um ronco contínuo no lugar das baforadas.
+    pub diesel: f32,
+    /// Vagão de tábua, que range nas curvas.
+    pub madeira: f32,
 }
 
 impl Ambiente {
@@ -40,6 +44,8 @@ impl Ambiente {
             (&mut self.mata, a.mata),
             (&mut self.noite, a.noite),
             (&mut self.tunel, a.tunel),
+            (&mut self.diesel, a.diesel),
+            (&mut self.madeira, a.madeira),
         ] {
             *x += (y - *x) * k;
         }
@@ -73,7 +79,7 @@ pub struct Mesa {
     agora: Ambiente,
     alvo: Ambiente,
     f: [Filtro; 9],
-    g: [Giro; 6],
+    g: [Giro; 9],
     /// Pixels até a próxima emenda e a próxima baforada.
     emenda: f32,
     bafo: f32,
@@ -152,6 +158,18 @@ impl Mesa {
         let puf = self.f[3].passa(r, 0.09 - 0.04 * a.esforco);
         v += puf * self.sopro * a.vapor * (0.12 + 0.26 * a.esforco);
 
+        // Diesel: dois tons graves que quase coincidem, e sobem com o esforço
+        if a.diesel > 0.01 {
+            let hz = 41.0 + 9.0 * anda + 8.0 * a.esforco;
+            let motor = self.g[6].passa(hz) + 0.7 * self.g[7].passa(hz * 1.52);
+            v += (motor * 1.6).tanh() * a.diesel * (0.012 + 0.012 * anda + 0.010 * a.esforco);
+        }
+        // Madeira: um rangido curto e raro, mais frequente em movimento
+        if a.madeira > 0.01 {
+            let balanco = self.g[8].passa(0.31 + 0.1 * anda).max(0.0).powi(14);
+            v += grave * balanco * a.madeira * anda.min(1.0) * 0.9;
+        }
+
         // Chuva: véu agudo e pingos no vidro
         let fino = r - self.f[4].passa(r, 0.35);
         v += fino * 0.085 * a.chuva * (1.0 - 0.9 * a.tunel);
@@ -192,6 +210,27 @@ impl Mesa {
         // Tudo passa por uma parede fina: estamos do lado de dentro
         self.f[8].passa(v, 0.42) * a.volume
     }
+}
+
+/// O efeito como soa neste trem: o diesel buzina onde o vapor apita.
+pub fn efeito(s: Sound, a: &Ambiente, rng: &mut Rng) -> Vec<f32> {
+    if s != Sound::Whistle || a.diesel < 0.5 {
+        return synth(s, rng);
+    }
+    // Três cornetas em acorde, um toque curto e um longo
+    let mut v = vec![0.0f32; TAXA * 12 / 10];
+    let mut lp = Filtro::default();
+    for (i, x) in v.iter_mut().enumerate() {
+        let t = i as f32 / TAXA as f32;
+        let forca = [(0.0, 0.22), (0.34, 0.78)].iter().fold(0.0f32, |f, (de, dura)| {
+            let k = t - de;
+            f.max((k / 0.03).min((dura - k) / 0.09).clamp(0.0, 1.0))
+        });
+        let acorde: f32 =
+            [277.0, 329.6, 415.3].iter().map(|f| ((f * t * std::f32::consts::TAU).sin() * 2.6).tanh()).sum();
+        *x = lp.passa(acorde, 0.16) * forca * 0.13;
+    }
+    v
 }
 
 enum Recado {
@@ -260,7 +299,7 @@ fn toca(mut filho: Child, rx: &Receiver<Recado>, inicio: Ambiente) {
     while fim != Some(0) {
         loop {
             match rx.try_recv() {
-                Ok(Recado::Efeito(s)) if vozes.len() < 8 => vozes.push((synth(s, &mut rng), 0)),
+                Ok(Recado::Efeito(s)) if vozes.len() < 8 => vozes.push((efeito(s, &mesa.alvo, &mut rng), 0)),
                 Ok(Recado::Efeito(_)) => {}
                 Ok(Recado::Clima(a)) => mesa.alvo(a),
                 Err(TryRecvError::Empty) => break,

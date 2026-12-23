@@ -1,5 +1,6 @@
 //! Quem aparece no jogo: um traje descrito em palavras vira uma pessoa desenhada pixel a pixel.
 //! A mesma pessoa tem dois tamanhos: inteira, no painel, e miúda, na faixa.
+use crate::epoca::Epoca;
 use crate::historias::Quem;
 use crate::paisagem::Tela;
 use cpu_express::canvas::Canvas;
@@ -35,7 +36,7 @@ palavras!(Baixo {
     Calca "calca", Saia "saia", SaiaLonga "saialonga", Bermuda "bermuda", Botas "botas",
 });
 palavras!(Chapeu {
-    Nada "nada", Palha "palha", Boina "boina", Quepe "quepe", Bone "bone", Feltro "feltro", Gorro "gorro",
+    Cartola "cartola", Nada "nada", Palha "palha", Boina "boina", Quepe "quepe", Bone "bone", Feltro "feltro", Gorro "gorro",
     Couro "couro", Cozinheiro "cozinheiro", Lenco "lenco", Cowboy "cowboy", Capacete "capacete",
 });
 palavras!(Objeto {
@@ -218,6 +219,7 @@ impl Figura {
         match self.traje.chapeu {
             Chapeu::Nada => self.cabelo,
             Chapeu::Palha => 0xe9cf8c,
+            Chapeu::Cartola => 0x24262c,
             Chapeu::Quepe => mix(self.roupa, 0x1c2a48, 0.55),
             Chapeu::Feltro => [0x6a5040, 0x4c5660, 0x7a6a4c][(self.roupa >> 5) as usize % 3],
             Chapeu::Couro => 0xa86c40,
@@ -232,6 +234,94 @@ impl Figura {
 
     /// Miúda: 11 pixels de altura e o chapéu. `x` é a esquerda de um corpo de 5.
     pub fn mini(&self, p: &mut Tela, x: i32, base: i32, pose: Pose, t: f32) {
+        if p.epoca != Epoca::Hoje {
+            let f = self.na_epoca(p.epoca);
+            return f.miuda(p, x, base, pose, t);
+        }
+        self.miuda(p, x, base, pose, t);
+    }
+
+    /// Pelo que veste e pelo cabelo; decide só o figurino de outros anos.
+    pub fn feminina(&self) -> bool {
+        use Corte::{Chanel, Coque, Longo, Ondulado, Rabo, Trancas};
+        matches!(self.traje.baixo, Baixo::Saia | Baixo::SaiaLonga)
+            || matches!(self.traje.corte, Longo | Coque | Chanel | Trancas | Rabo | Ondulado)
+    }
+
+    /// A mesma pessoa, vestida como se vestia então.
+    #[must_use]
+    pub fn na_epoca(&self, e: Epoca) -> Self {
+        let k = i64::from(self.roupa ^ self.pele << 3 ^ self.cabelo << 1) + self.traje.corte as i64 * 77;
+        let de = |i: i64, n: usize| (hash(k, 8310 + i) >> 9) as usize % n;
+        let mut f = *self;
+        let mulher = self.feminina();
+        let t = &mut f.traje;
+        let uniforme = t.roupa == Roupa::Uniforme;
+        match e {
+            Epoca::Hoje => return f,
+            Epoca::Abertura => {
+                const TONS: [Rgb; 7] = [0x4a4038, 0x6a4a3c, 0x3c4654, 0x7a6248, 0x5c3a40, 0x4c5a48, 0x8a7a64];
+                if mulher {
+                    t.corte = if de(0, 4) == 0 { Corte::Trancas } else { Corte::Coque };
+                    t.roupa = [Roupa::Vestido, Roupa::Vestido, Roupa::Avental][de(1, 3)];
+                    t.baixo = Baixo::SaiaLonga;
+                    t.chapeu = [Chapeu::Lenco, Chapeu::Lenco, Chapeu::Palha, Chapeu::Nada][de(2, 4)];
+                } else if !uniforme {
+                    t.corte = if matches!(t.corte, Corte::Espetado | Corte::Black) { Corte::Curto } else { t.corte };
+                    t.roupa = [Roupa::Colete, Roupa::Paleto, Roupa::Camisa, Roupa::Casaco][de(1, 4)];
+                    t.baixo = if de(3, 2) == 0 { Baixo::Botas } else { Baixo::Calca };
+                    t.chapeu = match (t.roupa, de(2, 4)) {
+                        (Roupa::Paleto, 0..=2) => Chapeu::Cartola,
+                        (_, 0) => Chapeu::Palha,
+                        (_, 1) => Chapeu::Boina,
+                        _ => Chapeu::Feltro,
+                    };
+                    t.mais.barba |= !t.mais.crianca && de(4, 2) == 0;
+                }
+                if !uniforme {
+                    f.roupa = TONS[de(5, 7)];
+                }
+            }
+            Epoca::Trinta => {
+                const TONS: [Rgb; 7] = [0x5a6470, 0x7a5c48, 0x8a7c64, 0x4c5c50, 0x7c4448, 0x9a8c78, 0x46506a];
+                if mulher {
+                    t.corte = [Corte::Chanel, Corte::Ondulado, Corte::Coque][de(0, 3)];
+                    t.roupa = [Roupa::Vestido, Roupa::Vestido, Roupa::Casaco][de(1, 3)];
+                    t.baixo = if de(3, 2) == 0 { Baixo::Saia } else { Baixo::SaiaLonga };
+                    t.chapeu = [Chapeu::Boina, Chapeu::Nada, Chapeu::Feltro][de(2, 3)];
+                } else if !uniforme {
+                    t.corte = Corte::Repartido;
+                    t.roupa = [Roupa::Paleto, Roupa::Paleto, Roupa::Colete, Roupa::Casaco][de(1, 4)];
+                    t.baixo = Baixo::Calca;
+                    t.chapeu = [Chapeu::Feltro, Chapeu::Feltro, Chapeu::Boina, Chapeu::Palha][de(2, 4)];
+                    t.mais.gravata = de(4, 2) == 0;
+                }
+                if !uniforme {
+                    f.roupa = TONS[de(5, 7)];
+                }
+            }
+            Epoca::Sessenta => {
+                const TONS: [Rgb; 7] = [0xe08a4c, 0x4c9aa4, 0xe4c454, 0xd46a7c, 0x5c8a5c, 0xeae0c8, 0x4c6aa0];
+                if mulher {
+                    t.corte = [Corte::Chanel, Corte::Chanel, Corte::Rabo][de(0, 3)];
+                    t.roupa = [Roupa::Vestido, Roupa::Vestido, Roupa::Sueter][de(1, 3)];
+                    t.baixo = Baixo::Saia;
+                    t.chapeu = if de(2, 4) == 0 { Chapeu::Lenco } else { Chapeu::Nada };
+                } else if !uniforme {
+                    t.corte = [Corte::Repartido, Corte::Curto][de(0, 2)];
+                    t.roupa = [Roupa::Camisa, Roupa::Paleto, Roupa::Sueter, Roupa::Listrada][de(1, 4)];
+                    t.baixo = Baixo::Calca;
+                    t.chapeu = if de(2, 5) == 0 { Chapeu::Feltro } else { Chapeu::Nada };
+                }
+                if !uniforme {
+                    f.roupa = TONS[de(5, 7)];
+                }
+            }
+        }
+        f
+    }
+
+    fn miuda(&self, p: &mut Tela, x: i32, base: i32, pose: Pose, t: f32) {
         let tr = &self.traje;
         let base0 = base;
         let passo = pose == Pose::Anda && (t * 7.0) as i32 % 2 == 0;
@@ -325,6 +415,11 @@ impl Figura {
         let c = self.cor_do_chapeu();
         match tr.chapeu {
             Chapeu::Nada => {}
+            Chapeu::Cartola => {
+                p.r(x, y, 6, 1, c);
+                p.r(x + 1, y - 3, 3, 3, c);
+                p.r(x + 1, y - 1, 3, 1, 0x8a7a6a);
+            }
             Chapeu::Palha | Chapeu::Feltro | Chapeu::Cowboy | Chapeu::Couro => {
                 p.r(x - 1, y, 7, 1, c);
                 p.r(x + 1, y - 1, 3, 1, luz(c));
@@ -1234,6 +1329,12 @@ impl Folha {
         };
         match h {
             Chapeu::Nada => {}
+            Chapeu::Cartola => {
+                copa(self, &[6, 5, 5, 5, 5, 5, 5], -8);
+                self.meia(y - 1, 5, 0x8a7a6a);
+                self.meia(y, 9, c);
+                self.meia(y + 1, 8, e);
+            }
             Chapeu::Palha => {
                 copa(self, &[4, 5, 5, 5, 5], -4);
                 self.meia(y, 5, vivo(f.roupa, 2));

@@ -6,6 +6,7 @@ pub mod cena;
 pub mod comboio;
 pub mod diario;
 pub mod disco;
+pub mod epoca;
 pub mod estacoes;
 pub mod figura;
 pub mod gente;

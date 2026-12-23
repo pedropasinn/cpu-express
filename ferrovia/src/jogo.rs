@@ -5,12 +5,13 @@ use crate::camadas::Fino;
 use crate::cena::{Cena, Comando, Vista};
 use crate::diario;
 use crate::disco::{self, Disco};
+use crate::epoca::Epoca;
 use crate::historias::{PESSOAS, Quem};
-use crate::linha::Regiao;
+use crate::linha::{PARANA, Regiao};
 use crate::mundo::{Dia, Evento, Mundo, Postal, Projeto};
 use crate::sistema;
 use crate::trem::{FICHAS, Tipo};
-use crate::ui::{self, Alvo};
+use crate::ui::{self, Alvo, maiuscula};
 use cpu_express::canvas::Canvas;
 use cpu_express::game::{Ask, Key, Sound};
 use cpu_express::machine::Machine;
@@ -348,7 +349,7 @@ impl Jogo {
 
     fn reagir(&mut self, e: Evento) {
         match e {
-            Evento::Seguiu => {
+            Evento::Seguiu | Evento::Voltou => {
                 self.conversa = false;
                 self.cena.apitar(&self.mundo);
                 self.cena.sair_da_linha(&self.mundo);
@@ -357,10 +358,16 @@ impl Jogo {
                     self.cursor = (0, 0);
                 }
             }
+            Evento::Ano(e) => {
+                self.cena.baldear(&self.mundo);
+                self.cena.avisar(format!("{}: {}", maiuscula(e.nome()), self.mundo.l().nome), true);
+            }
             Evento::Baldeou => {
                 self.cena.baldear(&self.mundo);
                 let l = self.mundo.l();
-                self.cena.avisar(format!("{}: {}", l.regiao.nome(), l.nome), true);
+                let ano = self.mundo.ano();
+                let onde = if ano == Epoca::Hoje { l.regiao.nome().into() } else { maiuscula(ano.nome()) };
+                self.cena.avisar(format!("{onde}: {}", l.nome), true);
             }
             Evento::Chegou => {
                 self.cena.receber(&self.mundo);
@@ -620,6 +627,10 @@ impl Jogo {
                     self.sons.push(Sound::Select);
                     self.salvar();
                 }
+                _ if k == Key::Char('e') && self.mundo.linha == PARANA => {
+                    let n = self.mundo.ano_fixo.map_or(0, |e| e as usize + 1);
+                    self.fixar_ano(Epoca::TODAS.get(n).copied());
+                }
                 _ if k == Key::Enter => self.confirmar(),
                 None if esq || dir => self.coluna(dir, self.mundo.n()),
                 _ => {}
@@ -655,6 +666,12 @@ impl Jogo {
             }
             _ => {}
         }
+    }
+
+    fn fixar_ano(&mut self, e: Option<Epoca>) {
+        self.mundo.fixar_ano(e);
+        self.sons.push(Sound::Select);
+        self.salvar();
     }
 
     /// Abre o atlas numa região, já na linha em que o trem está.
@@ -721,7 +738,10 @@ impl Jogo {
                     if mudou {
                         self.cena.assentar(&self.mundo);
                         self.cena.receber(&self.mundo);
-                        self.cena.avisar(self.mundo.l().nome.to_string(), true);
+                        let ano = self.mundo.ano();
+                        let s = self.mundo.l().nome.to_string();
+                        let s = if ano == Epoca::Hoje { s } else { format!("{}: {s}", maiuscula(ano.nome())) };
+                        self.cena.avisar(s, true);
                         self.pausado = false;
                     }
                     self.ir(if mudou { Aba::Viagem } else { Aba::Mapa });
@@ -759,6 +779,7 @@ impl Jogo {
             Some(Alvo::Tecla(k)) => return self.tecla(k),
             Some(Alvo::Aba(a)) => self.ir(a),
             Some(Alvo::Regiao(r)) => self.regiao(r),
+            Some(Alvo::Ano(e)) => self.fixar_ano(e),
             Some(Alvo::Vagao(i)) => {
                 self.ir(Aba::Trem);
                 self.cursor = (0, i.min(self.mundo.trem.len() - 1));

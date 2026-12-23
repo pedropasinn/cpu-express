@@ -1,4 +1,5 @@
 //! A viagem inteira, sem tela nem relógio próprio: recebe tempo e carga da máquina.
+use crate::epoca::Epoca;
 use crate::historias::{Maquina, PESSOAS, Pedido, Quem};
 use crate::linha::{self, Estacao, Linha, PARANA};
 use crate::momentos::Momento;
@@ -19,6 +20,8 @@ pub const CRESCE: [u32; 3] = [3, 8, 16];
 const FRETE: f32 = 2.2;
 /// Linhas seguidas numa região antes de o condutor mudar de ares.
 const ETAPAS: u32 = 3;
+/// Paradas num mesmo ano antes de o condutor procurar outro.
+const NO_ANO: u32 = 5;
 const PAGOS_POR_DIA: u32 = 12;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -27,6 +30,10 @@ pub enum Evento {
     Partiu,
     /// Fim da linha: o trem saiu rumo a outra ferrovia.
     Seguiu,
+    /// Saiu desta parada por um túnel que dá em outro ano.
+    Voltou,
+    /// No meio do túnel, o ano mudou.
+    Ano(Epoca),
     /// No meio do túnel, a outra ferrovia começa.
     Baldeou,
     Entrega {
@@ -92,6 +99,7 @@ pub struct Passagem {
     pub linha: String,
     pub pos: usize,
     pub hora: f32,
+    pub epoca: Epoca,
     /// Primeira vez do trem nesta estação.
     pub nova: bool,
 }
@@ -166,6 +174,18 @@ pub struct Mundo {
     pub vagas: usize,
     pub moedas: u32,
     pub maquina: Maquina,
+    /// O ano em que o trem está, na linha que tem outros anos.
+    pub epoca: Epoca,
+    /// O ano que você escolheu; sem escolha, o condutor muda de vez em quando.
+    pub ano_fixo: Option<Epoca>,
+    /// O ano do outro lado do túnel, enquanto o trem vai para ele.
+    pub outro_ano: Option<Epoca>,
+    /// Paradas feitas desde a última mudança de ano.
+    pub no_ano: u32,
+    /// Por linha, os anos em que se parou em cada estação: um bit para cada.
+    /// Vazio num save antigo: aí todo carimbo que já existe é de hoje.
+    #[serde(default)]
+    pub anos: BTreeMap<String, Vec<u8>>,
     pub maquinas: Vec<Maquina>,
     pub vilas: Vec<u32>,
     pub ofertas: Vec<Lote>,
@@ -233,6 +253,11 @@ impl Mundo {
             vagas: 4,
             moedas: 60,
             maquina: Maquina::Aurora,
+            epoca: Epoca::Hoje,
+            ano_fixo: None,
+            outro_ano: None,
+            no_ano: 0,
+            anos: BTreeMap::new(),
             maquinas: vec![Maquina::Aurora],
             vilas: vec![0; linha::achar(PARANA).map_or(0, Linha::n)],
             ofertas: Vec::new(),
@@ -303,6 +328,71 @@ impl Mundo {
             && self.reservas.len() <= PESSOAS.len()
     }
 
+    /// A máquina que puxa o trem neste ano: a sua, hoje; a da linha, em outros tempos.
+    pub fn tracao(&self) -> Maquina {
+        match self.ano() {
+            Epoca::Hoje => self.maquina,
+            Epoca::Sessenta => Maquina::Porto,
+            Epoca::Abertura | Epoca::Trinta => Maquina::Pedreiras,
+        }
+    }
+    /// Só a Serra do Mar tem outros anos, por enquanto.
+    pub fn ano(&self) -> Epoca {
+        if self.l().id == PARANA { self.epoca } else { Epoca::Hoje }
+    }
+    /// Anos já carimbados numa parada desta linha: um bit para cada.
+    pub fn anos_em(&self, i: usize) -> u8 {
+        self.anos.get(&self.linha).and_then(|v| v.get(i)).copied().unwrap_or(0)
+            | u8::from(self.carimbos.contains(&(i as u8)) && !self.anos.contains_key(&self.linha)) << Epoca::Hoje as u8
+    }
+    /// O ano menos visto, que não o de agora. No empate, o mais antigo.
+    fn ano_menos_visto(&self) -> Epoca {
+        let n = linha::achar(PARANA).map_or(0, Linha::n);
+        let vistos = |e: Epoca| {
+            let v = self.anos.get(PARANA);
+            (0..n).filter(|i| v.and_then(|v| v.get(*i)).is_some_and(|b| b >> e as u8 & 1 == 1)).count()
+        };
+        Epoca::TODAS.into_iter().filter(|e| *e != self.epoca).min_by_key(|e| vistos(*e)).unwrap_or_default()
+    }
+    fn alguem_a_bordo(&self) -> bool {
+        self.trem.iter().filter_map(|c| c.lote.as_ref()).any(|l| l.quem.is_some())
+    }
+    /// Para que ano o próximo túnel leva, se leva. Quem tem reserva espera no presente.
+    fn ano_seguinte(&mut self) -> Option<Epoca> {
+        if self.linha != PARANA || self.alguem_a_bordo() {
+            return None;
+        }
+        // O túnel precisa cobrir a tela inteira na troca e acabar antes da próxima parada.
+        if self.trecho_km() * self.px_km() < self.largura * 2.0 + 500.0 {
+            return None;
+        }
+        let quer = match self.ano_fixo {
+            Some(e) => e,
+            None if !self.reservas.is_empty() => Epoca::Hoje,
+            // O presente é a casa: de cada visita ao passado o trem volta para cá. O túnel varia.
+            None if self.no_ano >= NO_ANO && self.vista().montanha() && self.rng.chance(0.4) => {
+                if self.epoca == Epoca::Hoje { self.ano_menos_visto() } else { Epoca::Hoje }
+            }
+            None => self.epoca,
+        };
+        (quer != self.epoca).then_some(quer)
+    }
+    /// Você escolhe o ano; `None` devolve a escolha ao condutor.
+    pub fn fixar_ano(&mut self, e: Option<Epoca>) {
+        self.ano_fixo = e;
+    }
+    /// O ano em que o trem entra na linha que tem outros anos.
+    fn abrir_ano(&mut self) {
+        self.outro_ano = None;
+        self.no_ano = 0;
+        if self.linha == PARANA {
+            self.epoca = match self.ano_fixo {
+                Some(e) => e,
+                None if !self.reservas.is_empty() => Epoca::Hoje,
+                None => self.ano_menos_visto(),
+            };
+        }
+    }
     /// A linha em que o trem roda. Um nome desconhecido, de um save de outra versão, cai no Paraná.
     pub fn l(&self) -> &'static Linha {
         linha::achar(&self.linha).unwrap_or(&linha::linhas()[0])
@@ -337,6 +427,7 @@ impl Mundo {
     pub fn mudar_de_linha(&mut self, id: &str) -> bool {
         let Some(nova) = linha::achar(id).filter(|l| l.id != self.linha) else { return false };
         self.trocar(nova);
+        self.abrir_ano();
         self.etapas = 1;
         self.ligacao = None;
         self.roteiro.retain(|r| r != id);
@@ -393,6 +484,9 @@ impl Mundo {
         if let Some(l) = self.roteiro.iter().find_map(|id| linha::achar(id).filter(|l| l.id != self.linha)) {
             return Some(l);
         }
+        if !self.reservas.is_empty() && self.linha != PARANA {
+            return linha::achar(PARANA);
+        }
         let aqui = self.aqui();
         linha::linhas().iter().filter(|l| l.id != self.linha).min_by_key(|l| {
             let muda = self.etapas >= ETAPAS;
@@ -411,8 +505,10 @@ impl Mundo {
     /// Para onde o trem vai ao sair desta parada, se a linha acaba aqui.
     /// Com alguém de nome a bordo ou com reserva, ele não abandona a linha.
     pub fn segue(&self) -> Option<&'static Linha> {
-        let livre =
-            self.reservas.is_empty() && self.trem.iter().filter_map(|c| c.lote.as_ref()).all(|l| l.quem.is_none());
+        // Quem reservou só existe hoje, na linha do Paraná: num ano fixado ou longe dali, nada a esperar.
+        let espera =
+            !self.reservas.is_empty() && self.linha == PARANA && self.ano_fixo.unwrap_or_default() == Epoca::Hoje;
+        let livre = !espera && !self.alguem_a_bordo();
         if self.seguir && livre && self.ponta() && self.origem != self.pos { self.linha_seguinte() } else { None }
     }
 
@@ -456,6 +552,7 @@ impl Mundo {
         let volta = aqui.longe(&nova.estacoes[fim]) < aqui.longe(&nova.estacoes[0]);
         let mesma = nova.regiao == self.l().regiao;
         self.trocar(nova);
+        self.abrir_ano();
         (self.pos, self.desce) = if volta { (fim, false) } else { (0, true) };
         self.origem = self.pos;
         self.etapas = if mesma { self.etapas + 1 } else { 1 };
@@ -478,9 +575,9 @@ impl Mundo {
         if id == self.linha { self.lembrancas.len() } else { self.guardadas.get(id).map_or(0, |g| g.lembrancas.len()) }
     }
 
-    /// As cinco pessoas do caderno moram na linha do Paraná.
+    /// As cinco pessoas do caderno moram na linha do Paraná, hoje.
     pub fn em_casa(&self) -> bool {
-        self.linha == PARANA
+        self.linha == PARANA && self.epoca == Epoca::Hoje
     }
 
     /// A próxima parada. Recém-chegado de outra linha, com `feito` negativo, é a própria ponta.
@@ -567,6 +664,16 @@ impl Mundo {
                 }
             }
         }
+        if let Some(e) = self.outro_ano.filter(|_| self.feito * self.px_km() >= self.passagem().0) {
+            (self.epoca, self.outro_ano, self.no_ano) = (e, None, 0);
+            let texto = if e == Epoca::Hoje {
+                "De volta a hoje.".into()
+            } else {
+                format!("Do outro lado do túnel: {}.", e.nome())
+            };
+            self.anotar(texto);
+            self.eventos.push(Evento::Ano(e));
+        }
         if self.ligacao.is_some() {
             if self.feito * self.px_km() >= self.passagem().0 {
                 self.baldear();
@@ -580,6 +687,7 @@ impl Mundo {
         self.pos = self.proxima();
         self.feito = 0.0;
         self.vel = 0.0;
+        self.no_ano += 1;
         self.carimbar();
         if self.ponta() {
             self.desce = self.pos == 0;
@@ -643,19 +751,36 @@ impl Mundo {
             }
             self.parado = None;
             self.ofertas.clear();
-            self.eventos.push(if self.ligacao.is_some() { Evento::Seguiu } else { Evento::Partiu });
+            self.outro_ano = if self.ligacao.is_none() { self.ano_seguinte() } else { None };
+            self.eventos.push(match (&self.ligacao, self.outro_ano) {
+                (Some(_), _) => Evento::Seguiu,
+                (_, Some(_)) => Evento::Voltou,
+                _ => Evento::Partiu,
+            });
         }
     }
 
     /// Bate o carimbo desta estação no diário.
     fn carimbar(&mut self) {
-        let nova = !self.carimbos.contains(&(self.pos as u8));
-        if nova {
+        let mut nova = !self.carimbos.contains(&(self.pos as u8));
+        if self.linha == PARANA {
+            // Saves de antes dos outros anos: o que já tem carimbo é de hoje.
+            let mut anos = self.anos.remove(PARANA).unwrap_or_default();
+            if anos.len() != self.n() {
+                anos = (0..self.n()).map(|i| self.anos_em(i)).collect();
+            }
+            let bit = 1u8 << self.epoca as u8;
+            nova |= anos[self.pos] & bit == 0;
+            anos[self.pos] |= bit;
+            self.anos.insert(PARANA.into(), anos);
+        }
+        if !self.carimbos.contains(&(self.pos as u8)) {
             self.carimbos.push(self.pos as u8);
         }
-        if nova || !self.dia.paradas.iter().any(|p| p.pos == self.pos && p.linha == self.linha) {
+        let epoca = self.ano();
+        if nova || !self.dia.paradas.iter().any(|p| p.pos == self.pos && p.linha == self.linha && p.epoca == epoca) {
             let (linha, pos, hora) = (self.linha.clone(), self.pos, self.hora);
-            self.dia.paradas.push(Passagem { linha, pos, hora, nova });
+            self.dia.paradas.push(Passagem { linha, pos, hora, epoca, nova });
         }
     }
 
@@ -709,7 +834,8 @@ impl Mundo {
             } else {
                 self.especie_da_zona()
             };
-            let nomes: Vec<&'static str> = nomes(especie).iter().copied().filter(|n| !usados.contains(n)).collect();
+            let nomes: Vec<&'static str> =
+                nomes(especie, self.ano()).into_iter().filter(|n| !usados.contains(n)).collect();
             let Some(nome) = self.rng.pick(&nomes) else { continue };
             usados.push(nome);
             let adiante: Vec<usize> = (0..self.n()).filter(|i| self.a_frente(*i)).collect();
@@ -834,6 +960,8 @@ impl Mundo {
             return false;
         }
         self.reservas.push(q);
+        // O trem precisa voltar ao presente para buscar esta pessoa.
+        self.ano_fixo = self.ano_fixo.filter(|e| *e == Epoca::Hoje);
         self.rever();
         self.atender(false);
         true
@@ -1137,7 +1265,30 @@ fn manobra(trem: &[Carro], patio: &[Tipo], vagas: usize, pedido: Pedido) -> Opti
     None
 }
 
-fn nomes(e: Especie) -> &'static [&'static str] {
+/// O que viaja em cada ano: ninguém despacha futsal em 1885.
+fn nomes(e: Especie, ano: Epoca) -> Vec<&'static str> {
+    let ainda_nao = |n: &str| match n {
+        "um time de futsal" | "trilheiros" | "observadores de aves" => Epoca::Sessenta,
+        "uma excursão de avós"
+        | "enfermeiras do plantão"
+        | "bicicletas"
+        | "balas de banana"
+        | "fotógrafos"
+        | "revistas"
+        | "água mineral" => Epoca::Trinta,
+        _ => Epoca::Abertura,
+    };
+    let so_entao: &[&str] = match (e, ano) {
+        (Especie::Gente, Epoca::Abertura) => &["imigrantes", "tropeiros"],
+        (Especie::Gente, Epoca::Trinta) => &["operários", "um time de futebol"],
+        (Especie::Turistas, Epoca::Abertura) => &["gente da Corte"],
+        (Especie::Turistas, Epoca::Trinta) => &["famílias de piquenique"],
+        _ => &[],
+    };
+    de_sempre(e).iter().filter(|n| ainda_nao(n) <= ano).chain(so_entao).copied().collect()
+}
+
+fn de_sempre(e: Especie) -> &'static [&'static str] {
     match e {
         Especie::Gente => &[
             "feirantes",

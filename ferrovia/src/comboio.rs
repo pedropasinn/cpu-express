@@ -1,5 +1,6 @@
 //! O trem: vagões compridos, com interior à vista, e seis locomotivas de verdade.
 //! Alturas contam para cima a partir do trilho.
+use crate::epoca::Epoca;
 use crate::gente;
 use crate::historias::Maquina;
 use crate::paisagem::Tela;
@@ -8,6 +9,9 @@ use cpu_express::art::Weather;
 use cpu_express::canvas::Canvas;
 use cpu_express::rng::hash;
 use cpu_express::theme::{Rgb, mix};
+
+#[path = "comboio_antigo.rs"]
+mod antigo;
 
 /// Comprimento de um vagão com engate e da locomotiva com tênder.
 pub const PASSO: i32 = 62;
@@ -189,6 +193,9 @@ impl Peca<'_, '_> {
     }
 
     fn vagao(&mut self, l: i32, tipo: Tipo, carga: Option<(Especie, u32)>, k: i64) {
+        if self.vagao_antigo(l, tipo, carga, k) {
+            return;
+        }
         self.chassi(l);
         let gente = carga.map_or(0, |c| c.1.div_ceil(3).max(1) as i32);
         match tipo {
@@ -807,6 +814,7 @@ pub fn maquina(t: &mut Tela, x: i32, trilho: i32, tipo: Maquina, m: Marcha) {
         Maquina::Serra => p.eletrica(),
         Maquina::Porto => p.diesel(),
         Maquina::Campos => p.automotriz(),
+        _ if p.t.epoca == Epoca::Abertura => p.mogul(),
         _ => p.vapor_maquina(tipo),
     }
 }
@@ -837,7 +845,11 @@ pub fn cruzando(t: &mut Tela, x: i32, trilho: i32, semente: u64, m: Marcha) {
     if x > -MAQUINA && x < t.w {
         let mut px = vec![VAZIO; (MAQUINA * 34) as usize];
         let mut q = t.igual(&mut px, MAQUINA, 34);
-        let tipo = [Maquina::Porto, Maquina::Pedreiras, Maquina::Serra][(semente >> 8) as usize % 3];
+        let tipo = match t.epoca {
+            Epoca::Hoje => [Maquina::Porto, Maquina::Pedreiras, Maquina::Serra][(semente >> 8) as usize % 3],
+            Epoca::Sessenta => [Maquina::Porto, Maquina::Pedreiras][(semente >> 8) as usize % 2],
+            _ => Maquina::Pedreiras,
+        };
         maquina(&mut q, 0, 33, tipo, Marcha { dist: -m.dist, ..m });
         for yy in 0..34 {
             for xx in 0..MAQUINA {

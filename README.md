@@ -37,6 +37,7 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 
 - **Ferrovias.** São 77, com 840 paradas: 16 no Brasil, 33 na Europa e 28 nos Estados Unidos. No mapa, `Enter` abre o atlas; escolha uma linha e o trem muda para lá. O que você fez na outra fica guardado. No norte, neva no inverno.
 - **Grande viagem.** No fim de uma linha, o trem entra num túnel e sai em outra ferrovia. O condutor escolhe o caminho e alterna os continentes; no atlas, `r` monta o seu roteiro e `v` faz o trem ficar na linha. Com alguém de nome a bordo ou com reserva, ele não vai embora.
+- **Quatro épocas.** Na linha de Curitiba a Paranaguá, alguns túneis dão em outro ano: 1885, os anos 1930, os anos 1960 ou hoje. Mudam o trem, as estações, as ruas, as roupas, os moradores e o som; as montanhas ficam. O condutor passeia pelos anos sozinho; no mapa, `e` escolhe um. Cada parada tem um carimbo por época.
 - **Paradas.** O trem encosta na plataforma, e quem vai embarcar espera na porta do seu vagão. Cada parada tem placa, prédio, morador, conversa e lembrança próprios. Escolha quem embarca e toque o sino para partir.
 - **Moradores.** São 840 pessoas, cada uma vestida para o seu ofício, com ferramenta, chapéu e jeito próprios.
 - **Trem.** A posição de cada vagão conta. O correio quer a locomotiva, o tanque quer a cauda, o dormitório quer distância do barulho.
@@ -44,6 +45,8 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 - **Diário.** O que aconteceu enquanto você trabalhava, com um carimbo de cada parada e um passaporte das 77 ferrovias.
 - **Cartão-postal.** O jogo guarda sozinho a vista mais bonita de cada dia.
 - **Surpresas.** Alguns acontecimentos são raros e chegam sem aviso.
+
+![Curitiba em 1885, nos anos 1930, nos anos 1960 e hoje](ferrovia/assets/epocas.png)
 
 ![Alguns dos moradores](ferrovia/assets/pessoas.png)
 
@@ -61,6 +64,7 @@ curl -fsSL https://pedropasinn.github.io/cpu-express/install.sh | bash -s -- --r
 | `a` | apitar |
 | `H` e `L` | mover o vagão escolhido |
 | `r`, `v` | no atlas: pôr a linha no roteiro; seguir viagem ou ficar na linha |
+| `e` | no mapa da linha de Curitiba a Paranaguá: escolher o ano, ou deixar com o condutor |
 | `p` | pausar |
 | `m`, `n` | calar tudo; ligar o som também com o painel fechado |
 | `Esc` | fechar o painel |

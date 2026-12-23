@@ -1,10 +1,14 @@
 //! Quadros compostos do plano médio: fazendas, vilas, feiras, fábricas, paredões.
 //! Cada trecho tem o seu baralho e só repete uma carta depois de mostrar todas.
 use crate::camadas::{Fino, passo};
+use crate::epoca::Epoca;
 use crate::paisagem::{Item, Lugar, Receita, Tela, item, onda, resto};
 use crate::vista::{Flora, Vista, Zona};
 use cpu_express::rng::hash;
 use cpu_express::theme::{Rgb, mix};
+
+#[path = "quadros_antigos.rs"]
+pub(crate) mod antigos;
 
 pub const LARGO: i64 = 290;
 
@@ -56,11 +60,35 @@ enum Q {
     Barroco,
     Rancho,
     Bombas,
+    // De outros tempos
+    Tropa,
+    Colonia,
+    Ervateira,
+    Matriz,
+    Casario,
+    Chamines,
+    Cinema,
+    Conjunto,
+    PostoDeGasolina,
+    Obras,
+    Olaria,
+    Turma,
+    Derrubada,
+    Cabocla,
+    Canoas,
+    Armazem,
+    Piquenique,
+    Excursao,
+    Reservatorio,
+    Loteamento,
 }
 
 fn baralho(l: Lugar) -> &'static [Q] {
     use Q::*;
     use Vista as V;
+    if let Some(b) = antigos::baralho(l) {
+        return b;
+    }
     match l.vista {
         // O Jardim Botânico, o Olho e a torre são de Curitiba.
         V::Metropole if l.semente < 100 => {
@@ -145,7 +173,7 @@ pub(crate) fn pintar(t: &mut Tela, base: i32, d: i64, h: i32, cx: &Cx) {
         let s = hash(b, 711 + cx.l.semente);
         let mut qual = carta(cx.l, b, cx.dia);
         // A cidade avança sobre os quadros conforme a estação cresce.
-        if s % 100 < 15 * u64::from(cx.l.nivel) {
+        if cx.l.epoca == Epoca::Hoje && s % 100 < 15 * u64::from(cx.l.nivel) {
             qual = if cx.l.nivel >= 3 && s >> 9 & 1 == 0 {
                 Q::Bairro
             } else if cx.l.flora == Flora::Temperada && cx.l.semente % 2 == 0 {
@@ -166,6 +194,9 @@ fn vario(h: i32, k: u64) -> i32 {
 fn gente(t: &mut Tela, x: i32, base: i32, k: u64) {
     const ROUPA: [Rgb; 6] = [0xc4573f, 0x3f7f8c, 0xe0a94c, 0xf4ecd6, 0x8a5f94, 0x6b8a54];
     const PELE: [Rgb; 3] = [0xe6b88c, 0xb57c50, 0x7a4c34];
+    if t.epoca != Epoca::Hoje {
+        return antigos::gente(t, x, base, k);
+    }
     let anda = i32::from((t.t * 4.0 + (k & 7) as f32).sin() > 0.0);
     const CABELO: [Rgb; 4] = [0x2b2320, 0x6a4430, 0xc98a4a, 0xe4dfd4];
     let roupa = ROUPA[(k >> 5) as usize % 6];
@@ -186,6 +217,7 @@ fn gente(t: &mut Tela, x: i32, base: i32, k: u64) {
 }
 
 fn poste(t: &mut Tela, x: i32, base: i32) {
+    let base = base + 4 * i32::from(t.epoca.lamparina());
     t.r(x, base - 11, 1, 11, 0x46525a);
     t.r(x, base - 12, 3, 1, 0x46525a);
     t.p(x + 2, base - 11, 0xf4ecc0);
@@ -286,6 +318,9 @@ fn silo(t: &mut Tela, x: i32, base: i32, w: i32, h: i32) {
 }
 
 fn trator(t: &mut Tela, x: i32, base: i32) {
+    if t.epoca < Epoca::Sessenta {
+        return antigos::arado(t, x, base);
+    }
     t.r(x, base - 5, 7, 3, 0xc4573f);
     t.r(x, base - 8, 4, 3, 0x9c4038);
     t.r(x + 1, base - 7, 2, 2, 0xbfd8d8);
@@ -341,6 +376,26 @@ fn quadro(t: &mut Tela, qual: Q, x: i32, base: i32, h: i32, s: u64, cx: &Cx) {
         item(t, it, x, base, vario(h, r >> 8), r >> 16, q);
     };
     match qual {
+        Q::Tropa
+        | Q::Colonia
+        | Q::Ervateira
+        | Q::Matriz
+        | Q::Casario
+        | Q::Chamines
+        | Q::Cinema
+        | Q::Conjunto
+        | Q::PostoDeGasolina
+        | Q::Obras
+        | Q::Olaria
+        | Q::Turma
+        | Q::Derrubada
+        | Q::Cabocla
+        | Q::Canoas
+        | Q::Armazem
+        | Q::Piquenique
+        | Q::Excursao
+        | Q::Reservatorio
+        | Q::Loteamento => antigos::quadro(t, qual, x, base, h, s, folha),
         Q::Bosque => {
             for i in 0..19 {
                 let r = k(i);
@@ -654,7 +709,7 @@ fn quadro(t: &mut Tela, qual: Q, x: i32, base: i32, h: i32, s: u64, cx: &Cx) {
                     let v = (t.t * 1.4 + i as f32 * 1.9).sin();
                     t.mistura(x + 92 + i * 3 / 2 + (v * 3.0) as i32, base - 2 - i * 5 % 7, 0xffffff, 0.45);
                 }
-            } else {
+            } else if t.epoca >= Epoca::Sessenta {
                 // Alpinistas na corda
                 for i in 0..2 {
                     let y = h / 4 + ((t.t * 0.06 + i as f32 * 1.6).sin().abs() * h as f32 * 0.6) as i32;
@@ -1310,7 +1365,7 @@ fn farois(t: &mut Tela, x: i32, base: i32, w: i32, dir: i32) {
     }
 }
 
-pub fn leito(t: &mut Tela, base: i32, l: Lugar) {
+pub fn leito(t: &mut Tela, base: i32, d: i64, l: Lugar) {
     t.r(
         0,
         base,
@@ -1318,12 +1373,19 @@ pub fn leito(t: &mut Tela, base: i32, l: Lugar) {
         1,
         if l.neve {
             0xd0d8de
+        } else if l.epoca == Epoca::Abertura {
+            0xb08a62
+        } else if l.epoca == Epoca::Trinta {
+            0x9a8c7c
         } else if matches!(l.vista, Vista::Metropole | Vista::Cidadela) {
             0x6a7074
         } else {
             0xb39a74
         },
     );
+    if l.epoca == Epoca::Trinta && l.vista == Vista::Metropole {
+        antigos::rede(t, base, d);
+    }
 }
 
 /// Estrada paralela à via, com cada um no seu passo. `w` em pixels do jogo.
@@ -1333,11 +1395,19 @@ pub fn estrada(alvo: &mut Fino, molde: &Tela, chao: i32, off: f64, w: i32, l: Lu
         let r = hash(i, 761 + l.semente);
         let dir = if r & 1 == 0 { 1 } else { -1 };
         let v = 16.0 + (r >> 4 & 31) as f64;
+        // Carroça não tem pressa.
+        let v = if l.epoca == Epoca::Abertura { 5.0 + v * 0.2 } else { v };
         // Em relação ao chão, e não à câmera: carro e estrada não tremem um contra o outro.
         let lugar = (r >> 12) as f64 % volta + f64::from(molde.t) * v * f64::from(dir);
         let voltas = ((lugar - off) / volta).floor() * volta;
         let x = passo(lugar - voltas, alvo.esc) - passo(off, alvo.esc) - i64::from(80 * alvo.esc);
-        alvo.peca(molde, x, chao - 12, 86, 14, |t| veiculo(t, 20, 12, r, dir, l));
+        alvo.peca(molde, x, chao - 14, 86, 16, |t| {
+            if l.epoca == Epoca::Hoje {
+                veiculo(t, 20, 14, r, dir, l);
+            } else {
+                antigos::veiculo(t, 20, 14, r, dir);
+            }
+        });
     }
 }
 
@@ -1404,13 +1474,19 @@ pub fn beira(t: &mut Tela, trilho: i32, d: i64, semente: i64, estrada: bool) {
                     t.r(x + dx, b - 13, 1, 13, 0xf0ece0);
                     t.r(x + dx - 2, b - 14, 5, 1, 0xc4382f);
                     t.r(x + dx - 1, b - 15, 3, 1, 0xf0ece0);
-                    t.cru(x + dx - 1, b - 11, if pisca == l { 0xff4030 } else { 0x5a2420 });
-                    t.cru(x + dx + 1, b - 11, if pisca == l { 0x5a2420 } else { 0xff4030 });
+                    if t.epoca >= Epoca::Sessenta {
+                        t.cru(x + dx - 1, b - 11, if pisca == l { 0xff4030 } else { 0x5a2420 });
+                        t.cru(x + dx + 1, b - 11, if pisca == l { 0x5a2420 } else { 0xff4030 });
+                    }
                 }
                 for i in 0..20 {
                     t.p(x - 2 + i, b - 6, if i / 3 % 2 == 0 { 0xc4382f } else { 0xf6f2e6 });
                 }
-                carro(t, x + 24, b - 2, r >> 20, -1);
+                if t.epoca == Epoca::Hoje {
+                    carro(t, x + 24, b - 2, r >> 20, -1);
+                } else {
+                    antigos::espera_na_cancela(t, x + 24, b - 2, r >> 20);
+                }
             }
             2 => {
                 // Semáforo de braço

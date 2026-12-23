@@ -1,6 +1,7 @@
 //! Fundo próprio da ferrovia: camadas com profundidade, dimensionadas pela altura disponível.
 //! Tudo nasce de ruído determinístico: o mesmo lugar do mundo tem sempre a mesma cara.
 use crate::camadas::{Fino, Olhar};
+use crate::epoca::Epoca;
 use crate::quadros::{self, Cx};
 use crate::vista::{Flora, Vista, Zona};
 use cpu_express::art::Weather;
@@ -11,6 +12,7 @@ use cpu_express::theme::{Rgb, mix};
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct Lugar {
     pub vista: Vista,
+    pub epoca: Epoca,
     /// Duas vistas iguais em trechos diferentes têm sementes diferentes.
     pub semente: i64,
     pub flora: Flora,
@@ -150,7 +152,12 @@ fn receita(l: Lugar) -> Receita {
             (0x6f9a62, 0.13),
             (0xa3b566, 0x86a058),
             E::Predios,
-            &[Araucaria, Ipe, Araucaria, Arvore, Outdoor, Moita, Arvore],
+            match l.epoca {
+                Epoca::Abertura => &[Pinhal, Araucaria, Cerca, Araucaria, Moita, Arvore],
+                Epoca::Trinta => &[Araucaria, Ipe, Horta, Arvore, Cerca, Arvore],
+                Epoca::Sessenta => &[Araucaria, Ipe, Arvore, Outdoor, Moita],
+                Epoca::Hoje => &[Araucaria, Ipe, Araucaria, Arvore, Outdoor, Moita, Arvore],
+            },
         ),
         Vista::Planalto => c(
             (0.34, 0.60),
@@ -649,6 +656,7 @@ pub struct Tela<'a> {
     palma: bool,
     outono: bool,
     pub(crate) vista: Vista,
+    pub(crate) epoca: Epoca,
 }
 
 impl<'a> Tela<'a> {
@@ -669,12 +677,14 @@ impl<'a> Tela<'a> {
             palma: true,
             outono: false,
             vista: Vista::Planalto,
+            epoca: Epoca::Hoje,
         }
     }
     /// Com as plantas e a neve daquele lugar.
     pub fn em(mut self, l: Lugar) -> Self {
         self.flora = l.flora;
         self.vista = l.vista;
+        self.epoca = l.epoca;
         self.outono = outonal(l);
         self.neve = l.neve;
         self.palma = !l.frio
@@ -684,8 +694,7 @@ impl<'a> Tela<'a> {
     }
     /// A mesma luz, em outro quadro.
     pub fn igual<'c>(&self, px: &'c mut [Rgb], w: i32, h: i32) -> Tela<'c> {
-        let (flora, neve, palma, outono, vista) = (self.flora, self.neve, self.palma, self.outono, self.vista);
-        Tela { px, w, h, luz: self.luz, ar: self.ar, longe: 0.0, t: self.t, flora, neve, palma, outono, vista }
+        Tela { px, w, h, longe: 0.0, ..*self }
     }
     /// O trem é o assunto: escurece menos que a paisagem.
     pub fn realce(mut self) -> Self {
@@ -694,9 +703,7 @@ impl<'a> Tela<'a> {
     }
     /// Outra mão sobre a mesma tinta, com a luz do trem.
     pub fn realcada(&mut self) -> Tela<'_> {
-        let (w, h, luz, ar, t) = (self.w, self.h, self.luz, self.ar, self.t);
-        let (flora, neve, palma, outono, vista) = (self.flora, self.neve, self.palma, self.outono, self.vista);
-        Tela { px: &mut *self.px, w, h, luz, ar, longe: 0.0, t, flora, neve, palma, outono, vista }.realce()
+        Tela { px: &mut *self.px, longe: 0.0, ..*self }.realce()
     }
     pub fn neva(&self) -> bool {
         self.neve
@@ -781,6 +788,7 @@ impl<'a> Tela<'a> {
         }
     }
     pub fn janela(&mut self, x: i32, y: i32, w: i32, h: i32, k: u64) {
+        let k = if self.epoca.lamparina() && k % 2 == 1 { 3 } else { k };
         // À noite, umas acendem e outras já dormem.
         // Cada casa acende na sua hora, ao longo do anoitecer.
         let hora = 0.12 + (hash(k as i64, 919) % 64) as f32 / 64.0 * 0.6;
@@ -1246,6 +1254,15 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     }
     visitas(alvo, &molde, chao, zona, hora, l.clima);
     match q.esp {
+        Especial::Predios if l.epoca != Epoca::Hoje => {
+            for c in 0..2 {
+                let vel = 0.14 * (1.0 + c as f64 / 3.0);
+                o.camada(alvo, 6 + c as u32, dist * vel, 0.4, |t, d| {
+                    t.longe = [0.58f32, 0.36][c as usize];
+                    quadros::antigos::horizonte(t, chao, alto, c, d, l);
+                });
+            }
+        }
         Especial::Predios => {
             for c in 0..2 {
                 let vel = 0.14 * (1.0 + c as f64 / 3.0);
@@ -1263,7 +1280,7 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
     }
     match q.esp {
         Especial::Baia | Especial::Porto => {
-            o.camada(alvo, 8, dist * 0.22, 0.12, |t, d| mar(t, chao, alto, d, q.esp == Especial::Porto));
+            o.camada(alvo, 8, dist * 0.22, 0.12, |t, d| mar(t, chao, alto, d, q.esp == Especial::Porto, l));
         }
         Especial::Represa => o.camada(alvo, 8, dist * 0.20, 0.15, |t, d| {
             let margem = chao - (alto * 0.13) as i32;
@@ -1305,7 +1322,7 @@ pub fn compor(alvo: &mut Fino, o: &Olhar, dist: f64) {
         let cx = Cx { l, dia: i64::from(l.var), colonial: colonial && l.vista != Vista::Pantano, q };
         quadros::pintar(t, chao + 1, d, arv, &cx);
         if rua {
-            quadros::leito(t, chao + 2, l);
+            quadros::leito(t, chao + 2, d, l);
         }
     });
     if rua {
@@ -1351,7 +1368,7 @@ fn visitas(alvo: &mut Fino, t: &Tela, chao: i32, zona: Zona, hora: f32, clima: W
         t.longe = 0.18;
         let x = 24;
         match (r >> 16) % 5 {
-            0 if (6.0..18.5).contains(&hora) && chao > 40 => {
+            0 if (6.0..18.5).contains(&hora) && chao > 40 && t.epoca == Epoca::Hoje => {
                 // Balão de ar quente
                 let y = y + ((t.t * 0.3).sin() * 3.0) as i32;
                 let c = [0xc4573f, 0xe0a94c, 0x4c7a94][(r >> 20) as usize % 3];
@@ -1364,7 +1381,7 @@ fn visitas(alvo: &mut Fino, t: &Tela, chao: i32, zona: Zona, hora: f32, clima: W
                 }
                 t.r(x - 1, y + 10, 3, 2, 0x6e5040);
             }
-            1 => {
+            1 if t.epoca >= Epoca::Trinta => {
                 // Avião pequeno, com rastro
                 t.r(x, y, 7, 1, 0xf7efd3);
                 t.p(x + 6, y - 1, 0xc4573f);
@@ -1576,7 +1593,13 @@ fn nuvens_abaixo(t: &mut Tela, chao: i32, trilho: i32, alto: f32, fila: i64, ds:
 /// Ponte de ferro: guarda-corpo, viga treliçada e o vazio embaixo.
 fn viaduto(t: &mut Tela, trilho: i32, d: i64) {
     t.longe = 0.0;
-    let (ferro, claro) = (0x8c4a3c, 0xb56a50);
+    // A mesma ponte, com a tinta de cada tempo.
+    let (ferro, claro) = match t.epoca {
+        Epoca::Abertura => (0x3c444a, 0x66727a),
+        Epoca::Trinta => (0x5c4038, 0x86604c),
+        Epoca::Sessenta => (0x7a868a, 0xb4bec0),
+        Epoca::Hoje => (0x8c4a3c, 0xb56a50),
+    };
     for x in 0..t.w {
         let wx = d + i64::from(x);
         if wx.rem_euclid(12) == 0 {
@@ -1876,7 +1899,7 @@ fn mata(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita, zona
     }
 }
 
-fn mar(t: &mut Tela, chao: i32, alto: f32, d: i64, porto: bool) {
+fn mar(t: &mut Tela, chao: i32, alto: f32, d: i64, porto: bool, l: Lugar) {
     let topo = chao - (alto * 0.20) as i32 - 2;
     let (fundo, perto) = (mix(tinge(0x5fa3b4, t.luz.amb), t.ar, 0.45), tinge(0x3f8a9c, t.luz.amb));
     for y in topo..chao {
@@ -1904,7 +1927,9 @@ fn mar(t: &mut Tela, chao: i32, alto: f32, d: i64, porto: bool) {
     for c in d.div_euclid(passo) - 1..(d + i64::from(t.w)).div_euclid(passo) + 2 {
         let r = hash(c, 73);
         let x = (c * passo - d) as i32 + (r >> 4 & 63) as i32;
-        if porto && r.is_multiple_of(3) {
+        if l.epoca != Epoca::Hoje && r % 3 != 1 {
+            quadros::antigos::navio(t, x, chao - 1, topo, alto, r, porto && r.is_multiple_of(3));
+        } else if porto && r.is_multiple_of(3) {
             // Cargueiro atracado e guindastes
             let y = chao - 1;
             t.r(x, y - 5, 58, 5, 0x9c4438);
@@ -1979,10 +2004,26 @@ fn longinquo(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita,
             let c = mix([0xa9bc62, 0x7fa45c, 0xd0b868, 0x628f58, 0xb98a5c, 0x8fae62][(r % 6) as usize], q.mata.0, 0.4);
             let c =
                 if l.vista.seco() { mix(c, q.campo.0, if l.vista == Vista::Deserto { 0.92 } else { 0.6 }) } else { c };
+            // Antes das roças, a mata cobria os morros.
+            let c = match l.epoca {
+                Epoca::Abertura => mix(c, mix(q.mata.0, 0x2f5c50, 0.25), 0.78),
+                Epoca::Trinta => mix(c, q.mata.0, 0.3),
+                _ => c,
+            };
             let c = if t.neve { mix(c, 0xeef4f8, 0.75) } else { c };
             let c = if talhao.rem_euclid(47) < 2 { mix(q.mata.0, 0x24443f, 0.3) } else { c };
             t.r(x, chao - h, 1, h, c);
             t.p(x, chao - h, mix(c, 0xf6e7a0, 0.35));
+        }
+        if l.epoca == Epoca::Abertura {
+            // Copa fechada até o alto do morro
+            for c in d.div_euclid(5) - 1..(d + i64::from(t.w)).div_euclid(5) + 2 {
+                let r = hash(c, sem + 40);
+                let (x, h) = ((c * 5 - d) as i32, topo(c * 5));
+                let verde = mix(q.mata.0, if r & 1 == 0 { 0x8fae62 } else { 0x2f5c50 }, 0.3);
+                t.copa(x, chao - h, 2 + (r >> 4 & 1) as i32, verde);
+                t.copa(x + 2, chao - h * 2 / 3 + (r >> 8 & 3) as i32, 2, mix(verde, 0x24443f, 0.15));
+            }
         }
         for c in d.div_euclid(155) - 1..(d + i64::from(t.w)).div_euclid(155) + 1 {
             let r = hash(c, sem + 30);
@@ -1990,12 +2031,14 @@ fn longinquo(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita,
             let (x, y) = ((wx - d) as i32, chao - topo(wx) + 1);
             let g = (alto * 0.16) as i32;
             match (r >> 8) % 8 {
+                0 | 1 | 3 if l.epoca == Epoca::Abertura && r >> 12 & 3 != 0 => {}
                 0 => {
                     for i in 0..5 {
                         t.casa(x + i * 14, y + i % 2, r >> (i * 5), false);
                     }
                 }
                 1 => t.igreja(x, y, 7 + g / 2),
+                2 if t.epoca < Epoca::Hoje => {}
                 2 => {
                     // Antena no alto do morro
                     t.r(x, y - g * 2, 1, g * 2, 0xc4573f);
@@ -2026,6 +2069,12 @@ fn longinquo(t: &mut Tela, chao: i32, alto: f32, fila: i64, d: i64, q: &Receita,
 pub(crate) fn item(t: &mut Tela, item: Item, x: i32, base: i32, h: i32, k: u64, q: &Receita) {
     use Item::*;
     let folha = mix(q.mata.0, 0x5f9858, 0.5);
+    // O que ainda não tinha sido inventado, ou ainda não tinha chegado ali.
+    let item = match item {
+        Outdoor | CaixaDagua | Barraca if t.epoca < Epoca::Sessenta => Moita,
+        Moinho | Galpao if t.epoca.lamparina() => Arvore,
+        _ => item,
+    };
     {
         match item {
             Araucaria => t.araucaria(x, base, h, k),
@@ -2271,10 +2320,35 @@ fn via(t: &mut Tela, trilho: i32, d: i64, q: &Receita, l: Lugar) {
         let x = (c * passo - d) as i32;
         t.r(x, trilho - alto, 1, alto, 0x6a5446);
         t.r(x - 3, trilho - alto + 2, 7, 1, 0x6a5446);
+        if matches!(l.epoca, Epoca::Trinta | Epoca::Sessenta) {
+            // O telégrafo ganhou companhia
+            t.r(x - 4, trilho - alto + 5, 9, 1, 0x6a5446);
+            for k in [-4, -2, 2, 4] {
+                t.p(x + k, trilho - alto + 4, 0xd8e4e0);
+            }
+        }
         for i in 0..passo as i32 {
             let k = i as f32 / passo as f32;
             let cai = (4.0 * k * (1.0 - k) * 5.0) as i32;
             t.mistura(x + i, trilho - alto + 1 + cai, fio, 0.45);
+        }
+    }
+    if l.epoca == Epoca::Sessenta
+        && matches!(l.vista, Vista::Metropole | Vista::Planalto | Vista::Pinhais | Vista::Serra)
+    {
+        // De 1953 a cerca de 1970 a linha foi elétrica de Curitiba a Banhado
+        let topo = trilho - alto - 3;
+        t.r(0, topo + 5, t.w, 1, 0x3c4a4c);
+        for x in 0..t.w {
+            let k = (d + i64::from(x)).rem_euclid(64) as f32 / 64.0;
+            t.mistura(x, topo + 1 + (4.0 * k * (1.0 - k) * 3.0) as i32, fio, 0.7);
+        }
+        for c in d.div_euclid(64)..=(d + i64::from(t.w)).div_euclid(64) {
+            let x = (c * 64 - d) as i32;
+            t.r(x, topo - 2, 1, trilho - topo + 2, 0x7a868a);
+            t.r(x, topo, 8, 1, 0x7a868a);
+            t.p(x + 2, topo + 2, 0x7a868a);
+            t.p(x + 4, topo + 3, 0x7a868a);
         }
     }
     let seco = l.vista.seco() || l.neve;

@@ -1,0 +1,72 @@
+# Quem mora em cada parada da Serra do Mar nos outros anos. Tudo aqui é ficção.
+# ano | morador | duas falas
+
+* Curitiba
+1885 | Benedita, quitandeira | O trem chegou e meu tabuleiro acabou antes do meio-dia. Amanhã trago dois. | Dizem que daqui ao mar agora é um dia só. Eu levava a semana inteira.
+1930 | Anselmo, jornaleiro | Extra! Extra! O bonde atrasou e a notícia chegou primeiro. | Meu filho Dirceu já sabe dobrar jornal. Ler, ainda não.
+1960 | Dirceu, jornaleiro aprendiz | Meu pai vendia aqui antes de mim. A esquina é a mesma, o grito é outro. | Estão erguendo mais um prédio. Daqui a pouco o sol pede licença.
+
+* Pinhais
+1885 | Joaquim, carreiro | Boi não gosta de apito. Eu também não gostava, mas me acostumei antes dele. | Cada pinheiro destes leva uma manhã inteira para cair.
+1930 | Otília, da olaria | Tijolo bom canta quando a gente bate. Este aqui está cantando. | Metade das casas de Curitiba passou pela minha mão. Ninguém agradeceu ainda.
+1960 | Neusa, aprendiz de costura | Abriram uma rua nova e já tem fila para as cortinas. | O trem agora anda debaixo de um fio. Minha mãe não estende roupa perto.
+
+* Piraquara
+1885 | Seu Amâncio, do engenho | A erva desce de trem e as mulas olham de longe, sem saudade. | Antes daqui ter estação, tinha só lagoa e peixe.
+1930 | Rosalina, da serraria | A tora mais grossa que passou aqui tinha mais anos do que a República. | Meu irmão pequeno, o Olavo, só quer saber de nascente. Vive molhado.
+1960 | Olavo, guarda do reservatório | A água sai daqui limpa. O resto é com Curitiba. | De noite dá para ouvir o tanque enchendo. É melhor que rádio.
+
+* Roça Nova
+1885 | Firmino, foguista | Aqui a máquina bebe água e eu bebo café. Depois, serra. | O túnel acabou de nascer. Ainda está com cheiro de pedra.
+1930 | Zulmira, da lenha | Lenha seca apita. Lenha verde só reclama. | Meu marido conta os trens. Eu conto a lenha. Ele sempre perde a conta.
+1960 | Bastião, ajudante de lenhador | Meu avô vendia lenha para a máquina. Agora ela bebe outra coisa. | Entrou neblina no túnel e só saiu na terça.
+
+* Banhado
+1885 | Crispim, telegrafista | Mandei "bom dia" para Paranaguá. Responderam que lá estava chovendo. | Esta casinha é de tábua, mas a notícia chega inteira.
+1930 | Eulália, telegrafista | Ensino Morse para as crianças. Agora elas cochicham batendo na mesa. | A garça vem às seis. Já vinha no tempo do Crispim.
+1960 | Ivone, telegrafista nova | Aqui o fio acaba e o trem troca de máquina. Dá tempo de um café e meio. | O telégrafo ainda trabalha. Eu também, então estamos quites.
+
+* Véu de Noiva
+1885 | Laurindo, do posto | Chamam aqui de Ypiranga. A cachoeira ainda não tem nome que preste. | De noite só se ouve a água. De dia também, mas a gente se distrai.
+1930 | Hermínia, de sombrinha | Vim com a família para o piquenique. O bolo já está úmido e ninguém reclama. | Meu primo jura que aquilo parece um véu de noiva. Ele está para casar.
+1960 | Marlene, com a máquina nova | Tenho doze poses no filme e uma cachoeira que não para quieta. | Um casal me pediu um retrato. Foi o primeiro pedido que fotografei.
+
+* Cadeado
+1885 | Inácio, guarda-freio | No ano passado dormiu gente da Corte nesta casinha. Rangeu igual. | A gente aperta o freio com a mão e com a reza.
+1930 | Horácio pequeno, filho do guarda | Meu pai cuida das chaves. Um dia ele disse que vão ser minhas. | Do outro lado da nuvem tem mar. Eu nunca vi, mas sinto o cheiro.
+1960 | Horácio, guarda-chaves | A capela é nova. O abismo é o mesmo. | Pedi um sino e ganhei um eco. Serve.
+
+* Marumbi
+1885 | Theodoro, cavouqueiro | O pico está ali desde sempre. Ninguém ainda achou a escada. | Chamam de Taquaral. Olhe em volta e me diga se não acertaram.
+1930 | Alda, de botas emprestadas | Subimos com corda, chapéu e broa. A broa foi a primeira a acabar. | O trem deixa a gente às oito. A montanha devolve quando quer.
+1960 | Jandira, montanhista | Quem sobe assina o caderno. Meu nome está em sete páginas. | A minha filha vai ser daquelas que descem correndo. Já dá para ver.
+
+* Engenheiro Lange
+1885 | Matias, ferreiro | Aqui se chama Volta Grande. A serra dá a volta e a gente fica no meio. | Bato o ferro, o ferro vira ponte, a ponte segura o trem. Eu durmo bem.
+1930 | Corina, da casa de turma | Pintaram a estação e o nome é outro. O café continua Volta Grande. | A turma sai de manhã com o trole e volta com fome.
+1960 | Tomé, menino do lápis | Desenhei a ponte três vezes. Numa delas o trem saiu voando. | Quando eu crescer quero acertar a curva.
+
+* Porto de Cima
+1885 | Tia Generosa, do pouso | As tropas paravam aqui antes da subida. Agora passa tudo apitando. | Mula boa sabe o caminho. O trem sabe também, mas não aceita milho.
+1930 | Elpídio, canoeiro | O rio leva a banana e traz a conversa. | Minha menina Alzira rema melhor do que eu. Não espalhe.
+1960 | Alzira, canoeira | No domingo desce gente de Curitiba para molhar o pé. O rio acha graça. | Remo novo faz bolha. Remo velho faz história.
+
+* Morretes
+1885 | Sinhá Rufina, do barreado | Ponho no fogo à noite e só abro no outro dia. A pressa é do trem. | Fomos fim da linha por dois anos. A gente já estava acostumado a ser importante.
+1930 | Evaristo, da venda | Cachaça, farinha e notícia do porto. Só a notícia vem aguada. | O doutor da farmácia comprou um automóvel. Já conhece as duas ruas.
+1960 | Dona Zilá, do restaurante | O segredo do barreado é a panela fechada. O segredo da cozinheira também. | O Zico tem cinco anos e já vira o prato para ver se cai.
+
+* Saquarema
+1885 | Nhô Tico, caiçara | Aqui não tem estação. Tem eu, um rancho e o trem que passa olhando. | Contei quatro guarás e um inspetor. Os guarás eram mais bonitos.
+1930 | Durvalina, da parada | Puseram estação e uma tábua com nome. Agora o carteiro nos acha. | O mangue entra na horta quando a lua manda.
+1960 | Mestre Lauro, dos cachos | Banana sobe a serra verde e chega em Curitiba madura. O trem faz o serviço. | O Guto já corre atrás de caranguejo. O caranguejo está ganhando.
+
+* Alexandra
+1885 | Pasquale, colono | Trouxe da Itália uma muda de parreira e um chapéu. Só a muda pegou. | O chefe da estação mora em cima dela. Eu também queria a janela dele.
+1930 | Assunta, da cantina | A uva deste ano saiu doce. A do ano passado virou vinagre e simpatia. | Meu pai desceu aqui por engano. Ficou para ver no que dava.
+1960 | Giulia, das uvas | A estação não mudou nada desde que eu era menina. Quem mudou fui eu. | Domingo tem macarrão. O maquinista sempre descobre.
+
+* Paranaguá
+1885 | Manoel, do veleiro | Chegamos de vela e a mercadoria foi embora de fumaça. | O mate vai para o Prata nas barricas. Volta em histórias.
+1930 | Osório, da estiva | O vapor apita, o trem responde e a gente carrega os dois. | Estação bonita esta. Parece que o porto pôs gravata.
+1960 | Jorge, estivador novo | É café que não acaba mais. Meu ombro já está cheirando. | O navio tem bandeira que eu nunca vi. Dei bom-dia assim mesmo.

@@ -3,6 +3,7 @@ use crate::atlas;
 use crate::cena::Vista;
 use crate::comboio;
 use crate::diario;
+use crate::epoca::{self, Epoca};
 use crate::figura::{Figura, Pose};
 use crate::gente;
 use crate::historias::{MAQUINAS, Maquina, PESSOAS, Quem};
@@ -26,6 +27,8 @@ pub enum Alvo {
     Vagao(usize),
     /// Região do atlas.
     Regiao(usize),
+    /// Ano da linha; `None` deixa o condutor escolher.
+    Ano(Option<Epoca>),
 }
 
 type Zona = (i32, i32, i32, i32, Alvo);
@@ -69,7 +72,7 @@ fn sinal(n: i32) -> String {
     if n > 0 { format!("+{n}") } else { n.to_string() }
 }
 
-fn maiuscula(s: &str) -> String {
+pub fn maiuscula(s: &str) -> String {
     let mut c = s.chars();
     c.next().map_or_else(String::new, |p| p.to_uppercase().chain(c).collect())
 }
@@ -178,10 +181,16 @@ fn rodape(j: &Jogo, p: &mut Pincel) {
                     ("Esc", "voltar", Esc),
                 ]
             }
-            Aba::Mapa => vec![
-                ("Enter", "outras linhas", Enter),
-                ("v", if j.mundo.seguir { "ficar na linha" } else { "seguir viagem" }, Char('v')),
-            ],
+            Aba::Mapa => {
+                let mut v = vec![
+                    ("Enter", "outras linhas", Enter),
+                    ("v", if j.mundo.seguir { "ficar na linha" } else { "seguir viagem" }, Char('v')),
+                ];
+                if j.mundo.linha == PARANA {
+                    v.push(("e", "ano", Char('e')));
+                }
+                v
+            }
             Aba::Bilhete => {
                 let (a, b) = if j.face == Face::Passaporte { ("ferrovia", "") } else { ("dia anterior", "seguinte") };
                 let mut v = vec![("←", a, Left), ("→", b, Right)];
@@ -233,7 +242,8 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
     let par = &m.aqui().parada;
     let n = m.ofertas.len();
     let cur = j.cursor.1.min(n + FIXOS - 1);
-    placas::no_papel(p.c, 10, CORPO + 3, m.aqui());
+    placas::no_papel(p.c, 10, CORPO + 3, m.aqui(), m.ano());
+    let antigo = epoca::morador(m.aqui(), m.ano());
     let resta = match m.parado {
         Some(s) if !m.ha_embarque() => format!("sai em {}s", s.ceil() as i32),
         _ => "à sua espera".to_string(),
@@ -277,7 +287,7 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
             }
             p.t.orange
         } else {
-            gente::grupo(p.c, meio, PISO, w, l, j.cena.tempo);
+            gente::grupo(p.c, meio, PISO, w, l, j.cena.tempo, m.ano());
             if cabe { p.t.fg } else { p.leve }
         };
         let cols = ((w - 2) / 6) as usize;
@@ -295,7 +305,11 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
     }
 
     let nova = !m.lembrancas.contains(&(m.pos as u8));
-    let fixos = [(334, 48, par.morador.split(',').next().unwrap_or("")), (384, 52, "Banca"), (438, 38, "Sino")];
+    let fixos = [
+        (334, 48, antigo.as_ref().map_or(par.morador, |a| a.0.nome).split(',').next().unwrap_or("")),
+        (384, 52, "Banca"),
+        (438, 38, "Sino"),
+    ];
     for (i, (x, w, nome)) in fixos.into_iter().enumerate() {
         let k = n + i;
         let on = k == cur;
@@ -303,7 +317,7 @@ fn plataforma(j: &Jogo, p: &mut Pincel) {
         match i {
             0 => {
                 let pose = if on && j.conversa { Pose::Fala } else { Pose::Parado };
-                par.quem.inteira(p.c, x + w / 2 - 3, PISO, pose, j.cena.tempo);
+                antigo.as_ref().map_or(par.quem, |a| a.1).inteira(p.c, x + w / 2 - 3, PISO, pose, j.cena.tempo);
             }
             1 => gente::banca(p.c, x + 4, PISO, par.banca, !nova),
             _ => {
@@ -336,9 +350,12 @@ fn detalhe(j: &Jogo, cur: usize, p: &mut Pincel) {
     let Some(l) = m.ofertas.get(cur) else {
         match cur - m.ofertas.len() {
             0 => {
-                p.c.text(x, y, par.morador, p.t.fg);
+                let antigo = epoca::morador(m.aqui(), m.ano());
+                p.c.text(x, y, antigo.as_ref().map_or(par.morador, |a| a.0.nome), p.t.fg);
                 if j.conversa {
-                    p.c.paragraph(x, y + LINE_H, w, par.falas[m.conversas as usize % 3], p.leve);
+                    let k = m.conversas as usize;
+                    let fala = antigo.map_or(par.falas[k % 3], |a| a.0.falas[k % 2]);
+                    p.c.paragraph(x, y + LINE_H, w, fala, p.leve);
                 } else {
                     p.c.text(x, y + LINE_H, "Enter para conversar.", p.leve);
                 }
@@ -628,6 +645,26 @@ fn casa(i: usize) -> &'static Estacao {
     &linha::achar(PARANA).unwrap_or(&linha::linhas()[0]).estacoes[i]
 }
 
+/// Os anos desta linha: o que está fixado, em que ano o trem está e quais já têm carimbo nesta parada.
+fn anos(m: &Mundo, cur: usize, p: &mut Pincel) {
+    let mut x = p.c.text(214, PE - 11, "ano", p.leve) + 6;
+    let opcoes = Epoca::TODAS.into_iter().map(Some).chain([None]);
+    for e in opcoes {
+        let nome = e.map_or("condutor escolhe", Epoca::curto);
+        let fixo = m.ano_fixo == e;
+        let x0 = x;
+        x = p.c.text(x, PE - 11, nome, if fixo { p.t.accent } else { p.leve });
+        if e == Some(m.epoca) {
+            p.c.rect(x0, PE - 2, x - x0 - 1, 1, p.t.green);
+        }
+        if e.is_some_and(|e| m.anos_em(cur) >> e as u8 & 1 == 1) {
+            p.c.rect(x0, PE - 14, 3, 2, p.t.orange);
+        }
+        p.zona(x0 - 3, PE - 15, x - x0 + 6, 14, Alvo::Ano(e));
+        x += 9;
+    }
+}
+
 fn mapa(j: &Jogo, p: &mut Pincel) {
     if let Some(r) = j.atlas {
         return linhas(j, p, r);
@@ -715,7 +752,11 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
     let titulo = ["Parada", "Vila", "Cidade", "Cidade grande"][nivel as usize];
     let x = p.c.text(8, y + 3, m.estacao(cur).nome, p.t.fg);
     p.c.text(x + 8, y + 3, titulo, p.leve);
-    p.c.text_right(PAINEL_W - 8, PE - 11, l.nome, p.leve);
+    if l.id == PARANA {
+        anos(m, cur, p);
+    } else {
+        p.c.text_right(PAINEL_W - 8, PE - 11, l.nome, p.leve);
+    }
     let feitas = m.vilas[cur];
     let s = match CRESCE.get(nivel as usize) {
         Some(meta) => {
@@ -729,6 +770,7 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
     if m.lembrancas.contains(&(cur as u8)) {
         p.c.text(8, y + 36, &format!("Na estante: {}", m.estacao(cur).parada.lembranca), p.t.fg);
     }
+    let com_anos = m.linha == PARANA;
     let mut yy = y + 3;
     for (q, k) in m.esperando().filter(|x| x.0.pessoa().capitulos[x.1].de == cur) {
         p.c.text(230, yy, &format!("{} espera aqui", q.pessoa().nome), p.t.orange);
@@ -737,7 +779,7 @@ fn mapa(j: &Jogo, p: &mut Pincel) {
         yy += 24;
     }
     for l in m.trem.iter().filter_map(|c| c.lote.as_ref()).filter(|l| l.destino == cur) {
-        if yy < PE - 10 {
+        if yy < PE - if com_anos { 24 } else { 10 } {
             p.c.text(230, yy, &format!("a caminho: {}", l.nome), p.t.fg);
             yy += 11;
         }
@@ -791,8 +833,15 @@ fn pessoas(j: &Jogo, p: &mut Pincel) {
             if s < 1.0 { "O trem está lá agora.".into() } else { format!("O trem passa lá em {}.", tempo_de(s)) };
         p.c.text(x, y + 2, &s, p.leve);
     } else if !m.em_casa() {
-        p.c.text(x, y + 2, "Só na linha de Curitiba a Paranaguá.", p.leve);
-        return;
+        let s = match (m.ano(), m.reservado(g.quem)) {
+            _ if m.linha != PARANA => "Só na linha de Curitiba a Paranaguá.",
+            (_, false) => "O trem está em outro ano. Com a reserva, volta a hoje.",
+            _ => "O trem vai voltar a hoje num dos próximos túneis.",
+        };
+        p.c.text(x, y + 2, s, p.leve);
+        if m.linha != PARANA {
+            return;
+        }
     }
     let b = PE - 20;
     let reservado = m.reservado(g.quem);

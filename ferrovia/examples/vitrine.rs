@@ -72,7 +72,13 @@ fn main() {
         .chain(ferrovia::linha::linhas().iter().skip(3).step_by(5))
         .enumerate()
     {
-        placas::no_papel(&mut c, 14 + (i as i32 / 7) * 140, 12 + (i as i32 % 7) * 28, &l.estacoes[l.n() / 2]);
+        placas::no_papel(
+            &mut c,
+            14 + (i as i32 / 7) * 140,
+            12 + (i as i32 % 7) * 28,
+            &l.estacoes[l.n() / 2],
+            ferrovia::epoca::Epoca::Hoje,
+        );
     }
     png(&dir.join("placas.png"), &c, 3).unwrap();
 

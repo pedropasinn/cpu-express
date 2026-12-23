@@ -1,4 +1,5 @@
 //! Estações baixas, no traço da paisagem, com quem de fato espera nelas.
+use crate::epoca::Epoca;
 use crate::figura::{Figura, Pose, Traje};
 use crate::historias::Quem;
 use crate::linha::Estacao;
@@ -7,6 +8,9 @@ use crate::placas;
 use crate::trem::Especie;
 use cpu_express::rng::hash;
 use cpu_express::theme::{Rgb, mix};
+
+#[path = "estacao_antiga.rs"]
+mod antiga;
 
 pub const LARGURA: i32 = 88;
 /// Plataforma inteira: o prédio, a banca, o banco e o posto do chefe.
@@ -215,6 +219,7 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, est: &Estacao, espera: &Esper
         o.r(-4 + k, -1, 1, 2, 0x7d776c);
     }
     match tipo {
+        _ if o.t.epoca != Epoca::Hoje => antiga::predio(&mut o, tipo),
         Predio::Gare => {
             // Curitiba: duas alas, torre do relógio e gare de ferro
             o.corpo(2, 58, 14, parede);
@@ -590,7 +595,7 @@ pub fn desenhar(t: &mut Tela, x: i32, trilho: i32, est: &Estacao, espera: &Esper
     plataforma(&mut o, est, espera);
     if trilho >= 56 {
         // Há céu de sobra: a placa vira um pórtico sobre a estação.
-        placas::fincar(o.t, x + 44 - placas::largura(est) / 2, o.y, est, 47);
+        placas::fincar(o.t, x + 44, o.y, est, 47);
     } else {
         placas::fincar(o.t, x + PLATAFORMA + 8, o.y, est, 25);
     }
@@ -738,6 +743,9 @@ fn anexo(o: &mut Obra, est: &Estacao, e: &Espera) {
     } else {
         o.r(145, 6, 1, 5, 0x5a5048);
         o.r(145, 6, 2, 3, 0xc4573f);
+    }
+    if o.t.epoca < Epoca::Sessenta {
+        return antiga::braco(o, sai);
     }
     // Sinal de saída
     o.r(152, 22, 1, 22, 0x40505a);

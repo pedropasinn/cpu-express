@@ -49,6 +49,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--sinal);cursor:pointe
 #mapa{width:100%;aspect-ratio:32/25;border-radius:6px;background:#9cc4cc}
 .regioes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .regioes[hidden]{display:none}
+.anos{margin:18px 0 0}
 .rotas{display:flex;flex-wrap:wrap;gap:8px}
 .rotas button{min-height:40px;padding:0 14px;font-size:15px;background:var(--alto)}
 .rotas button:hover{background:#2b433d}
@@ -107,6 +108,7 @@ footer{padding:48px 5vw;color:var(--leve);font-size:15px;display:flex;flex-wrap:
     <div>
       <div class="regioes" id="regioes" role="group" aria-label="Região"></div>
       <div class="rotas" id="rotas"></div>
+      <div class="regioes anos" id="anos" role="group" aria-label="Época" hidden></div>
       <div class="rota" aria-live="polite"><h3 id="r-rota"></h3><p id="r-nota"></p><p id="r-km"></p></div>
     </div>
   </div>
@@ -159,7 +161,7 @@ $('hora').oninput=e=>porHora(+e.target.value);
 $('cpu').oninput=e=>x.cpu(e.target.value/100);
 
 const linhas=texto(x.linhas()),nomes=['Brasil','Europa','Estados Unidos'];
-let cidades=[],atual=0;
+let cidades=[],atual=0,epoca=3,onde=1;
 const soma=linhas.reduce((a,l)=>a+l.paradas,0);
 $('conta').textContent=`${linhas.length} ferrovias, ${soma} paradas`;
 const aperta=(e,k)=>[...e.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
@@ -168,6 +170,10 @@ nomes.forEach((n,r)=>{
   const b=document.createElement('button');b.textContent=n;b.dataset.k=r;b.onclick=()=>escolhe(k);$('regioes').append(b);
 });
 if($('regioes').children.length<2)$('regioes').hidden=true;
+['1885','Anos 1930','Anos 1960','Hoje'].forEach((n,k)=>{
+  const b=document.createElement('button');b.textContent=n;b.dataset.k=k;
+  b.onclick=()=>{epoca=k;x.ano(k);aperta($('anos'),k);placas();x.viajar(onde);mostra(onde)};$('anos').append(b);
+});
 function escolhe(k){
   const l=linhas[atual=k];
   aperta($('regioes'),l.regiao);$('rotas').replaceChildren();
@@ -178,7 +184,8 @@ function escolhe(k){
   aperta($('rotas'),k);
   $('r-rota').textContent=l.rota;$('r-nota').textContent=l.nota;
   $('r-km').textContent=`${Math.round(l.km).toLocaleString('pt-BR')} km, ${l.paradas} paradas.`;
-  x.mudar(k);placas();x.viajar(1);mostra(1);desenhaMapa();
+  $('anos').hidden=!l.anos;
+  x.mudar(k);x.ano(l.anos?epoca:3);aperta($('anos'),epoca);placas();x.viajar(1);mostra(1);desenhaMapa();
 }
 const desenhaMapa=()=>pinta($('mapa'),x.mapa(atual,320,250),320,250);
 function placas(){
@@ -191,7 +198,7 @@ cidades.forEach((c,i)=>{
 });
 }
 function mostra(i){
-  const c=cidades[i];
+  const c=cidades[onde=i];
   [...$('linha').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
   $('c-nome').textContent=c.nome;$('c-km').textContent=i?`Quilômetro ${c.km.toFixed(1).replace('.',',')} da linha.`:'Onde a viagem começa.';
   $('c-quem').textContent=c.morador;$('c-fala').textContent=c.falas[Math.floor(Math.random()*c.falas.length)];

@@ -1,14 +1,14 @@
 //! O mesmo jogo da faixa, exposto à página por funções simples e memória compartilhada.
 //! Uma linha de execução só: o estado vive num `thread_local`.
-use cpu_express::audio::synth;
 use cpu_express::canvas::Canvas;
 use cpu_express::game::{Ask, Key};
 use cpu_express::rng::Rng;
-use ferrovia::ambiente::{Ambiente, Mesa};
+use ferrovia::ambiente::{Ambiente, Mesa, efeito};
 use ferrovia::atlas;
 use ferrovia::cena::Vista;
+use ferrovia::epoca::{self, Epoca};
 use ferrovia::jogo::{Jogo, PAINEL_H, PAINEL_W};
-use ferrovia::linha::linhas as todas;
+use ferrovia::linha::{PARANA, linhas as todas};
 use ferrovia::placas;
 use std::cell::RefCell;
 
@@ -167,26 +167,28 @@ pub extern "C" fn placa(i: u32) -> usize {
     const VAZIO: u32 = 0x01_0203;
     com(|p| {
         let i = (i as usize).min(p.j.mundo.n() - 1);
-        let mut c = Canvas::new(placas::largura(p.j.mundo.estacao(i)) + 14, placas::ALTURA + 12);
+        let mut c =
+            Canvas::new(placas::largura_no_ano(p.j.mundo.estacao(i), p.j.mundo.ano()) + 14, placas::ALTURA + 12);
         c.px.fill(VAZIO);
-        placas::no_papel(&mut c, 6, 7, p.j.mundo.estacao(i));
+        placas::no_papel(&mut c, 6, 7, p.j.mundo.estacao(i), p.j.mundo.ano());
         p.pinta(c.px.into_iter().map(|c| if c == VAZIO { (0, 0) } else { (c, 255) }))
     })
 }
 
 #[unsafe(no_mangle)]
 pub extern "C" fn placa_largura(i: u32) -> i32 {
-    com(|p| placas::largura(p.j.mundo.estacao((i as usize).min(p.j.mundo.n() - 1))) + 14)
+    com(|p| placas::largura_no_ano(p.j.mundo.estacao((i as usize).min(p.j.mundo.n() - 1)), p.j.mundo.ano()) + 14)
 }
 
 /// `n` amostras de som a 44,1 kHz; os efeitos pendentes entram na mistura.
 #[unsafe(no_mangle)]
 pub extern "C" fn som(n: usize, volume: f32) -> usize {
     com(|p| {
-        p.mesa.alvo(p.j.cena.ambiente(&p.j.mundo, if p.j.pausado { 0.0 } else { volume }));
+        let clima = p.j.cena.ambiente(&p.j.mundo, if p.j.pausado { 0.0 } else { volume });
+        p.mesa.alvo(clima);
         for s in std::mem::take(&mut p.j.sons) {
             if p.vozes.len() < 6 {
-                p.vozes.push((synth(s, &mut p.rng), 0));
+                p.vozes.push((efeito(s, &clima, &mut p.rng), 0));
             }
         }
         p.onda.clear();
@@ -230,7 +232,7 @@ pub extern "C" fn linhas() -> usize {
         let v: Vec<_> = (todas().iter())
             .map(|l| {
                 serde_json::json!({
-                    "nome": l.nome, "regiao": l.regiao as usize, "rota": l.rota, "nota": l.nota,
+                    "nome": l.nome, "anos": l.id == PARANA, "regiao": l.regiao as usize, "rota": l.rota, "nota": l.nota,
                     "km": l.km(), "paradas": l.n(), "atual": l.id == p.j.mundo.linha,
                 })
             })
@@ -238,6 +240,17 @@ pub extern "C" fn linhas() -> usize {
         p.texto = serde_json::Value::from(v).to_string();
         p.texto.as_ptr() as usize
     })
+}
+
+/// Leva o trem a um dos anos da linha: 0 é 1885 e 3 é hoje. Quem está na página vê na hora, sem túnel.
+#[unsafe(no_mangle)]
+pub extern "C" fn ano(k: u32) {
+    com(|p| {
+        let e = Epoca::TODAS.get(k as usize).copied().unwrap_or_default();
+        let m = &mut p.j.mundo;
+        (m.epoca, m.ano_fixo, m.outro_ano) = (e, Some(e), None);
+        p.j.cena.assentar(&p.j.mundo);
+    });
 }
 
 #[unsafe(no_mangle)]
@@ -267,11 +280,15 @@ pub extern "C" fn mapa(k: u32, w: i32, h: i32) -> usize {
 #[unsafe(no_mangle)]
 pub extern "C" fn linha() -> usize {
     com(|p| {
+        let ano = p.j.mundo.ano();
         let v: Vec<_> = (p.j.mundo.l().estacoes.iter())
             .map(|e| {
                 let q = &e.parada;
+                let antigo = epoca::morador(e, ano).map(|a| a.0);
+                let morador = antigo.map_or(q.morador, |a| a.nome);
+                let falas = antigo.map_or(&q.falas[..], |a| &a.falas[..]);
                 serde_json::json!({
-                    "nome": e.nome, "km": e.km, "morador": q.morador, "falas": q.falas,
+                    "nome": e.nome, "km": e.km, "morador": morador, "falas": falas,
                     "lembranca": q.lembranca, "conta": q.conta,
                 })
             })

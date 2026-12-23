@@ -1,4 +1,5 @@
 //! Uma placa para cada cidade: forma, material, letra e emblema próprios.
+use crate::epoca::Epoca;
 use crate::linha::Estacao;
 use crate::paisagem::Tela;
 use cpu_express::art::Weather;
@@ -100,6 +101,10 @@ fn nome(e: &Estacao) -> String {
 pub fn largura(e: &Estacao) -> i32 {
     // A bandeira na ponta pede espaço.
     width(&nome(e)) + if e.placa.forma == Forma::Bandeira { 31 } else { 22 }
+}
+
+pub fn largura_no_ano(e: &Estacao, ano: Epoca) -> i32 {
+    if ano == Epoca::Hoje { largura(e) } else { width(&nome_antigo(e, ano)) + 14 }
 }
 
 pub fn letras(t: &mut Tela, x: i32, y: i32, s: &str, c: Rgb) {
@@ -313,9 +318,10 @@ pub fn chapa(t: &mut Tela, x: i32, y: i32, e: &Estacao) {
     letras(t, x + 17, y + 4, &s, p.letra);
 }
 
-/// Com postes, fincada na plataforma. Em janela alta vira pórtico sobre a estação.
-pub fn fincar(t: &mut Tela, x: i32, piso: i32, e: &Estacao, alto: i32) {
-    let w = largura(e);
+/// Com postes, fincada na plataforma, com o meio em `meio`. Em janela alta vira pórtico sobre a estação.
+pub fn fincar(t: &mut Tela, meio: i32, piso: i32, e: &Estacao, alto: i32) {
+    let w = if t.epoca == Epoca::Hoje { largura(e) } else { width(&nome_antigo(e, t.epoca)) + 14 };
+    let x = meio - w / 2;
     let topo = piso - alto;
     let ferro = if e.placa.forma.madeira() { 0x6a4a34 } else { 0x40505a };
     for k in [x + 5, x + w - 7] {
@@ -329,7 +335,12 @@ pub fn fincar(t: &mut Tela, x: i32, piso: i32, e: &Estacao, alto: i32) {
     // Tem lâmpada própria: pintada ao meio-dia, escurece só um pouco com a noite.
     let (pw, ph) = (w + 16, ALTURA + 16);
     let mut px = vec![0; (pw * ph) as usize];
-    chapa(&mut Tela::nova(&mut px, pw, ph, Weather::Clear, t.t, 12.0), 6, 8, e);
+    let mut papel = Tela::nova(&mut px, pw, ph, Weather::Clear, t.t, 12.0);
+    if t.epoca == Epoca::Hoje {
+        chapa(&mut papel, 6, 8, e);
+    } else {
+        chapa_antiga(&mut papel, 6, 8, e, t.epoca);
+    }
     for (k, c) in px.iter().enumerate().filter(|c| c.1 >> 24 != 0) {
         let c = c & 0xff_ffff;
         t.cru(x - 6 + k as i32 % pw, topo - 8 + k as i32 / pw, mix(t.cor(c), c, 0.6));
@@ -342,11 +353,62 @@ pub fn fincar(t: &mut Tela, x: i32, piso: i32, e: &Estacao, alto: i32) {
     }
 }
 
-/// A mesma placa no painel.
-pub fn no_papel(c: &mut Canvas, x: i32, y: i32, e: &Estacao) {
-    let (w, h) = (largura(e) + 14, ALTURA + 12);
+/// O nome que a parada tinha naquele ano, onde se sabe qual era.
+pub fn nome_antigo(e: &Estacao, epoca: Epoca) -> String {
+    use Epoca::{Abertura, Trinta};
+    match (e.nome, epoca) {
+        // Curityba e Corityba se escreviam assim até 1919.
+        ("Curitiba", Abertura) => "CURITYBA",
+        // O nome de hoje veio "provavelmente nos anos 1930".
+        ("Véu de Noiva", Abertura | Trinta) => "YPIRANGA",
+        ("Marumbi", Abertura) => "TAQUARAL",
+        ("Engenheiro Lange", Abertura) => "VOLTA GRANDE",
+        // A estação é dos anos 1920; antes, só o quilômetro da linha.
+        ("Saquarema", Abertura) => "KM 24",
+        ("Saquarema", Trinta) => "CARIJÓS",
+        ("Alexandra", Abertura | Trinta) => "JACAREHY",
+        _ => return nome(e),
+    }
+    .into()
+}
+
+/// Antes de cada cidade ter a sua, a placa era a da ferrovia.
+fn chapa_antiga(t: &mut Tela, x: i32, y: i32, e: &Estacao, epoca: Epoca) {
+    let s = nome_antigo(e, epoca);
+    let (w, h) = (width(&s) + 14, ALTURA);
+    let (fundo, borda, letra) = match epoca {
+        Epoca::Abertura => (0xf0e8d2, 0x6a4a34, 0x2c2420),
+        Epoca::Trinta => (0x24457a, 0xf4f0e4, 0xf8f6ee),
+        _ => (0xe4e4da, 0x8a9290, 0x2a3a44),
+    };
+    t.r(x, y, w, h, borda);
+    t.r(x + 1, y + 1, w - 2, h - 2, fundo);
+    match epoca {
+        Epoca::Abertura => {
+            // Tábuas pintadas de branco, com moldura
+            for yy in [5, 9] {
+                t.r(x + 1, y + yy, w - 2, 1, 0xdcd0b4);
+            }
+            t.r(x - 2, y - 1, w + 4, 1, borda);
+        }
+        Epoca::Trinta => t.r(x + 2, y + 2, w - 4, 1, mix(fundo, 0xffffff, 0.25)),
+        _ => {
+            t.r(x + 1, y + h - 3, w - 2, 2, 0xc4573f);
+        }
+    }
+    letras(t, x + (w - width(&s)) / 2, y + 4 - i32::from(epoca == Epoca::Sessenta), &s, letra);
+}
+
+/// A mesma placa no painel, com o nome que tinha naquele ano.
+pub fn no_papel(c: &mut Canvas, x: i32, y: i32, e: &Estacao, ano: Epoca) {
+    let (w, h) = (largura_no_ano(e, ano) + 14, ALTURA + 12);
     let mut px = vec![0; (w * h) as usize];
-    chapa(&mut Tela::nova(&mut px, w, h, Weather::Clear, 0.0, 12.0), 6, 7, e);
+    let mut t = Tela::nova(&mut px, w, h, Weather::Clear, 0.0, 12.0);
+    if ano == Epoca::Hoje {
+        chapa(&mut t, 6, 7, e);
+    } else {
+        chapa_antiga(&mut t, 6, 7, e, ano);
+    }
     for (k, p) in px.iter().enumerate() {
         if p >> 24 != 0 {
             c.set(x - 6 + k as i32 % w, y - 7 + k as i32 / w, p & 0xff_ffff);

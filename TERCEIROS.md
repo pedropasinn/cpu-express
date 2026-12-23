@@ -73,6 +73,13 @@ Dados das ferrovias:
 - Linhas da Europa: quilômetros consultados nos artigos da Wikipédia sobre cada ferrovia e conferidos com dados do © OpenStreetMap contributors (ODbL), com o roteador [BRouter](https://brouter.de). Altitudes de modelos de terreno do [Open-Meteo](https://open-meteo.com) e do [OpenTopoData](https://www.opentopodata.org). Algumas distâncias e altitudes são estimadas.
 - Linhas dos Estados Unidos: quilômetros convertidos de horários da Amtrak de 1984 a 2016 e, nas linhas extintas, de tabelas históricas reunidas em american-rails.com, streamlinerschedules.com, wx4.org e alaskarails.org. Altitudes do modelo de terreno do USGS, domínio público. Algumas distâncias e altitudes são estimadas.
 
+A linha de Curitiba a Paranaguá em outros anos:
+
+- Inaugurações, nomes antigos e prédios das estações, eletrificação entre Curitiba e Banhado (de 1953 a cerca de 1970) e uso de locomotivas diesel: páginas da linha em [Estações Ferroviárias do Brasil](http://www.estacoesferroviarias.com.br/pr-cur-paran/).
+- Segundo pavimento da estação de Curitiba em 1894: [artigo na revista da UnB](https://periodicos.unb.br/index.php/tg/article/download/38953/30423/108836). Grafia "Curityba": [Etymology of Curitiba](https://www.wikiwand.com/en/articles/Etymology_of_Curitiba).
+- As fontes divergem em alguns pontos. O nome Jacarehy aparece em Saquarema e em Alexandra; o jogo o usa em Alexandra e chama Saquarema de Carijós.
+- São desenho livre, sem fonte: as cores dos trens e do viaduto em cada época, os prédios de 1960, a primeira estação de Pinhais, os vizinhos da linha e as paisagens. Os moradores e o que eles dizem são ficção.
+
 O jogo não tem vínculo com nenhuma ferrovia ou operadora. Os nomes identificam as linhas reais.
 
 A página usa a fonte [Figtree](https://github.com/erikdkennedy/figtree), sob a SIL Open Font License 1.1.
